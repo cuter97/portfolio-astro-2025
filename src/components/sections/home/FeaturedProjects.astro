@@ -1,0 +1,30 @@
+---
+import Icon from '@/components/common/Icon.astro';
+import CaseStudy from '@/components/sections/home/CaseStudy.astro';
+import Button from '@/components/ui/Button.astro';
+import PageHeader from '@/components/ui/PageHeader.astro';
+import { featuredProjects } from '@/config/projects.data';
+import { localizePath, useTranslations } from '@/i18n';
+import { contentSlug, getProjects } from '@/lib/content';
+
+const { locale } = Astro.locals;
+const t = useTranslations(locale);
+const all = await getProjects(locale);
+const projects = featuredProjects.map((slug) => {
+  const project = all.find(({ id }) => contentSlug(id) === slug);
+  if (!project) throw new Error(`Unknown featured project "${slug}"`);
+  return project;
+});
+---
+
+<PageHeader eyebrow={t('home.eyebrow')} title={t('home.featured')} description={t('home.description')}>
+  <Button href={localizePath('/projects', locale)} variant="secondary">
+    {t('home.all')}
+    <Icon name="arrow-up-right" class="size-5" />
+  </Button>
+</PageHeader>
+<ul class="mt-10 space-y-4">
+  {projects.map((project, index) => (
+    <CaseStudy project={project} index={index} total={projects.length} />
+  ))}
+</ul>

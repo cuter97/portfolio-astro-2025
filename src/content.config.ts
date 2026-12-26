@@ -1,6 +1,7 @@
 import { glob } from 'astro/loaders';
 import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
+import { projectCategories } from './config/projects.data';
 import { locales } from './i18n';
 
 const lang = z.enum(locales);
@@ -8,18 +9,21 @@ const dates = z.object({ start: z.string(), end: z.string() });
 
 const project = defineCollection({
   loader: glob({ base: './src/content/projects', pattern: '**/*.mdx' }),
-  schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    descriptionTags: z.array(z.string()),
-    tags: z.array(z.string()),
-    pageTags: z.array(z.string()),
-    githubLink: z.url().optional(),
-    demoLink: z.url().optional(),
-    lang,
-    date: z.date(),
-    feed: z.boolean().default(false),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      description: z.string(),
+      descriptionTags: z.array(z.string()),
+      tags: z.array(z.string()),
+      pageTags: z.array(z.string()),
+      githubLink: z.url().optional(),
+      demoLink: z.url().optional(),
+      lang,
+      date: z.date(),
+      feed: z.boolean().default(false),
+      category: z.enum(projectCategories),
+      cover: z.object({ src: image(), alt: z.string() }).optional(),
+    }),
 });
 
 const skill = defineCollection({
@@ -37,6 +41,7 @@ const skill = defineCollection({
 const experience = defineCollection({
   loader: glob({ base: './src/content/experiences', pattern: '**/*.json' }),
   schema: z.object({
+    order: z.number(),
     dates,
     title: z.string(),
     location: z.string(),

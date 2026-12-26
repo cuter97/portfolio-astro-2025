@@ -1,0 +1,24 @@
+{
+  "order": 1,
+  "dates": {
+    "start": "Jun 2026",
+    "end": "Present"
+  },
+  "title": "Web designer and developer",
+  "company": {
+    "name": "Altipla Consulting",
+    "url": "https://www.altiplaconsulting.com/"
+  },
+  "location": "Remote",
+  "summary": "Design and development of hotel websites, together with a technology company for the hospitality industry.",
+  "responsibilities": [
+    "Design and build hotel websites with Astro, Tailwind and GSAP.",
+    "Integrate the sites with the OneTBooking booking engine.",
+    "Prepare each site in Spanish and English, with content that is easy to edit."
+  ],
+  "achievements": [
+    "Website for Hotel Doña María, in Seville.",
+    "Website for Hotel Palacio de los Velada, in Ávila."
+  ],
+  "lang": "en"
+}

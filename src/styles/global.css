@@ -5,6 +5,8 @@
 
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
+@custom-variant single (&:where([data-columns='1'] *));
+
 @theme inline {
   --font-body: var(--font-body);
   --font-display: var(--font-display);
@@ -49,6 +51,7 @@
 @layer base {
   html {
     color-scheme: light dark;
+    scrollbar-gutter: stable;
   }
 
   html[data-theme='light'] {

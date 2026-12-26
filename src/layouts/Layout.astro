@@ -1,6 +1,6 @@
 ---
 import BaseHead from '@/components/common/BaseHead.astro';
-import ThemeScript from '@/components/common/ThemeScript.astro';
+import PreferencesScript from '@/components/common/PreferencesScript.astro';
 import SkillCard from '@/components/ui/SkillCard.astro';
 import Sidebar from '@/components/ui/sidebar/Sidebar.astro';
 import { useTranslations } from '@/i18n';
@@ -20,7 +20,7 @@ const t = useTranslations(locale);
 <!doctype html>
 <html lang={locale}>
   <head>
-    <ThemeScript />
+    <PreferencesScript />
     <BaseHead title={title} description={description} noindex={noindex} />
   </head>
   <body>
@@ -32,8 +32,10 @@ const t = useTranslations(locale);
     </a>
     <div class="p-frame min-h-dvh lg:grid lg:grid-cols-[var(--spacing-sidebar)_minmax(0,1fr)]">
       <Sidebar />
-      <main id="content" tabindex="-1" class="p-gutter outline-none">
-        <slot />
+      <main id="content" tabindex="-1" class="px-gutter py-10 outline-none md:px-10">
+        <div class="mx-auto max-w-6xl">
+          <slot />
+        </div>
       </main>
     </div>
     <SkillCard />

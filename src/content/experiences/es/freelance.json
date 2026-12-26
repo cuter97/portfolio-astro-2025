@@ -1,9 +1,10 @@
 {
+  "order": 2,
   "dates": {
     "start": "Feb 2024",
-    "end": "Present"
+    "end": "Actualidad"
   },
-  "title": "Desarrollador Full Stack Freelance",
+  "title": "Diseñador y desarrollador full stack freelance",
   "location": "Rio Negro, Argentina - Remoto",
   "summary": "Experiencia como desarrollador Full Stack freelance, creando soluciones web personalizadas para diversos clientes. Especializado en el ciclo completo de desarrollo, desde el diseño de la interfaz hasta la implementación del backend y la integración de servicios de terceros.",
   "achievements": [

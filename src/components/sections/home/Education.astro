@@ -1,0 +1,30 @@
+---
+import CredentialCard from '@/components/ui/CredentialCard.astro';
+import Section from '@/components/ui/Section.astro';
+import { useTranslations } from '@/i18n';
+import { getCertifications, getEducation } from '@/lib/content';
+
+const { locale } = Astro.locals;
+const t = useTranslations(locale);
+const [education, certifications] = await Promise.all([getEducation(locale), getCertifications(locale)]);
+---
+
+<Section title={t('education.title')}>
+  <ul>
+    {education.map(({ data }) => (
+      <CredentialCard
+        title={data.title}
+        institution={data.universityName}
+        date={`${data.dates.start} – ${data.dates.end}`}
+        link={data.link}
+      />
+    ))}
+  </ul>
+</Section>
+<Section title={t('certifications.title')}>
+  <ul class="grid gap-4 md:grid-cols-2">
+    {certifications.map(({ data }) => (
+      <CredentialCard title={data.certificationName} institution={data.institute} date={data.date} link={data.link} />
+    ))}
+  </ul>
+</Section>

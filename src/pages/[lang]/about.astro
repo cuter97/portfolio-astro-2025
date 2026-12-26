@@ -1,20 +1,34 @@
 ---
+import Areas from '@/components/sections/about/Areas.astro';
+import Tools from '@/components/sections/about/Tools.astro';
+import PageHeader from '@/components/ui/PageHeader.astro';
+import Panel from '@/components/ui/Panel.astro';
+import Section from '@/components/ui/Section.astro';
+import { aboutStory } from '@/config/about.data';
 import { localeStaticPaths, useTranslations } from '@/i18n';
 import Layout from '@/layouts/Layout.astro';
 
 export const getStaticPaths = localeStaticPaths;
 
-const { locale } = Astro.locals;
-const t = useTranslations(locale);
+const t = useTranslations(Astro.locals.locale);
 ---
 
-<Layout title={t('about.title')}>
-  <div class="mx-auto max-w-3xl space-y-6 py-6">
-    <h1 class="type-title">{t('about.title')}</h1>
-    <p>{t('about.intro')}</p>
-    <h2 class="type-headline">{t('about.life.title')}</h2>
-    <p>{t('about.life.text')}</p>
-    <h2 class="type-headline">{t('about.philosophy.title')}</h2>
-    <p>{t('about.philosophy.text')}</p>
-  </div>
+<Layout title={t('about.title')} description={t('about.lead')}>
+  <PageHeader eyebrow={t('about.eyebrow')} title={t('about.title')} description={t('about.lead')} />
+  <Section title={t('about.story.title')}>
+    <Panel>
+      <div class="max-w-2xl space-y-4">
+        {aboutStory.map((key) => (
+          <p>{t(key)}</p>
+        ))}
+      </div>
+    </Panel>
+  </Section>
+  <Areas />
+  <Tools />
+  <Section title={t('about.life.title')}>
+    <Panel>
+      <p class="max-w-2xl">{t('about.life.text')}</p>
+    </Panel>
+  </Section>
 </Layout>

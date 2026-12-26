@@ -2,18 +2,23 @@
   (() => {
     const system = matchMedia('(prefers-color-scheme: dark)');
 
-    const preference = () => {
+    const stored = (key) => {
       try {
-        const stored = localStorage.getItem('theme');
-        if (stored === 'light' || stored === 'dark') return stored;
+        return localStorage.getItem(key);
       } catch {
-        return system.matches ? 'dark' : 'light';
+        return null;
       }
+    };
+
+    const theme = () => {
+      const value = stored('theme');
+      if (value === 'light' || value === 'dark') return value;
       return system.matches ? 'dark' : 'light';
     };
 
     const apply = (target) => {
-      target.documentElement.dataset.theme = preference();
+      target.documentElement.dataset.theme = theme();
+      target.documentElement.dataset.columns = stored('columns') === '1' ? '1' : '2';
     };
 
     apply(document);

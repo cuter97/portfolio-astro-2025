@@ -1,0 +1,42 @@
+---
+import Icon from '@/components/common/Icon.astro';
+import { projectCategories, type ProjectCategory } from '@/config/projects.data';
+import { useTranslations } from '@/i18n';
+
+interface Props {
+  categories: ProjectCategory[];
+}
+
+const { categories } = Astro.props;
+const t = useTranslations(Astro.locals.locale);
+const filters = ['all', ...projectCategories.filter((category) => categories.includes(category))] as const;
+---
+
+<div class="bg-surface sticky top-0 z-10 flex items-center justify-between gap-4 py-4">
+  <div
+    role="group"
+    aria-label={t('projects.filter')}
+    class="bg-control flex gap-1 overflow-x-auto rounded-md p-1 [scrollbar-width:none]"
+  >
+    {filters.map((filter) => (
+      <button
+        type="button"
+        data-filter={filter}
+        aria-pressed={filter === 'all' ? 'true' : 'false'}
+        class="type-label text-muted hover:text-ink aria-pressed:bg-canvas aria-pressed:text-ink h-8 shrink-0 rounded-sm px-3 transition-colors"
+      >
+        {t(`projects.${filter}`)}
+      </button>
+    ))}
+  </div>
+  <button
+    type="button"
+    data-columns-toggle
+    aria-label={t('projects.columns')}
+    title={t('projects.columns')}
+    class="hover:text-muted hidden size-10 shrink-0 place-items-center transition-colors md:grid"
+  >
+    <Icon name="grid-one" class="single:hidden size-6" />
+    <Icon name="grid-two" class="single:block hidden size-6" />
+  </button>
+</div>

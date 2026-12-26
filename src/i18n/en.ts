@@ -9,6 +9,9 @@ export const en = {
   'experience.title': 'Work Experience',
   'experience.responsibilities': 'Responsibilities',
   'experience.achievements': 'Achievements',
+  'projects.filter': 'Filter projects',
+  'projects.all': 'All',
+  'projects.columns': 'Switch between one and two columns',
   'project.website': 'Website',
   'project.code': 'Code',
   'project.technologies': 'Technologies',
@@ -16,32 +19,51 @@ export const en = {
   'education.title': 'Education',
   'certifications.title': 'Certifications',
   'about.title': 'About me',
-  'about.intro':
-    'I focus on UX/UI design and full stack development, combining the visual side of projects with the technical one. I enjoy learning, experimenting, and understanding how things work, from experience design and artificial intelligence to new technologies, programming languages and automation. I really enjoy the process of building and improving, both professionally and personally.',
-  'about.life.title': 'Outside of work',
-  'about.life.text':
-    "Outside of coding, I love reading —especially fiction, philosophy, and psychology books— and spending time in nature. I live in a mountainous area with a lake, so I enjoy going to the beach to share mates with friends or heading into the mountains to build small shelters. I'm also passionate about woodworking, video games, and good moments with coffee or mate.",
-  'about.philosophy.title': 'My philosophy',
-  'about.philosophy.text':
-    'I see development as a way to bring ideas to life and give them structure, without losing the human and creative side of the process.',
-  'about.hobbies.read': 'Read',
-  'about.hobbies.refuge': 'Refuge',
-  'about.hobbies.mate': 'Mate',
-  'about.hobbies.games': 'Video Games',
-  'about.hobbies.gym': 'gym',
-  'about.areas.title': 'Areas I work in',
-  'about.areas.fullstack.title': 'Full Stack Development',
-  'about.areas.fullstack.description':
-    "I'm interested in the whole process of building an application, from backend to frontend. I aim to write clean, functional, and maintainable code.",
-  'about.areas.design.title': 'UX/UI Design',
+  'nav.home': 'Home',
+  'home.featured': 'Selected projects',
+  'home.all': 'All projects',
+  'experience.details': 'More details',
+  'projects.hotel': 'Hotels',
+  'projects.studio': 'Studios',
+  'projects.business': 'Businesses',
+  'projects.app': 'Apps',
+  'about.lead':
+    'I design and build websites from start to finish: from the first idea in Figma to the site up and running.',
+  'about.story.title': 'My path',
+  'about.story.1':
+    'I am Agustin, I live in Bariloche, in Argentine Patagonia. I studied Electronic Engineering at the National University of Río Negro, and in 2021 I started training in web development.',
+  'about.story.2':
+    'My first job was at DevtionIT, working with React as part of a team. Since 2024 I have worked freelance, and over time design became as important to me as code: today I take care of both.',
+  'about.story.3':
+    'These days I design and build hotel websites with Altipla Consulting, and I run Cuterdev, my own store of Astro templates for studios, agencies and small businesses.',
+  'about.areas.title': 'What I do',
+  'about.areas.design.title': 'UX/UI design',
   'about.areas.design.description':
-    'I enjoy thinking about how people interact with a product. I focus on making interfaces simple, consistent, and visually pleasant.',
-  'about.areas.learning.title': 'Learning and Exploration',
-  'about.areas.learning.description':
-    "I like exploring new technologies, programming languages, and tools such as n8n, MCP, or artificial intelligence. I'm always looking for ways to improve, and learn.",
-  'about.areas.optimization.title': 'Integration and Optimization',
-  'about.areas.optimization.description':
-    "I'm interested in connecting systems, improving performance, and finding practical solutions to real problems. I like when things work well, not just when they look good.",
+    'I think through structure, typography and movement before writing code. I look for simple, coherent interfaces with a character of their own.',
+  'about.areas.frontend.title': 'Websites',
+  'about.areas.frontend.description':
+    'Fast, accessible sites that look good on any screen, with careful animations and content that is easy to update.',
+  'about.areas.backend.title': 'Backend and integrations',
+  'about.areas.backend.description':
+    'APIs, databases and connections with outside services: online stores, payments, booking engines and forms.',
+  'about.areas.ai.title': 'Artificial intelligence',
+  'about.areas.ai.description':
+    'I use Claude every day, along with Antigravity and Flow, to explore ideas, generate images and work faster, always reviewing the result.',
+  'about.tools.title': 'Tools',
+  'about.tools.design': 'Design and motion',
+  'about.tools.frontend': 'Frontend',
+  'about.tools.backend': 'Backend',
+  'about.tools.ai': 'AI',
+  'about.life.title': 'Outside work',
+  'about.life.text':
+    'I like reading, especially fiction, philosophy and psychology, and spending time in nature: drinking mate by the lake with friends or hiking to the mountain huts. I also enjoy woodworking, video games and the gym.',
+  'home.eyebrow': 'Selected work',
+  'home.description':
+    'Websites for hotels, stores and studios that I designed and built, from the first idea to launch day.',
+  'project.explore': 'View project',
+  'projects.eyebrow': 'Portfolio',
+  'projects.description': 'Client work, my own templates and apps. Filter by type to find what you are looking for.',
+  'about.eyebrow': 'Bio',
   'theme.toggle': 'Switch between light and dark',
   'locale.label': 'Language',
   'profile.headline.start': 'Designer and full stack developer',

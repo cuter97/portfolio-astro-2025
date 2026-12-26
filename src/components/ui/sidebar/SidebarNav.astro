@@ -7,7 +7,8 @@ const { locale } = Astro.locals;
 const t = useTranslations(locale);
 
 const items: { path: string; label: TranslationKey }[] = [
-  { path: '/', label: 'nav.projects' },
+  { path: '/', label: 'nav.home' },
+  { path: '/projects', label: 'nav.projects' },
   { path: '/about', label: 'nav.about' },
 ];
 ---
@@ -15,14 +16,17 @@ const items: { path: string; label: TranslationKey }[] = [
 <nav aria-label={t('nav.label')} class="flex flex-wrap gap-2">
   {items.map(({ path, label }) => {
     const href = localizePath(path, locale);
+    const current = Astro.url.pathname === href;
+    const parent = path !== '/' && Astro.url.pathname.startsWith(`${href}/`);
     return (
       <Button
         href={href}
         variant="secondary"
         size="sm"
         data-nav-link
-        aria-current={Astro.url.pathname === href ? 'page' : undefined}
-        class="aria-[current]:bg-ink aria-[current]:text-canvas"
+        data-exact={path === '/' ? '' : undefined}
+        aria-current={current ? 'page' : parent ? 'true' : undefined}
+        class="gap-1 px-2.5 aria-[current]:bg-ink aria-[current]:text-canvas"
       >
         {t(label)}
         <Icon name="arrow-up-right" class="size-5" />
@@ -36,7 +40,9 @@ const items: { path: string; label: TranslationKey }[] = [
 
   onPageLoad(() => {
     document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]').forEach((link) => {
-      if (link.pathname === location.pathname) link.setAttribute('aria-current', 'page');
+      const current = link.pathname === location.pathname;
+      const parent = !('exact' in link.dataset) && location.pathname.startsWith(`${link.pathname}/`);
+      if (current || parent) link.setAttribute('aria-current', current ? 'page' : 'true');
       else link.removeAttribute('aria-current');
     });
   });

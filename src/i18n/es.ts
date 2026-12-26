@@ -11,6 +11,9 @@ export const es: Record<TranslationKey, string> = {
   'experience.title': 'Experiencia Laboral',
   'experience.responsibilities': 'Responsabilidades',
   'experience.achievements': 'Logros',
+  'projects.filter': 'Filtrar proyectos',
+  'projects.all': 'Todos',
+  'projects.columns': 'Cambiar entre una y dos columnas',
   'project.website': 'Sitio Web',
   'project.code': 'Código',
   'project.technologies': 'Tecnologías',
@@ -18,32 +21,52 @@ export const es: Record<TranslationKey, string> = {
   'education.title': 'Educación',
   'certifications.title': 'Certificaciones',
   'about.title': 'Sobre mí',
-  'about.intro':
-    'Me dedico al diseño UX/UI y al desarrollo full stack, combinando la parte visual de los proyectos con la técnica. Me gusta aprender, experimentar y entender cómo funcionan las cosas: desde el diseño de experiencias y la inteligencia artificial, hasta nuevas tecnologías, lenguajes de programación y automatización. Disfruto mucho el proceso de construir y mejorar, tanto en lo profesional como en lo personal.',
-  'about.life.title': 'Fuera del trabajo',
-  'about.life.text':
-    'Fuera del código, me encanta leer —especialmente libros de ficción, filosofía y psicología— y pasar tiempo en la naturaleza. Vivo en una zona montañosa con lago, por lo que disfruto ir a la playa a tomar mates con amigos o aventurarme a hacer refugios en la montaña. También me apasiona la carpintería, los video juegos y los buenos momentos acompañados de café o mate.',
-  'about.philosophy.title': 'Mi filosofía',
-  'about.philosophy.text':
-    'Veo el desarrollo como una forma de materializar ideas y darles estructura, sin dejar de lado la parte humana y creativa del proceso.',
-  'about.hobbies.read': 'Leer',
-  'about.hobbies.refuge': 'Montaña',
-  'about.hobbies.mate': 'Mate',
-  'about.hobbies.games': 'Video Juegos',
-  'about.hobbies.gym': 'Gym',
-  'about.areas.title': 'Áreas en las que trabajo',
-  'about.areas.fullstack.title': 'Desarrollo Full Stack',
-  'about.areas.fullstack.description':
-    'Me interesa todo el proceso de creación de una aplicación, desde el backend hasta el frontend. Busco escribir código claro, funcional y fácil de mantener.',
+  'nav.home': 'Inicio',
+  'home.featured': 'Proyectos destacados',
+  'home.all': 'Ver todos',
+  'experience.details': 'Ver más',
+  'projects.hotel': 'Hoteles',
+  'projects.studio': 'Estudios',
+  'projects.business': 'Negocios',
+  'projects.app': 'Apps',
+  'about.lead':
+    'Diseño y desarrollo sitios web de principio a fin: desde la primera idea en Figma hasta el sitio funcionando.',
+  'about.story.title': 'Mi recorrido',
+  'about.story.1':
+    'Soy Agustín y vivo en Bariloche, en la Patagonia argentina. Estudié Ingeniería Electrónica en la Universidad Nacional de Río Negro y en 2021 empecé a formarme en desarrollo web.',
+  'about.story.2':
+    'Mi primer trabajo fue en DevtionIT, con React y en equipo. Desde 2024 trabajo como freelance, y con el tiempo el diseño pasó a pesar tanto como el código: hoy me ocupo de las dos partes.',
+  'about.story.3':
+    'Hoy diseño y desarrollo sitios de hoteles con Altipla Consulting, y tengo Cuterdev, mi propia tienda de templates en Astro para estudios, agencias y negocios.',
+  'about.areas.title': 'Qué hago',
   'about.areas.design.title': 'Diseño UX/UI',
   'about.areas.design.description':
-    'Disfruto pensar cómo las personas interactúan con un producto. Me enfoco en que las interfaces sean simples, coherentes y visualmente agradables.',
-  'about.areas.learning.title': 'Aprendizaje y exploración',
-  'about.areas.learning.description':
-    'Me gusta investigar nuevas tecnologías, lenguajes de programación y herramientas como n8n, MCP o inteligencia artificial. Siempre estoy buscando formas de mejorar y aprender.',
-  'about.areas.optimization.title': 'Integración y optimización',
-  'about.areas.optimization.description':
-    'Me interesa conectar sistemas, mejorar rendimiento y encontrar soluciones prácticas a problemas reales. Me gusta que las cosas funcionen bien, más allá de que se vean bien.',
+    'Pienso la estructura, la tipografía y el movimiento antes de escribir código. Busco interfaces simples, coherentes y con carácter propio.',
+  'about.areas.frontend.title': 'Sitios web',
+  'about.areas.frontend.description':
+    'Sitios rápidos, accesibles y que se ven bien en cualquier pantalla, con animaciones cuidadas y contenido fácil de actualizar.',
+  'about.areas.backend.title': 'Backend e integraciones',
+  'about.areas.backend.description':
+    'APIs, bases de datos y conexión con otros servicios: tiendas online, pagos, motores de reserva y formularios.',
+  'about.areas.ai.title': 'Inteligencia artificial',
+  'about.areas.ai.description':
+    'Uso Claude todos los días, junto con Antigravity y Flow, para explorar ideas, generar imágenes y trabajar más rápido, siempre revisando el resultado.',
+  'about.tools.title': 'Herramientas',
+  'about.tools.design': 'Diseño y animación',
+  'about.tools.frontend': 'Frontend',
+  'about.tools.backend': 'Backend',
+  'about.tools.ai': 'IA',
+  'about.life.title': 'Fuera del trabajo',
+  'about.life.text':
+    'Me gusta leer, sobre todo ficción, filosofía y psicología, y pasar tiempo en la naturaleza: tomar mates en el lago con amigos o subir a los refugios de montaña. También disfruto la carpintería, los videojuegos y el gym.',
+  'home.eyebrow': 'Trabajo seleccionado',
+  'home.description':
+    'Sitios de hoteles, tiendas y estudios que diseñé y desarrollé, desde la primera idea hasta la publicación.',
+  'project.explore': 'Ver proyecto',
+  'projects.eyebrow': 'Portfolio',
+  'projects.description':
+    'Trabajos para clientes, templates propios y apps. Filtrá por tipo para encontrar lo que buscás.',
+  'about.eyebrow': 'Bio',
   'theme.toggle': 'Cambiar entre claro y oscuro',
   'locale.label': 'Idioma',
   'profile.headline.start': 'Diseñador y desarrollador full stack',

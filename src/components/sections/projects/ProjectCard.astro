@@ -1,0 +1,35 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from '@/components/common/Icon.astro';
+import ProjectCover from '@/components/ui/ProjectCover.astro';
+import { localizePath } from '@/i18n';
+import { contentSlug } from '@/lib/content';
+
+interface Props {
+  project: CollectionEntry<'project'>;
+  priority?: boolean;
+}
+
+const { project, priority = false } = Astro.props;
+const { title, cover, category, lang } = project.data;
+---
+
+<li data-project={category}>
+  <a
+    href={localizePath(`/projects/${contentSlug(project.id)}`, lang)}
+    aria-label={title}
+    class="group border-line bg-canvas relative block aspect-video overflow-hidden rounded-xl border"
+  >
+    {cover && (
+      <ProjectCover
+        src={cover.src}
+        sizes="(min-width: 1024px) min(calc(42vw - 12rem), 30rem), (min-width: 768px) 42vw, 84vw"
+        priority={priority}
+      />
+    )}
+    <span class="type-label bg-canvas text-ink absolute bottom-3 left-3 flex h-9 items-center gap-2 rounded-sm px-3 transition duration-200 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 group-hover:translate-y-0 group-hover:opacity-100 motion-reduce:transition-none [@media(hover:hover)]:translate-y-2 [@media(hover:hover)]:opacity-0">
+      {title}
+      <Icon name="arrow-up-right" class="size-5" />
+    </span>
+  </a>
+</li>

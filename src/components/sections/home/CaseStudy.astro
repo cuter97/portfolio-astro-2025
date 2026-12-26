@@ -1,0 +1,53 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from '@/components/common/Icon.astro';
+import ProjectCover from '@/components/ui/ProjectCover.astro';
+import { localizePath, useTranslations } from '@/i18n';
+import { contentSlug } from '@/lib/content';
+
+interface Props {
+  project: CollectionEntry<'project'>;
+  index: number;
+  total: number;
+}
+
+const { project, index, total } = Astro.props;
+const { title, description, cover, date, lang } = project.data;
+const t = useTranslations(lang);
+const pad = (value: number) => String(value).padStart(2, '0');
+---
+
+<li class="group/item @container">
+  <a
+    href={localizePath(`/projects/${contentSlug(project.id)}`, lang)}
+    class="group border-line bg-canvas grid overflow-hidden rounded-xl border @3xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] @3xl:group-even/item:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]"
+  >
+    <div class="flex flex-col p-6">
+      <p class="type-label text-muted flex justify-between gap-4">
+        <span>
+          {pad(index + 1)} / {pad(total)}
+        </span>
+        <span>{date.getUTCFullYear()}</span>
+      </p>
+      <div class="flex grow flex-col justify-center py-8">
+        <h2 class="type-headline">{title}</h2>
+        <p class="text-muted mt-2">{description}</p>
+      </div>
+      <p class="type-label border-line group-hover:border-ink flex items-center justify-between gap-4 border-t pt-4 transition-colors">
+        {t('project.explore')}
+        <Icon
+          name="arrow-up-right"
+          class="size-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
+        />
+      </p>
+    </div>
+    {cover && (
+      <ProjectCover
+        src={cover.src}
+        sizes="(min-width: 1280px) min(calc(50vw - 12rem), 38rem), 84vw"
+        priority={index === 0}
+        class="order-first min-h-full @3xl:order-none @3xl:group-even/item:order-first"
+      />
+    )}
+  </a>
+</li>

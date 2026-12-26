@@ -14,8 +14,6 @@ export default defineConfig({
   integrations: [mdx(), sitemap({ i18n: { defaultLocale, locales: languageTags } })],
   redirects: {
     '/': `/${defaultLocale}`,
-    '/en/projects': '/en',
-    '/es/projects': '/es',
   },
   image: { layout: 'constrained', responsiveStyles: true },
   fonts: [

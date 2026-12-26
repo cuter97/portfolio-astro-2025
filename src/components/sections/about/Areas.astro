@@ -1,0 +1,20 @@
+---
+import Panel from '@/components/ui/Panel.astro';
+import Section from '@/components/ui/Section.astro';
+import { aboutAreas } from '@/config/about.data';
+import { useTranslations } from '@/i18n';
+
+const t = useTranslations(Astro.locals.locale);
+---
+
+<Section title={t('about.areas.title')}>
+  <ul class="grid gap-4 md:grid-cols-2">
+    {aboutAreas.map((area, index) => (
+      <Panel as="li">
+        <p class="type-label text-muted">{String(index + 1).padStart(2, '0')}</p>
+        <h3 class="type-headline mt-8">{t(`about.areas.${area}.title`)}</h3>
+        <p class="text-muted mt-2">{t(`about.areas.${area}.description`)}</p>
+      </Panel>
+    ))}
+  </ul>
+</Section>

@@ -1,0 +1,34 @@
+---
+import Badge from '@/components/ui/Badge.astro';
+import Panel from '@/components/ui/Panel.astro';
+import Section from '@/components/ui/Section.astro';
+import { aboutTools } from '@/config/about.data';
+import { useTranslations } from '@/i18n';
+import { getSkills } from '@/lib/content';
+
+const { locale } = Astro.locals;
+const t = useTranslations(locale);
+const groups = await Promise.all(
+  aboutTools.map(async ({ group, skills }) => ({ group, skills: await getSkills(locale, skills) })),
+);
+---
+
+<Section title={t('about.tools.title')}>
+  <Panel as="dl" class="divide-line divide-y py-0 md:py-0">
+    {groups.map(({ group, skills }) => (
+      <div class="grid gap-4 py-6 md:grid-cols-[10rem_minmax(0,1fr)]">
+        <dt class="type-label text-muted md:py-1">{t(`about.tools.${group}`)}</dt>
+        <dd>
+          <ul class="flex flex-wrap gap-x-6 gap-y-4">
+            {skills.map(({ data }) => (
+              <li class="type-label flex items-center gap-2">
+                <Badge icon={`skills/${data.icon}`} size="sm" />
+                {data.skill}
+              </li>
+            ))}
+          </ul>
+        </dd>
+      </div>
+    ))}
+  </Panel>
+</Section>
