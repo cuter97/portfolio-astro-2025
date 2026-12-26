@@ -1,97 +1,73 @@
-import { glob } from "astro/loaders";
-import { defineCollection, reference, z } from "astro:content";
+import { glob } from 'astro/loaders';
+import { defineCollection } from 'astro:content';
+import { z } from 'astro/zod';
+import { locales } from './i18n';
+
+const lang = z.enum(locales);
+const dates = z.object({ start: z.string(), end: z.string() });
 
 const project = defineCollection({
-  loader: glob({ base: "./src/content/projects", pattern: "**/*.{md,mdx}" }),
+  loader: glob({ base: './src/content/projects', pattern: '**/*.mdx' }),
   schema: z.object({
     title: z.string(),
     description: z.string(),
     descriptionTags: z.array(z.string()),
-    tags: z.array(reference("skill")),
-    pageTags: z.array(reference("skill")),
-    githubLink: z.string().url().optional(),
-    demoLink: z.string().url().optional(),
-    lang: z.enum(["en", "es"]),
+    tags: z.array(z.string()),
+    pageTags: z.array(z.string()),
+    githubLink: z.url().optional(),
+    demoLink: z.url().optional(),
+    lang,
     date: z.date(),
     feed: z.boolean().default(false),
   }),
 });
 
 const skill = defineCollection({
-  loader: glob({ base: "./src/content/skills", pattern: "**/[^_]*.json" }),
+  loader: glob({ base: './src/content/skills', pattern: '**/*.json' }),
   schema: z.object({
     skill: z.string(),
     description: z.string(),
     release: z.string(),
     icon: z.string(),
     feed: z.boolean().default(false),
-    lang: z.enum(["en", "es"]),
+    lang,
   }),
 });
 
 const experience = defineCollection({
-  loader: glob({ base: "./src/content/experiences", pattern: "**/[^_]*.json" }),
+  loader: glob({ base: './src/content/experiences', pattern: '**/*.json' }),
   schema: z.object({
-    dates: z.object({
-      start: z.string(),
-      end: z.string(),
-    }),
+    dates,
     title: z.string(),
     location: z.string(),
     summary: z.string(),
     responsibilities: z.array(z.string()),
     achievements: z.array(z.string()),
-    company: z.object({
-      name: z.string(),
-      url: z.string().url(),
-    }).optional().nullable(),
-    lang: z.enum(["en", "es"]),
+    company: z.object({ name: z.string(), url: z.url() }).nullish(),
+    lang,
   }),
 });
 
 const university = defineCollection({
-  loader: glob({ base: "./src/content/university", pattern: "**/[^_]*.json" }),
+  loader: glob({ base: './src/content/university', pattern: '**/*.json' }),
   schema: z.object({
-    dates: z.object({
-      start: z.string(),
-      end: z.string(),
-    }),
+    dates,
     title: z.string(),
     universityName: z.string(),
-    link: z.string().url(),
-    lang: z.enum(["en", "es"]),
+    link: z.url(),
+    lang,
   }),
 });
 
 const certification = defineCollection({
-  loader: glob({ base: "./src/content/certifications", pattern: "**/[^_]*.json" }),
+  loader: glob({ base: './src/content/certifications', pattern: '**/*.json' }),
   schema: z.object({
     date: z.string(),
     institute: z.string(),
     certificationName: z.string(),
-    link: z.string().url(),
-    lang: z.enum(["en", "es"]),
+    link: z.url(),
+    lang,
   }),
 });
 
-const blog = defineCollection({
-  loader: glob({ base: "./src/content/blog", pattern: "**/*.{md,mdx}" }),
-  schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    date: z.string().transform((str) => {
-      // Detects format DD/MM/YYYY or DD-MM-YYYY
-      const match = str.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
-      if (match) {
-        const [_, day, month, year] = match;
-        return new Date(parseInt(year), parseInt(month) - 1, parseInt(day));
-      }
-      // If it doesn't match, try parsing it as it comes.
-      return new Date(str);
-    }),
-    tags: z.array(z.enum(["article", "update", "project", "news"])),
-    lang: z.enum(["en", "es"]),
-  }),
-})
-
-export const collections = { project, skill, experience, university, certification, blog };
+export const collections = { project, skill, experience, university, certification };

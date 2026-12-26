@@ -1,0 +1,47 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import { defaultLocale, languageTags, locales, localizePath, useTranslations } from '@/i18n';
+import { name } from '@/lib/const';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+
+const { locale } = Astro.locals;
+const t = useTranslations(locale);
+const { title, description = t('meta.description'), noindex = false } = Astro.props;
+
+const documentTitle = `${title ?? t('profile.role')} | ${name}`;
+const urlFor = (target: typeof locale) => new URL(localizePath(Astro.url.pathname, target), Astro.site);
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="sitemap" href="/sitemap-index.xml" />
+
+<title>{documentTitle}</title>
+<meta name="description" content={description} />
+{noindex ? (
+  <meta name="robots" content="noindex, follow" />
+) : (
+  <>
+    <link rel="canonical" href={urlFor(locale)} />
+    {locales.map((target) => (
+      <link rel="alternate" hreflang={target} href={urlFor(target)} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={urlFor(defaultLocale)} />
+  </>
+)}
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={name} />
+<meta property="og:url" content={urlFor(locale)} />
+<meta property="og:title" content={documentTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:locale" content={languageTags[locale].replace('-', '_')} />
+<meta name="twitter:card" content="summary" />
+
+<ClientRouter />

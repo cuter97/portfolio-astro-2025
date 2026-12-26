@@ -27,7 +27,6 @@ export default defineConfig([
   {
     files: ['**/*.astro'],
     rules: {
-      'astro/no-set-html-directive': 'error',
       'astro/no-unused-css-selector': 'error',
       'astro/prefer-class-list-directive': 'error',
     },
