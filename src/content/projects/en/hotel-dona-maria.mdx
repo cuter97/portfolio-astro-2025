@@ -23,27 +23,38 @@ cover:
   alt: Screenshot of Hotel Doña María website
 ---
 
-# Hotel Doña María
+Hotel Doña María is a four-star hotel in the Santa Cruz quarter of Seville, 100 metres from the Cathedral and the Giralda. I designed and built its new website with Altipla Consulting, with a classic look and soft animations that guide the visit.
 
-Hotel Doña María sits in the Santa Cruz quarter of Seville, 100 metres from the Cathedral and the Giralda. I designed and built its website with Altipla Consulting, with a classic look and soft animations that guide the visit.
+## The design
 
-![Screenshot of Hotel Doña María website](../../../assets/projects/hotel-dona-maria.webp)
+I wanted the site to convey the calm and character of a hotel with history. It combines serif typefaces, deep blues and large photographs, with the hotel crest always present in the navigation. Movement is discreet: text and images appear as you scroll, without distracting from what matters.
 
-## Key Features
+## Main pages
 
-- **Booking search:** a full bar on desktop and its own window on mobile, ready for the OneTBooking engine.
-- **Rooms and offers:** each one is edited from a content file.
-- **Event spaces and contact:** secure forms with email delivery.
-- **Soft animations:** built with GSAP and Lenis.
-- **Spanish and English:** with previous addresses redirected to the new ones.
+### Rooms
 
-## Tech Stack
+Five room types, each with its own page, photos and amenities.
 
-- Astro 7
-- Tailwind CSS 4
-- TypeScript
-- GSAP
-- Lenis
-- Astro Actions
-- Resend
-- Upstash Redis
+### Terrace
+
+A dedicated section for one of the hotel's main attractions, with its food and drink and the information needed to visit.
+
+### Event spaces
+
+It presents the spaces available for events and includes a form to request a quote.
+
+### The rest of the visit
+
+The hotel's history, services, offers, surroundings, gallery, frequently asked questions and contact.
+
+## Booking without searching
+
+Every booking button works the same way across the site. On desktop it shows the full search, with dates, guests and promo code. On mobile it is designed to open in its own window, which is more comfortable on a small screen. The site is ready to connect with the OneTBooking booking engine.
+
+## Behind the site
+
+- **Easy to maintain:** rooms, offers and legal texts are content files kept apart from the design.
+- **Two languages:** Spanish and English, with the previous addresses redirected to the new ones.
+- **Continuous navigation:** pages change with a transition, without reloading the whole site.
+- **Images made to measure:** each screen receives the size it needs, optimised when the site is published.
+- **Secure forms:** contact and event requests are validated on the server and delivered by email.

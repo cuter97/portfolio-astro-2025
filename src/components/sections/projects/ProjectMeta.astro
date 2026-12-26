@@ -1,0 +1,40 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Badge from '@/components/ui/Badge.astro';
+import Panel from '@/components/ui/Panel.astro';
+import { useTranslations } from '@/i18n';
+import { getProjectSkills } from '@/lib/content';
+
+interface Props {
+  project: CollectionEntry<'project'>;
+}
+
+const { project } = Astro.props;
+const { date, category, lang } = project.data;
+const t = useTranslations(lang);
+const skills = await getProjectSkills(project);
+---
+
+<Panel as="dl" class="grid grid-cols-2 gap-6 p-6 md:p-6 xl:sticky xl:top-4">
+  <div>
+    <dt class="type-label text-muted">{t('project.year')}</dt>
+    <dd class="type-item mt-1">{date.getUTCFullYear()}</dd>
+  </div>
+  <div>
+    <dt class="type-label text-muted">{t('project.type')}</dt>
+    <dd class="type-item mt-1">{t(`project.type.${category}`)}</dd>
+  </div>
+  <div class="border-line col-span-2 border-t pt-6">
+    <dt class="type-label text-muted">{t('project.technologies')}</dt>
+    <dd class="mt-4">
+      <ul class="flex flex-wrap gap-x-6 gap-y-4 xl:flex-col">
+        {skills.map(({ data }) => (
+          <li class="type-label flex items-center gap-2">
+            <Badge icon={`skills/${data.icon}`} size="sm" />
+            {data.skill}
+          </li>
+        ))}
+      </ul>
+    </dd>
+  </div>
+</Panel>

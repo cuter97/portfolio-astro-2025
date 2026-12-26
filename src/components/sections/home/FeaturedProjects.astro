@@ -1,6 +1,6 @@
 ---
 import Icon from '@/components/common/Icon.astro';
-import CaseStudy from '@/components/sections/home/CaseStudy.astro';
+import CaseStudy from '@/components/sections/projects/CaseStudy.astro';
 import Button from '@/components/ui/Button.astro';
 import PageHeader from '@/components/ui/PageHeader.astro';
 import { featuredProjects } from '@/config/projects.data';
@@ -15,6 +15,7 @@ const projects = featuredProjects.map((slug) => {
   if (!project) throw new Error(`Unknown featured project "${slug}"`);
   return project;
 });
+const pad = (value: number) => String(value).padStart(2, '0');
 ---
 
 <PageHeader eyebrow={t('home.eyebrow')} title={t('home.featured')} description={t('home.description')}>
@@ -25,6 +26,6 @@ const projects = featuredProjects.map((slug) => {
 </PageHeader>
 <ul class="mt-10 space-y-4">
   {projects.map((project, index) => (
-    <CaseStudy project={project} index={index} total={projects.length} />
+    <CaseStudy project={project} label={`${pad(index + 1)} / ${pad(projects.length)}`} priority={index === 0} />
   ))}
 </ul>

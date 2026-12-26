@@ -7,14 +7,13 @@ import { contentSlug } from '@/lib/content';
 
 interface Props {
   project: CollectionEntry<'project'>;
-  index: number;
-  total: number;
+  label: string;
+  priority?: boolean;
 }
 
-const { project, index, total } = Astro.props;
+const { project, label, priority = false } = Astro.props;
 const { title, description, cover, date, lang } = project.data;
 const t = useTranslations(lang);
-const pad = (value: number) => String(value).padStart(2, '0');
 ---
 
 <li class="group/item @container">
@@ -24,9 +23,7 @@ const pad = (value: number) => String(value).padStart(2, '0');
   >
     <div class="flex flex-col p-6">
       <p class="type-label text-muted flex justify-between gap-4">
-        <span>
-          {pad(index + 1)} / {pad(total)}
-        </span>
+        <span>{label}</span>
         <span>{date.getUTCFullYear()}</span>
       </p>
       <div class="flex grow flex-col justify-center py-8">
@@ -45,7 +42,7 @@ const pad = (value: number) => String(value).padStart(2, '0');
       <ProjectCover
         src={cover.src}
         sizes="(min-width: 1280px) min(calc(50vw - 12rem), 38rem), 84vw"
-        priority={index === 0}
+        priority={priority}
         class="order-first min-h-full @3xl:order-none @3xl:group-even/item:order-first"
       />
     )}

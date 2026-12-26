@@ -21,23 +21,37 @@ cover:
   src: ../../../assets/projects/artesanos-del-sur.webp
   alt: Captura de pantalla del sitio web Artesano del sur
 ---
-# Artesano del sur
 
-Este proyecto es un catálogo digital para **'Artesano del Sur'**, una marca de productos artesanales.  
-El sitio web está construido con **Astro** para optimizar el rendimiento, **Tailwind CSS** para estilizar rápidamente los diseños, y **GSAP** para añadir animaciones suaves que complementan la estética artesanal.  
-El sitio es bilingüe y permite a los visitantes explorar piezas únicas hechas a mano.
+Artesano del Sur es una marca argentina de cerámica hecha a mano. Diseñé y desarrollé su sitio como un catálogo digital en español e inglés, donde cada pieza tiene su espacio y se cuenta el trabajo que hay detrás.
 
-![Captura de pantalla del sitio web Artesano del sur](../../../assets/projects/artesanos-del-sur.webp)
+## El diseño
 
-## Desafíos y Soluciones
+El desafío era mostrar piezas únicas sin caer en una tienda fría. Elegí un fondo oscuro que hace resaltar la cerámica, una tipografía redondeada con aire artesanal y un color terracota para los botones. Las formas irregulares detrás de las fotos recuerdan que nada sale de un molde.
 
-- Implementé una estructura multilingüe accesible utilizando rutas dinámicas.
-- Logré animaciones fluidas con GSAP sin comprometer el rendimiento.
-- Aproveché Astro Islands para renderizar solo lo necesario y mejorar los tiempos de carga.
+## Qué incluye
+
+### Catálogo
+
+Bowls y frascos con galería de fotos, medidas, capacidad, materiales y recomendaciones de uso. Los productos se pueden filtrar por tipo, y cada ficha puede enlazar a MercadoLibre o Amazon cuando la pieza está publicada ahí.
+
+### Historia
+
+Una página dedicada al artesano y a su forma de entender el oficio.
+
+### Blog
+
+Artículos sobre el proceso, como el recorrido de un trozo de arcilla hasta convertirse en un bowl.
+
+## Desafíos y soluciones
+
+- **Dos idiomas de verdad:** productos, artículos y direcciones están en español e inglés, no solo los menús.
+- **Fácil de actualizar:** cada producto es un archivo con sus fotos y sus datos. Dejé una guía escrita para sumar productos y artículos sin tocar el código.
+- **Liviano:** el sitio se genera con Astro y casi no envía JavaScript al navegador.
+- **Animaciones suaves:** hechas con GSAP, acompañan la navegación, las tarjetas y las secciones de la portada.
 
 ## Características
 
-- Diseño responsivo con enfoque mobile-first
-- Animaciones GSAP para transiciones suaves y atractivas
-- Navegación bilingüe
-- Secciones como historia, blog y catálogo de productos
+- Diseño adaptado a celulares, tablets y computadoras.
+- Catálogo y blog con paginación.
+- RSS del blog en cada idioma.
+- Mapa del sitio y etiquetas para buscadores.

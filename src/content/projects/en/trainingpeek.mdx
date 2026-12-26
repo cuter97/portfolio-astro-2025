@@ -1,6 +1,6 @@
 ---
 title: TrainingPeek
-description: Online training platform offering various training activities.
+description: Online training platform with personalised plans, subscriptions and an admin panel.
 tags:
   - next
   - node
@@ -8,6 +8,8 @@ pageTags:
   - next
   - tailwind
   - node
+  - express
+  - mongodb
   - typescript
   - mercadopago
   - nextui
@@ -24,22 +26,36 @@ cover:
   alt: Screenshot of TrainingPeek website
 ---
 
-# TrainingPeek
+TrainingPeek is an online training platform. It offers personalised exercise and nutrition plans, with follow-up from a coach. I built the complete application, from the interface to the server and payments, and later redesigned its public website, which is the version online today.
 
-TrainingPeek is an online training platform developed to offer an intuitive and accessible user experience. It includes user and admin registration features, allowing efficient management of accounts and platform content.
-![Screenshot of TrainingPeek website](../../../assets/projects/trainingpeek.webp)
+## How it works
 
-## Challenge and Solutions
+1. The person signs in with their Google account.
+2. They fill in a form about their health, fitness level and goals.
+3. They subscribe with a monthly payment through Mercado Pago.
+4. The coach receives their details and prepares the plan.
 
-- Performance Optimization: Implemented optimization techniques like lazy loading of images and static site generation (SSG) to improve load speed.
-- Responsive Design: Adapted the design to look and function correctly on mobile and desktop devices using CSS Grid and Flexbox.
-- Payment Gateway Integration: Incorporated the Mercado Pago payment gateway to facilitate user transactions.
+## The platform
 
+### For people who train
 
-## Features
+A profile where they can check the status of their subscription, edit the details of the form and cancel the plan.
 
-- User and admin registration
-- Integration with Mercado Pago for payments
-- Accessible and user-friendly training platform
-- Responsive design for mobile and desktop devices.
-- UI components developed with NextUI.
+### For the coach
+
+An admin panel that separates new, active and inactive subscribers, to know who needs attention first.
+
+### Open content
+
+Articles about training, habits and nutrition, frequently asked questions and information about the team, available without creating an account.
+
+## Challenges and solutions
+
+- **Subscriptions in sync:** Mercado Pago notifies the server every time a payment changes. Each notification is validated before the account is updated.
+- **Protected access:** Google sign-in is combined with signed sessions, and private routes check who is making each request.
+- **An organised server:** the API, built with Express and TypeScript, separates business rules, data and routes, which makes it easier to maintain.
+- **Automatic alerts:** emails and error notifications sent to Discord to detect problems quickly.
+
+## The redesign
+
+The second version renews the public website with Next.js 15 and React 19: clearer pages, animations on scroll and a step-by-step explanation of the plan. In this online version, user sign-in is disabled.

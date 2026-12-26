@@ -28,10 +28,14 @@ const categories = projects.map(({ data }) => data.category);
 
   onPageLoad((signal) => {
     const root = document.querySelector<HTMLElement>('[data-projects]');
-    if (!root) return;
+    const toolbar = root?.querySelector<HTMLElement>('[data-projects-toolbar]');
+    if (!root || !toolbar) return;
+
+    let latest: ViewTransition | undefined;
 
     const html = document.documentElement;
     const filters = [...root.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+    const options = [...root.querySelectorAll<HTMLButtonElement>('[data-columns-option]')];
     const cards = [...root.querySelectorAll<HTMLElement>('[data-project]')];
     const images = [...root.querySelectorAll<HTMLImageElement>('[data-project] img[sizes]')];
     const gridSizes = images.map((image) => image.sizes);
@@ -44,10 +48,50 @@ const categories = projects.map(({ data }) => data.category);
       });
     };
 
-    const applySizes = () => {
+    const applyColumns = () => {
+      options.forEach((button) =>
+        button.setAttribute('aria-pressed', String(button.dataset.columnsOption === html.dataset.columns)),
+      );
       images.forEach((image, index) => {
         image.sizes = html.dataset.columns === '1' ? SINGLE_SIZES : gridSizes[index];
       });
+    };
+
+    const visibleCards = () =>
+      cards.filter((card) => {
+        const { top, bottom, height } = card.getBoundingClientRect();
+        return height > 0 && bottom > 0 && top < innerHeight;
+      });
+
+    const nameCards = () =>
+      visibleCards().forEach((card) => {
+        card.style.viewTransitionName = `project-${cards.indexOf(card)}`;
+      });
+
+    const updateInPlace = (update: () => void) => {
+      const offset = toolbar.getBoundingClientRect().bottom;
+      const anchor = visibleCards().find((card) => card.getBoundingClientRect().bottom > offset);
+      const top = anchor?.getBoundingClientRect().top ?? 0;
+      update();
+      if (anchor) scrollBy({ top: anchor.getBoundingClientRect().top - top, behavior: 'instant' });
+    };
+
+    const animateLayout = async (update: () => void) => {
+      if (!('startViewTransition' in document) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        updateInPlace(update);
+        return;
+      }
+      html.dataset.layoutChange = '';
+      nameCards();
+      const transition = document.startViewTransition(() => {
+        updateInPlace(update);
+        nameCards();
+      });
+      latest = transition;
+      await transition.finished;
+      if (latest !== transition) return;
+      delete html.dataset.layoutChange;
+      cards.forEach((card) => card.style.removeProperty('view-transition-name'));
     };
 
     root.addEventListener(
@@ -65,10 +109,13 @@ const categories = projects.map(({ data }) => data.category);
           return;
         }
 
-        if (!event.target.closest('[data-columns-toggle]')) return;
-        const columns = html.dataset.columns === '1' ? '2' : '1';
-        html.dataset.columns = columns;
-        applySizes();
+        const columns = event.target.closest<HTMLElement>('[data-columns-option]')?.dataset.columnsOption;
+        if (!columns) return;
+        if (columns === html.dataset.columns) return;
+        void animateLayout(() => {
+          html.dataset.columns = columns;
+          applyColumns();
+        });
         try {
           localStorage.setItem('columns', columns);
         } catch {
@@ -79,6 +126,6 @@ const categories = projects.map(({ data }) => data.category);
     );
 
     applyFilter(new URLSearchParams(location.search).get(PARAM));
-    applySizes();
+    applyColumns();
   });
 </script>

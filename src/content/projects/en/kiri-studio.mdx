@@ -22,29 +22,35 @@ cover:
   alt: Screenshot of Kiri Studio website
 ---
 
-# Kiri Studio
+Kiri Studio is a portfolio template for creative teams with two complete visual modes, light and dark. It adds an animated menu and a custom cursor while keeping keyboard access and support for people who prefer less motion.
 
-Kiri Studio is a portfolio template for creative teams with two complete visual modes. The visitor's theme choice is remembered, work and articles come from typed collections, and the animated menu and custom cursor add character while keeping keyboard access and reduced-motion support.
+## The design
 
-![Screenshot of Kiri Studio website](../../../assets/projects/kiri-studio.webp)
+I started from typography with a strong presence and an accent colour over almost flat backgrounds. Light and dark are not an automatic inversion: each has its own palette, chosen so the site keeps its character in both.
 
-## Key Features
+## What it includes
 
-- **Light and dark:** the theme is resolved before the first paint, so there is no flash.
-- **Fullscreen menu:** a hover carousel with a blur effect and the current page highlighted.
-- **Work and blog:** case studies and a paginated blog with its own RSS feed.
-- **Smooth scrolling:** Lenis synced with GSAP ScrollTrigger.
-- **Multi-step contact form:** Zod validation, rate limiting and delivery through Resend.
+### Work
 
-## Tech Stack
+Case studies with a cover, tags, client and date, plus optional images for the grid and for hover. Featured ones appear on the home page.
 
-- Astro 7
-- Tailwind CSS 4
-- TypeScript
-- GSAP
-- Lenis
-- MDX
-- Astro Actions
-- Zod
-- Resend
-- Upstash Redis
+### Blog
+
+Posts by topic, with reading time, pagination and their own RSS feed.
+
+### Contact
+
+A form in steps, so asking for a quote feels like a conversation rather than paperwork.
+
+## The details
+
+- **Theme without flashes:** it is resolved before the page is drawn. It follows the system until the visitor chooses, and then remembers the choice.
+- **Fullscreen menu:** sections are browsed with a blur effect. It closes with Escape and returns the focus to where it was.
+- **Custom cursor:** it changes over interactive elements and stays accurate while the page moves.
+
+## Technical challenges
+
+- **Scroll and animations in sync:** Lenis smooth scrolling and GSAP animations share the same rhythm, so sections never drift apart.
+- **Declarative animations:** they are added with attributes in the HTML and handled by a single library.
+- **Controlled copy:** all of it comes from one file, and if something is missing the error shows up before publishing.
+- **Flexible form:** the service that sends the emails can be changed by editing a single file.

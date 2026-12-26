@@ -22,28 +22,34 @@ cover:
   alt: Captura de pantalla del sitio web Brass Studio
 ---
 
-# Brass Studio
+Brass Studio es un template para estudios de marca y diseño digital que ofrecen estrategia, identidad y web en un mismo lugar. Un hero en video y una breve intro de carga marcan el tono desde el primer segundo.
 
-Brass Studio es un template para estudios de marca y diseño digital que ofrecen estrategia, identidad y web en un mismo lugar. Un hero en video y una breve intro de carga marcan el tono, mientras que los servicios, proyectos y artículos viven en colecciones de Markdown tipadas.
+## El diseño
 
-![Captura de pantalla del sitio web Brass Studio](../../../assets/projects/brass-studio.webp)
+La idea fue que se sintiera como el sitio de un estudio real y no como una plantilla. El video ocupa toda la portada, la barra de navegación flota sobre el contenido y se aclara sola cuando pasa por una sección oscura, y un reloj muestra la hora local de quien visita.
 
-## Características principales
+## Qué incluye
 
-- **Hero en video:** la pantalla de carga se va recién cuando el video puede reproducirse, y aparece una sola vez por visita.
-- **Transiciones entre páginas:** la barra de navegación queda fija mientras la página nueva entra desde abajo.
-- **Filtros automáticos:** cada categoría de los proyectos se convierte sola en un filtro.
-- **Animaciones declarativas:** las animaciones de GSAP se agregan con un atributo en el HTML.
-- **Formulario de contacto:** validación en el servidor, límite de envíos y entrega con Resend, y funciona sin JavaScript.
+### Proyectos
 
-## Tecnologías
+Cada caso tiene ubicación, año, industria, duración y entregables. Las categorías se convierten solas en filtros, y la portada elige tres proyectos al azar en cada visita.
 
-- Astro 7
-- Tailwind CSS 4
-- TypeScript
-- GSAP
-- Lenis
-- MDX
-- Astro Actions
-- Resend
-- Upstash Redis
+### Servicios
+
+Cada servicio tiene su propia página, con resumen, duración y galería. Al agregar uno nuevo, aparece solo en la portada y en la lista de otros servicios.
+
+### Estudio, blog y contacto
+
+La página del estudio presenta al equipo y la forma de trabajo. El blog calcula el tiempo de lectura y arma el índice de cada artículo.
+
+## Movimiento
+
+- **Pantalla de carga:** se retira cuando el video está listo, con un máximo de seis segundos, y aparece una sola vez por visita.
+- **Cambio de página:** la barra de navegación queda en su lugar mientras la página nueva entra desde abajo.
+- **Animaciones reutilizables:** se agregan con un atributo en el HTML, sin escribir código para cada una. Sin JavaScript, todo el texto sigue visible.
+
+## Pensado para adaptarse
+
+- **Cambiar la marca es simple:** el nombre, las tipografías, los colores y los textos están cada uno en un solo lugar.
+- **Contacto confiable:** siete campos validados en el servidor, protección contra spam y entrega por mail. Funciona incluso sin JavaScript.
+- **Listo para buscadores:** títulos, descripciones, imágenes para compartir, datos estructurados, RSS y mapa del sitio.

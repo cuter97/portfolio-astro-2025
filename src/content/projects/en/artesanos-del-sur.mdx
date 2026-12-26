@@ -22,23 +22,36 @@ cover:
   alt: Screenshot of Artesano del sur website
 ---
 
-# Artesano del sur
+Artesano del Sur is an Argentine brand of handmade ceramics. I designed and built its website as a digital catalogue in Spanish and English, where each piece has its own space and the work behind it is told.
 
-This project is a digital catalog for **'Artesano del Sur'**, a brand of handcrafted products.  
-The website is built with **Astro** to optimize performance, **Tailwind CSS** for fast layout styling, and **GSAP** to add smooth animations that complement the artisanal aesthetic.  
-The site is bilingual and allows visitors to explore unique handmade pieces.
+## The design
 
-![Screenshot of Artesano del sur website](../../../assets/projects/artesanos-del-sur.webp)
+The challenge was to show one-of-a-kind pieces without ending up with a cold store. I chose a dark background that makes the ceramics stand out, a rounded typeface with a handmade feel and a terracotta colour for the buttons. The irregular shapes behind the photos are a reminder that nothing comes out of a mould.
 
-## Challenge and Solutions
+## What it includes
 
-- Implemented an accessible multilingual structure using dynamic routes.
-- Achieved smooth animations with GSAP without compromising performance.
-- Leveraged Astro Islands to render only what's needed and improve load times.
+### Catalogue
+
+Bowls and jars with a photo gallery, measurements, capacity, materials and care tips. Products can be filtered by type, and each page can link to MercadoLibre or Amazon when the piece is listed there.
+
+### Story
+
+A page dedicated to the artisan and their way of understanding the craft.
+
+### Blog
+
+Posts about the process, such as the journey of a lump of clay until it becomes a bowl.
+
+## Challenges and solutions
+
+- **Truly bilingual:** products, posts and addresses are in Spanish and English, not only the menus.
+- **Easy to update:** each product is a file with its photos and details. I left a written guide for adding products and posts without touching the code.
+- **Lightweight:** the site is generated with Astro and sends almost no JavaScript to the browser.
+- **Smooth animations:** built with GSAP, they accompany the navigation, the cards and the home page sections.
 
 ## Features
 
-- Responsive design with mobile-first focus
-- GSAP animations for smooth and engaging transitions
-- Bilingual navigation
-- Sections like story, blog, and product catalog
+- Design adapted to phones, tablets and computers.
+- Catalogue and blog with pagination.
+- Blog RSS feed in each language.
+- Sitemap and tags for search engines.

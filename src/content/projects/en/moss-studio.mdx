@@ -22,28 +22,35 @@ cover:
   alt: Screenshot of Moss Studio website
 ---
 
-# Moss Studio
+Moss Studio is a template for small creative studios that want to look established. It combines monospaced typography with smooth page transitions, and a flat design that lets the work speak.
 
-Moss Studio is a template for small creative studios that want to look established. It combines a distinctive monospaced type system with smooth page transitions, and concentrates the rebranding in the site settings and design tokens.
+## The design
 
-![Screenshot of Moss Studio website](../../../assets/projects/moss-studio.webp)
+Everything starts from the typography. I used two monospaced families and adjusted the size scale, because each character in these typefaces takes up more width. The rest is intentionally restrained: no shadows and no blur. Depth comes from thin lines and movement.
 
-## Key Features
+The whole palette is six colours, so changing it transforms the entire site.
 
-- **Seamless transitions:** the navigation and the scroll stay alive between pages.
-- **Monospaced type:** two font families with a scale adjusted to their width.
-- **Case studies:** each project is a file with cover, client, tags and date.
-- **Services with their own page:** including a spec table with starting price and delivery time.
-- **Journal:** every entry builds its own table of contents and joins the RSS feed.
+## What it includes
 
-## Tech Stack
+### Projects
 
-- Astro 7
-- Tailwind CSS 4
-- TypeScript
-- GSAP
-- Lenis
-- MDX
-- Astro Actions
-- Resend
-- Upstash Redis
+Case studies with a cover, client, tags and date. The ones marked as featured move to the home page.
+
+### Services
+
+Each service has its page and a table with starting price and delivery time. If a detail is missing, the row is left out instead of showing up empty.
+
+### Journal
+
+Posts build their own index from their headings and join the RSS feed and the sitemap automatically.
+
+## Seamless navigation
+
+When moving from one page to another, the navigation and the scroll stay active and the content fades into the next. Browsing the site never leaves a blank screen.
+
+## Technical challenges
+
+- **Local images:** they are optimised when the site is published and none depends on an outside service.
+- **A single source for the brand:** the studio name is written in one file and reaches the whole site from there.
+- **Real contact:** the form is validated on the server, has spam protection and rate limiting, and is delivered by email.
+- **Ready for search engines:** canonical addresses, share images, RSS and sitemap.

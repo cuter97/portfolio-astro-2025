@@ -6,12 +6,13 @@ import { cn } from '@/lib/utils';
 
 interface Props {
   src: ImageMetadata;
+  alt?: string;
   sizes: string;
   priority?: boolean;
   class?: string;
 }
 
-const { src, sizes, priority = false, class: className } = Astro.props;
+const { src, alt = '', sizes, priority = false, class: className } = Astro.props;
 const backdrop = await getImage({ src, width: 96, height: 54, layout: 'none' });
 ---
 
@@ -26,6 +27,6 @@ const backdrop = await getImage({ src, width: 96, height: 54, layout: 'none' });
     class="absolute inset-0 size-full scale-125 object-cover blur-xl brightness-90"
   />
   <div class="relative aspect-video w-[84%] overflow-hidden rounded-lg shadow-2xl transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none">
-    <OptimizedImage src={src} alt="" sizes={sizes} priority={priority} class="size-full object-cover" />
+    <OptimizedImage src={src} alt={alt} sizes={sizes} priority={priority} class="size-full object-cover" />
   </div>
 </div>

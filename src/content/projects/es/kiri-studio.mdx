@@ -22,29 +22,35 @@ cover:
   alt: Captura de pantalla del sitio web Kiri Studio
 ---
 
-# Kiri Studio
+Kiri Studio es un template de portfolio para equipos creativos con dos modos visuales completos, claro y oscuro. Suma un menú animado y un cursor propio, sin perder el acceso por teclado ni el soporte para quienes prefieren menos movimiento.
 
-Kiri Studio es un template de portfolio para equipos creativos con dos modos visuales completos. La elección de tema de cada visitante queda guardada, los trabajos y artículos salen de colecciones tipadas, y el menú animado y el cursor personalizado suman carácter sin perder el acceso por teclado ni el soporte para movimiento reducido.
+## El diseño
 
-![Captura de pantalla del sitio web Kiri Studio](../../../assets/projects/kiri-studio.webp)
+Partí de una tipografía con mucha presencia y un color de acento sobre fondos casi planos. El modo claro y el oscuro no son una inversión automática: cada uno tiene su propia paleta, pensada para que el sitio conserve su carácter en los dos.
 
-## Características principales
+## Qué incluye
 
-- **Claro y oscuro:** el tema se resuelve antes de que se dibuje la página, así que no hay parpadeo.
-- **Menú a pantalla completa:** un carrusel con efecto de desenfoque y la página actual resaltada.
-- **Trabajos y blog:** casos de estudio y un blog paginado con su propio RSS.
-- **Scroll suave:** Lenis sincronizado con GSAP ScrollTrigger.
-- **Formulario en pasos:** validación con Zod, límite de envíos y entrega con Resend.
+### Trabajos
 
-## Tecnologías
+Casos de estudio con portada, etiquetas, cliente y fecha, más imágenes opcionales para la grilla y para cuando se pasa el mouse. Los destacados aparecen en la portada.
 
-- Astro 7
-- Tailwind CSS 4
-- TypeScript
-- GSAP
-- Lenis
-- MDX
-- Astro Actions
-- Zod
-- Resend
-- Upstash Redis
+### Blog
+
+Artículos por tema, con tiempo de lectura, paginación y RSS propio.
+
+### Contacto
+
+Un formulario en pasos, para que pedir un presupuesto se sienta como una conversación y no como un trámite.
+
+## Los detalles
+
+- **Tema sin parpadeo:** se resuelve antes de dibujar la página. Sigue al sistema hasta que la persona elige, y después recuerda su elección.
+- **Menú a pantalla completa:** las secciones se recorren con un efecto de desenfoque. Se cierra con Escape y devuelve el foco a donde estaba.
+- **Cursor propio:** cambia sobre los elementos interactivos y se mantiene preciso mientras la página se mueve.
+
+## Desafíos técnicos
+
+- **Scroll y animaciones sincronizados:** el scroll suave de Lenis y las animaciones de GSAP comparten el mismo ritmo, así las secciones nunca se desfasan.
+- **Animaciones declarativas:** se agregan con atributos en el HTML y las maneja una sola librería.
+- **Textos controlados:** todos salen de un único archivo, y si falta uno, el error aparece antes de publicar.
+- **Formulario flexible:** el servicio que envía los mails se puede cambiar editando un solo archivo.

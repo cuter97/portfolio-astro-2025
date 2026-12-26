@@ -22,28 +22,35 @@ cover:
   alt: Captura de pantalla del sitio web Moss Studio
 ---
 
-# Moss Studio
+Moss Studio es un template para estudios creativos chicos que quieren verse consolidados. Combina una tipografía monoespaciada con transiciones fluidas entre páginas, y un diseño plano que deja hablar al trabajo.
 
-Moss Studio es un template para estudios creativos chicos que quieren verse consolidados. Combina un sistema tipográfico monoespaciado con transiciones fluidas entre páginas, y concentra el cambio de marca en la configuración del sitio y los tokens de diseño.
+## El diseño
 
-![Captura de pantalla del sitio web Moss Studio](../../../assets/projects/moss-studio.webp)
+Todo parte de la tipografía. Usé dos familias monoespaciadas y ajusté la escala de tamaños, porque en estas letras cada carácter ocupa más ancho. El resto es intencionalmente sobrio: sin sombras ni desenfoques. La profundidad la dan las líneas finas y el movimiento.
 
-## Características principales
+La paleta completa son seis colores, así que cambiarla transforma todo el sitio.
 
-- **Transiciones fluidas:** la navegación y el scroll siguen activos entre páginas.
-- **Tipografía monoespaciada:** dos familias con una escala ajustada a su ancho.
-- **Casos de estudio:** cada proyecto es un archivo con portada, cliente, etiquetas y fecha.
-- **Servicios con página propia:** incluye una tabla con precio inicial y tiempo de entrega.
-- **Blog:** cada artículo arma su propio índice y se suma al RSS.
+## Qué incluye
 
-## Tecnologías
+### Proyectos
 
-- Astro 7
-- Tailwind CSS 4
-- TypeScript
-- GSAP
-- Lenis
-- MDX
-- Astro Actions
-- Resend
-- Upstash Redis
+Casos de estudio con portada, cliente, etiquetas y fecha. Los que se marcan como destacados pasan a la portada.
+
+### Servicios
+
+Cada servicio tiene su página y una tabla con precio inicial y tiempo de entrega. Si falta un dato, la fila no se muestra, en lugar de quedar vacía.
+
+### Journal
+
+Los artículos arman su propio índice a partir de los títulos y se suman solos al RSS y al mapa del sitio.
+
+## Navegación sin cortes
+
+Al pasar de una página a otra, la navegación y el scroll siguen activos y el contenido se funde con el siguiente. Moverse por el sitio nunca deja la pantalla en blanco.
+
+## Desafíos técnicos
+
+- **Imágenes propias:** se optimizan al publicar y ninguna depende de un servicio externo.
+- **Una sola fuente para la marca:** el nombre del estudio se escribe en un único archivo y desde ahí llega a todo el sitio.
+- **Contacto real:** el formulario se valida en el servidor, tiene protección contra spam y límite de envíos, y llega por mail.
+- **Preparado para buscadores:** direcciones canónicas, imágenes para compartir, RSS y mapa del sitio.

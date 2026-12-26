@@ -23,29 +23,34 @@ cover:
   alt: Screenshot of Catbrew website
 ---
 
-# Catbrew
+Catbrew is an online store template for coffee roasters. Astro handles the design and the site, while products, prices, stock, orders and payments are managed in Shopify. The brand gets a design of its own without giving up the tools of a professional store.
 
-Catbrew is an online store template for coffee roasters. Astro handles the design and the front end, while products, prices, stock, orders and payments stay in Shopify and reach the site through the Storefront API.
+## The design
 
-![Screenshot of Catbrew website](../../../assets/projects/catbrew.webp)
+I wanted to get away from the typical generic store. Catbrew has a character, a video on the first screen, bold typography and a warm palette that suits the product. The tone is part of the design too: "specialty coffee for curious cats".
 
-## Key Features
+## How people buy
 
-- **Always up to date:** a new product or a price change shows on the site in about a minute, without a deploy.
-- **Filterable shop:** by category, process, brewing method, tasting note, stock and sale, with the choice kept in the URL.
-- **Cart drawer:** live prices, automatic discounts and a free shipping progress bar.
-- **Private cart:** the cart id lives in an HttpOnly cookie and never reaches the browser code.
-- **Content from the admin:** promotions and journal posts are edited in Shopify.
+### A shop that filters itself
 
-## Tech Stack
+Products can be filtered by category, process, brewing method, tasting note, stock and sale. A filter only appears when it separates something, and the selection stays in the address so it can be shared.
 
-- Astro 7
-- Shopify Storefront API
-- Tailwind CSS 4
-- TypeScript
-- GSAP
-- Lenis
-- Astro Actions
-- Resend
-- Upstash Redis
-- Netlify
+### Product pages made for coffee
+
+Each product shows tasting notes, region, process, altitude and cup profile. If a detail does not exist, its place disappears: a mug shows only what it has.
+
+### Cart and payment
+
+The cart opens on the side, with live prices, automatic discounts and a bar showing how much is left for free shipping. A product can also be bought directly, without losing what was already saved. Payment happens in Shopify's own checkout.
+
+## Everything from the Shopify admin
+
+- **Products and prices:** a change reaches the site in about a minute, without publishing it again.
+- **Promotions:** announced in the top bar, in the menu and on the matching products.
+- **Journal:** posts are written in Shopify and shown with the design of the site.
+
+## Technical challenges
+
+- **A secure cart:** its identifier is stored in a cookie that browser code cannot read.
+- **Fast purchases without errors:** cart requests are processed one at a time, so two quick clicks never create two carts.
+- **Speed with fresh data:** pages are served from a content delivery network and renewed every 60 seconds.

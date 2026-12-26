@@ -22,28 +22,34 @@ cover:
   alt: Screenshot of Brass Studio website
 ---
 
-# Brass Studio
+Brass Studio is a template for brand and digital studios that offer strategy, identity and web under one roof. A video hero and a short loading intro set the tone from the first second.
 
-Brass Studio is a template for brand and digital studios that offer strategy, identity and web under one roof. A video hero and a short loading intro set the tone, while services, projects and posts live in typed Markdown collections.
+## The design
 
-![Screenshot of Brass Studio website](../../../assets/projects/brass-studio.webp)
+The idea was for it to feel like the website of a real studio rather than a template. The video fills the first screen, the navigation bar floats over the content and turns light on its own over dark sections, and a clock shows the visitor's local time.
 
-## Key Features
+## What it includes
 
-- **Video hero:** the loading screen lifts only when the video can play, and shows once per visit.
-- **Page transitions:** the navbar stays in place while the new page wipes in from the bottom.
-- **Self-building filters:** every category in the project files becomes a filter on its own.
-- **Declarative animations:** GSAP reveals are added with an attribute in the markup.
-- **Contact form:** server-side validation, rate limiting and delivery through Resend, and it works without JavaScript.
+### Projects
 
-## Tech Stack
+Each case has a location, year, industry, timeline and deliverables. Categories become filters on their own, and the home page picks three projects at random on every visit.
 
-- Astro 7
-- Tailwind CSS 4
-- TypeScript
-- GSAP
-- Lenis
-- MDX
-- Astro Actions
-- Resend
-- Upstash Redis
+### Services
+
+Each service has its own page, with a summary, duration and gallery. A new one appears by itself on the home page and in the list of other services.
+
+### Studio, blog and contact
+
+The studio page introduces the team and the way of working. The blog calculates reading time and builds the index of each post.
+
+## Motion
+
+- **Loading screen:** it leaves when the video is ready, after six seconds at most, and shows only once per visit.
+- **Page changes:** the navigation bar stays in place while the new page comes in from the bottom.
+- **Reusable animations:** they are added with an attribute in the HTML, without writing code for each one. Without JavaScript, all the text stays visible.
+
+## Made to adapt
+
+- **Rebranding is simple:** the name, typefaces, colours and copy each live in a single place.
+- **Reliable contact:** seven fields validated on the server, spam protection and email delivery. It works even without JavaScript.
+- **Ready for search engines:** titles, descriptions, share images, structured data, RSS and sitemap.

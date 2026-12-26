@@ -23,29 +23,34 @@ cover:
   alt: Captura de pantalla del sitio web Catbrew
 ---
 
-# Catbrew
+Catbrew es un template de tienda online para tostadores de café. Astro se ocupa del diseño y del sitio, mientras que los productos, precios, stock, pedidos y pagos se manejan desde Shopify. Así, la marca tiene un diseño propio sin perder las herramientas de una tienda profesional.
 
-Catbrew es un template de tienda online para tostadores de café. Astro se ocupa del diseño y el frontend, mientras que los productos, precios, stock, pedidos y pagos quedan en Shopify y llegan al sitio por la Storefront API.
+## El diseño
 
-![Captura de pantalla del sitio web Catbrew](../../../assets/projects/catbrew.webp)
+Quise alejarme de la típica tienda genérica. Catbrew tiene un personaje, una portada en video, tipografía con mucho cuerpo y una paleta cálida que acompaña al producto. El tono también es parte del diseño: "café de especialidad para gatos curiosos".
 
-## Características principales
+## Cómo se compra
 
-- **Siempre actualizada:** un producto nuevo o un cambio de precio aparece en el sitio en cerca de un minuto, sin volver a publicar.
-- **Catálogo filtrable:** por categoría, proceso, método de preparación, nota de cata, stock y oferta, con la selección guardada en la URL.
-- **Carrito lateral:** precios en vivo, descuentos automáticos y barra de progreso para el envío gratis.
-- **Carrito privado:** el identificador vive en una cookie HttpOnly y nunca llega al código del navegador.
-- **Contenido desde el panel:** las promociones y los artículos del blog se editan en Shopify.
+### Un catálogo que se filtra solo
 
-## Tecnologías
+Se puede filtrar por categoría, proceso, método de preparación, nota de cata, stock y ofertas. Un filtro solo aparece cuando sirve para separar productos, y la selección queda en la dirección para poder compartirla.
 
-- Astro 7
-- Shopify Storefront API
-- Tailwind CSS 4
-- TypeScript
-- GSAP
-- Lenis
-- Astro Actions
-- Resend
-- Upstash Redis
-- Netlify
+### Fichas pensadas para café
+
+Cada producto muestra notas de cata, región, proceso, altitud y perfil en taza. Si un dato no existe, su lugar desaparece: una taza muestra solo lo que tiene.
+
+### Carrito y pago
+
+El carrito se abre al costado, con precios en vivo, descuentos automáticos y una barra que indica cuánto falta para el envío gratis. También se puede comprar un producto directamente, sin perder lo que ya estaba guardado. El pago se hace en el checkout de Shopify.
+
+## Todo desde el panel de Shopify
+
+- **Productos y precios:** un cambio aparece en el sitio en cerca de un minuto, sin volver a publicarlo.
+- **Promociones:** se anuncian en la barra superior, en el menú y en los productos que correspondan.
+- **Blog:** los artículos se escriben en Shopify y se muestran con el diseño del sitio.
+
+## Desafíos técnicos
+
+- **Un carrito seguro:** su identificador se guarda en una cookie que el código del navegador no puede leer.
+- **Compras rápidas sin errores:** los pedidos al carrito se procesan de a uno, así dos clics seguidos nunca crean dos carritos.
+- **Velocidad y datos al día:** las páginas se sirven desde una red de distribución y se renuevan cada 60 segundos.

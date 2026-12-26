@@ -23,27 +23,39 @@ cover:
   alt: Captura de pantalla del sitio web Hotel Palacio de los Velada
 ---
 
-# Hotel Palacio de los Velada
+El Hotel Palacio de los Velada ocupa un palacio del siglo XVI en el casco histórico de Ávila, a 50 metros de la Catedral. Diseñé y desarrollé su nuevo sitio con Altipla Consulting, con una idea clara: que el edificio sea el protagonista y que reservar esté siempre a mano.
 
-El Hotel Palacio de los Velada ocupa un palacio del siglo XVI en Ávila, a metros de la Catedral. Diseñé y desarrollé su sitio con Altipla Consulting, buscando que el edificio sea el protagonista y que reservar esté siempre a mano.
+## El diseño
 
-![Captura de pantalla del sitio web Hotel Palacio de los Velada](../../../assets/projects/hotel-palacio-de-los-velada.webp)
+El patio, los arcos y la piedra marcan el tono. La portada abre con el patio del palacio, un titular corto y el buscador de reservas. Los arcos vuelven a aparecer en las fotos de las habitaciones y en las galerías, para que el sitio se sienta parte del mismo lugar.
 
-## Características principales
+La navegación tiene dos niveles: una barra con las secciones principales y un menú a pantalla completa que se abre como un telón y muestra una foto de cada sección.
 
-- **Buscador de reservas en la portada:** fechas, huéspedes y código promocional, preparado para el motor OneTBooking.
-- **Menú a pantalla completa:** se abre como un telón y muestra una imagen de cada sección.
-- **Restaurantes con página propia:** igual que las habitaciones, los eventos y las ofertas.
-- **Español e inglés:** conserva las direcciones del sitio anterior para no perder enlaces.
-- **Formularios seguros:** contacto y eventos, con límite de envíos y entrega por mail.
+## Páginas principales
 
-## Tecnologías
+### El hotel
 
-- Astro 7
-- Tailwind CSS 4
-- TypeScript
-- GSAP
-- Lenis
-- Astro Actions
-- Resend
-- Upstash Redis
+Cuenta la historia del palacio con una línea de tiempo en la que el año va cambiando a medida que se baja, y un recorrido por un día en el hotel, de la mañana a la noche.
+
+### Habitaciones y restaurantes
+
+Las habitaciones y los tres restaurantes tienen página propia, con galería, servicios, horarios y ubicación dentro del edificio.
+
+### Eventos
+
+Bodas, reuniones de empresa, jardín y celebraciones se presentan en pestañas, cada una con sus fotos y los montajes posibles. El botón de cada espacio lleva al formulario con el tipo de evento ya elegido.
+
+### Entorno
+
+Reúne cómo llegar en auto, tren, autobús o avión, y los lugares para visitar cerca del hotel.
+
+## Reservas siempre a mano
+
+El buscador está en la portada y, cuando deja de verse, aparece una barra fija con las mismas opciones. En el celular se convierte en un botón que ocupa todo el ancho. Todo quedó preparado para conectarse con el motor de reservas OneTBooking.
+
+## Detrás del sitio
+
+- **Contenido ordenado:** habitaciones, ofertas y restaurantes son archivos independientes, así que sumar o cambiar uno no requiere tocar el diseño.
+- **Dos idiomas:** español e inglés, conservando las direcciones del sitio anterior para no perder enlaces.
+- **Animaciones con criterio:** se desactivan para quienes prefieren menos movimiento, y el contenido se ve aunque falle JavaScript.
+- **Formularios protegidos:** validación en el servidor, límite de envíos y entrega por mail.
