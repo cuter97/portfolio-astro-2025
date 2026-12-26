@@ -1,4 +1,4 @@
-import { Check, FileText, Github, Linkedin, Mail } from "lucide-react"
+import { Check, Github, Linkedin, Mail } from "lucide-react"
 import { Button } from "../ui/button"
 import { CustomTooltip } from "./CustomTooltip"
 import { useState } from "react";
@@ -53,18 +53,6 @@ export const ButtonsInfo = ({ lang }: { lang: keyof typeof lenguages }) => {
         <Button variant="ghost" size="icon" asChild aria-label={t("tooltips.viewLinkedin")}>
           <a href={linkedin} target="_blank" rel="noopener noreferrer">
             <Linkedin className="w-6 h-6 text-terciary" />
-          </a>
-        </Button>
-      </CustomTooltip>
-
-      <CustomTooltip description={t("tooltips.viewResume")}>
-        <Button variant="ghost" size="icon" asChild aria-label={t("tooltips.viewResume")}>
-          <a
-            href={lang === "es" ? "/pdf/cv-es.pdf" : "/pdf/cv-en.pdf"}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <FileText className="w-6 h-6 text-terciary" />
           </a>
         </Button>
       </CustomTooltip>

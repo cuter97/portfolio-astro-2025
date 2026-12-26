@@ -46,9 +46,7 @@ export const labels = {
     tooltips: {
       copyEmail: "Copy email",
       viewGithub: "View GitHub Profile",
-      viewLinkedin: "View LinkedIn Profile",
-      viewResume: "View Resume",
-      viewWebsite: "View Website",
+      viewLinkedin: "View LinkedIn Profile",      viewWebsite: "View Website",
       viewCode: "View Code",
       viewCompany: "View Company Website",
       viewCarrer: "View Carrer",
@@ -140,9 +138,7 @@ export const labels = {
       nav: {
         navegation: "Navegation",
         links: "Links",
-        resources: "Resources",
-        resume: "Resume",
-        talk: "Let's Talk?"
+        resources: "Resources",        talk: "Let's Talk?"
       },
       power: "Powered by",
     },
@@ -202,9 +198,7 @@ export const labels = {
     tooltips: {
       copyEmail: "Copiar correo",
       viewGithub: "Ver perfil de GitHub",
-      viewLinkedin: "Ver perfil de LinkedIn",
-      viewResume: "Ver currículum",
-      viewWebsite: "Ver sitio web",
+      viewLinkedin: "Ver perfil de LinkedIn",      viewWebsite: "Ver sitio web",
       viewCode: "Ver código",
       viewCompany: "Ver sitio de la empresa",
       viewCarrer: "Ver carrera",
@@ -296,9 +290,7 @@ export const labels = {
       nav: {
         navegation: "Navegación",
         links: "Enlaces",
-        resources: "Recursos",
-        resume: "Currículum",
-        talk: "¿Hablamos?"
+        resources: "Recursos",        talk: "¿Hablamos?"
       },
       power: "Desarrollado con",
     },

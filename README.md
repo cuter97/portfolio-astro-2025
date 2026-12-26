@@ -38,7 +38,6 @@ Includes RSS, `robots.txt`, a custom 404 page, and a commercial license that all
 /
 ├── public/                 # Static files
 │   ├── fonts/              # Custom fonts
-│   └── pdf/                # PDF files (resume)
 ├── src/
 │   ├── assets/             # Images and resources
 │   ├── components/         # Reusable components
@@ -276,7 +275,6 @@ Before deploying, make sure to:
 - [ ] Update `src/lib/const.ts` with your data
 - [ ] Modify translations in `src/i18n/ui.ts`
 - [ ] Add your profile picture in `src/assets/`
-- [ ] Add your resume in `public/pdf/` with the name `cv-en.pdf` and `cv-es.pdf`
 - [ ] Customize colors in `src/styles/global.css`
 - [ ] Add your projects in `src/content/projects/`
 - [ ] Add your experience in `src/content/experiences/`
