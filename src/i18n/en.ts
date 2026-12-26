@@ -3,7 +3,7 @@ export const en = {
   'nav.skip': 'Skip to content',
   'nav.projects': 'Projects',
   'nav.about': 'About',
-  'profile.role': 'Full Stack Developer',
+  'profile.role': 'Designer and Full Stack Developer',
   'profile.location': 'Rio Negro, Argentina',
   'profile.availability': 'Available for work',
   'experience.title': 'Work Experience',
@@ -17,7 +17,7 @@ export const en = {
   'certifications.title': 'Certifications',
   'about.title': 'About me',
   'about.intro':
-    'I focus on full stack development and UX/UI design, combining the technical side with the visual aspect of projects. I enjoy learning, experimenting, and understanding how things work — from new technologies and programming languages to topics like artificial intelligence, automation, and experience design. I really enjoy the process of building and improving, both professionally and personally.',
+    'I focus on UX/UI design and full stack development, combining the visual side of projects with the technical one. I enjoy learning, experimenting, and understanding how things work, from experience design and artificial intelligence to new technologies, programming languages and automation. I really enjoy the process of building and improving, both professionally and personally.',
   'about.life.title': 'Outside of work',
   'about.life.text':
     "Outside of coding, I love reading —especially fiction, philosophy, and psychology books— and spending time in nature. I live in a mountainous area with a lake, so I enjoy going to the beach to share mates with friends or heading into the mountains to build small shelters. I'm also passionate about woodworking, video games, and good moments with coffee or mate.",
@@ -43,10 +43,21 @@ export const en = {
   'about.areas.optimization.description':
     "I'm interested in connecting systems, improving performance, and finding practical solutions to real problems. I like when things work well, not just when they look good.",
   'theme.toggle': 'Switch between light and dark',
-  'footer.tagline': 'Building software with ♥ from Bariloche to the world.',
+  'locale.label': 'Language',
+  'profile.headline.start': 'Designer and full stack developer',
+  'profile.headline.middle': 'crafting',
+  'profile.headline.end': 'custom websites.',
+  'contact.write': 'Contact',
+  'contact.copy': 'Copy email',
+  'contact.copied': 'Copied',
+  'contact.connect': 'Connect',
+  'ventures.title': 'Ventures',
+  'ventures.store': 'Templates',
+  'nav.menu': 'Menu',
+  'footer.made': 'Made in Bariloche',
   '404.title': 'Page Not Found',
   '404.description': "Oops! The page you're looking for seems to have wandered off into the digital void.",
   '404.back': 'Go to Home',
   'meta.description':
-    'Agustin Castets, Full Stack Developer with experience in creating efficient and scalable web applications. Specialized in modern technologies in both the frontend and backend.',
+    'Agustin Castets, designer and full stack developer. I design and build custom websites and web applications that are fast and scalable, using modern technologies.',
 } as const;

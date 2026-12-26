@@ -1,0 +1,113 @@
+---
+import portrait from '@/assets/portfolio_img.webp';
+import Icon from '@/components/common/Icon.astro';
+import OptimizedImage from '@/components/common/OptimizedImage.astro';
+import Badge from '@/components/ui/Badge.astro';
+import Button from '@/components/ui/Button.astro';
+import ThemeToggle from '@/components/ui/ThemeToggle.astro';
+import Clock from '@/components/ui/sidebar/Clock.astro';
+import CopyEmail from '@/components/ui/sidebar/CopyEmail.astro';
+import LocaleMenu from '@/components/ui/sidebar/LocaleMenu.astro';
+import SidebarNav from '@/components/ui/sidebar/SidebarNav.astro';
+import SidebarSection from '@/components/ui/sidebar/SidebarSection.astro';
+import Toolkit from '@/components/ui/sidebar/Toolkit.astro';
+import { socials } from '@/config/socials.data';
+import { ventures } from '@/config/ventures.data';
+import { localizePath, useTranslations } from '@/i18n';
+import { email, name } from '@/lib/const';
+
+const { locale } = Astro.locals;
+const t = useTranslations(locale);
+---
+
+<aside
+  transition:persist={`sidebar-${locale}`}
+  class="bg-canvas px-gutter rounded-2xl flex flex-col gap-5 [scrollbar-width:thin] overflow-x-clip py-4 lg:sticky lg:top-(--spacing-frame) lg:h-[calc(100dvh-2*var(--spacing-frame))] lg:overflow-y-auto"
+>
+  <header class="border-line flex items-center justify-between border-b pb-4">
+    <a href={localizePath('/', locale)} class="type-item inline-flex items-center gap-3">
+      <OptimizedImage
+        src={portrait}
+        alt=""
+        width={40}
+        height={40}
+        loading="eager"
+        class="size-10 rounded-full object-cover"
+      />
+      {name}
+    </a>
+    <Clock />
+  </header>
+
+  <div class="space-y-4">
+    <p class="type-headline text-balance">
+      {t('profile.headline.start')} <span class="text-muted">{t('profile.headline.middle')}</span>{' '}
+      {t('profile.headline.end')}
+    </p>
+    <div class="grid grid-cols-2 gap-2">
+      <Button href={`mailto:${email}`}>
+        <Icon name="mail" class="size-5" />
+        {t('contact.write')}
+      </Button>
+      <CopyEmail />
+    </div>
+  </div>
+
+  <SidebarSection title={t('ventures.title')}>
+    <ul class="space-y-2">
+      {ventures.map((venture) => (
+        <li>
+          <a
+            href={venture.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="type-item group flex items-center gap-3"
+          >
+            <Badge icon={venture.icon} size="sm" />
+            <span class="underline-offset-4 group-hover:underline">{venture.name}</span>
+            <span class="type-label text-muted ml-auto">{t(venture.kind)}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </SidebarSection>
+
+  <div class="space-y-4 lg:mt-auto">
+    <SidebarSection title={t('skills.title')}>
+      <Toolkit />
+    </SidebarSection>
+
+    <SidebarSection title={t('nav.menu')}>
+      <SidebarNav />
+    </SidebarSection>
+
+    <SidebarSection title={t('contact.connect')}>
+      <ul class="flex gap-2">
+        {socials.map((social) => (
+          <li>
+            <a
+              href={social.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={social.name}
+              title={social.name}
+              class="bg-control hover:bg-ink hover:text-canvas grid size-10 place-items-center rounded-sm transition-colors"
+            >
+              <Icon name={social.icon} class="size-6" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </SidebarSection>
+
+    <footer class="flex items-center justify-between gap-2">
+      <p class="type-label text-muted">
+        © {new Date().getFullYear()} | {t('footer.made')}
+      </p>
+      <div class="-mr-2 flex items-center">
+        <ThemeToggle />
+        <LocaleMenu />
+      </div>
+    </footer>
+  </div>
+</aside>

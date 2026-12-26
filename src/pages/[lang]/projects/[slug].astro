@@ -1,7 +1,7 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import { render } from 'astro:content';
-import TechBadge from '@/components/ui/TechBadge.astro';
+import SkillBadge from '@/components/ui/SkillBadge.astro';
 import { locales, useTranslations } from '@/i18n';
 import Layout from '@/layouts/Layout.astro';
 import { contentSlug, getProjects, getProjectSkills } from '@/lib/content';
@@ -29,7 +29,7 @@ const { Content } = await render(project);
     <ul class="flex flex-wrap gap-2">
       {skills.map(({ data }) => (
         <li>
-          <TechBadge icon={data.icon} label={data.skill} />
+          <SkillBadge skill={data} />
         </li>
       ))}
     </ul>

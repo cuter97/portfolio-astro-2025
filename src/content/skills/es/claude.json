@@ -1,0 +1,8 @@
+{
+  "skill": "Claude",
+  "description": "Asistente de inteligencia artificial de Anthropic que ayuda a escribir, revisar y entender código, y a explorar ideas.",
+  "release": "Lanzado en marzo de 2023",
+  "icon": "claude",
+  "feed": true,
+  "lang": "es"
+}

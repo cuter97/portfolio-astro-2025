@@ -18,3 +18,7 @@ export async function getProjectSkills(project: CollectionEntry<'project'>): Pro
     return skill;
   });
 }
+
+export async function getToolkit(locale: Locale): Promise<CollectionEntry<'skill'>[]> {
+  return getCollection('skill', ({ data }) => data.lang === locale && data.feed);
+}

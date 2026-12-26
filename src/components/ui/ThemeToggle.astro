@@ -16,10 +16,9 @@ const t = useTranslations(Astro.locals.locale);
   data-theme-toggle
   aria-label={t('theme.toggle')}
   title={t('theme.toggle')}
-  class={cn('bg-control hover:bg-ink hover:text-canvas grid size-9 place-items-center transition-colors', className)}
+  class={cn('hover:text-muted grid size-9 place-items-center transition-colors', className)}
 >
-  <Icon name="moon" class="size-5 dark:hidden" />
-  <Icon name="sun" class="hidden size-5 dark:block" />
+  <Icon name="theme" class="size-6" />
 </button>
 
 <script>

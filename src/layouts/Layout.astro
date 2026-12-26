@@ -1,7 +1,8 @@
 ---
 import BaseHead from '@/components/common/BaseHead.astro';
 import ThemeScript from '@/components/common/ThemeScript.astro';
-import Sidebar from '@/components/ui/Sidebar.astro';
+import SkillCard from '@/components/ui/SkillCard.astro';
+import Sidebar from '@/components/ui/sidebar/Sidebar.astro';
 import { useTranslations } from '@/i18n';
 import '@/styles/global.css';
 
@@ -29,12 +30,12 @@ const t = useTranslations(locale);
     >
       {t('nav.skip')}
     </a>
-    <div class="lg:p-frame min-h-dvh lg:grid lg:grid-cols-[var(--spacing-sidebar)_minmax(0,1fr)]">
+    <div class="p-frame min-h-dvh lg:grid lg:grid-cols-[var(--spacing-sidebar)_minmax(0,1fr)]">
       <Sidebar />
-      <main id="content" tabindex="-1" class="bg-surface p-gutter outline-none">
+      <main id="content" tabindex="-1" class="p-gutter outline-none">
         <slot />
       </main>
     </div>
-    <div aria-hidden="true" class="page-frame"></div>
+    <SkillCard />
   </body>
 </html>

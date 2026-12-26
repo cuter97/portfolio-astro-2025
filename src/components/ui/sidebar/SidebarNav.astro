@@ -1,0 +1,43 @@
+---
+import Icon from '@/components/common/Icon.astro';
+import Button from '@/components/ui/Button.astro';
+import { localizePath, useTranslations, type TranslationKey } from '@/i18n';
+
+const { locale } = Astro.locals;
+const t = useTranslations(locale);
+
+const items: { path: string; label: TranslationKey }[] = [
+  { path: '/', label: 'nav.projects' },
+  { path: '/about', label: 'nav.about' },
+];
+---
+
+<nav aria-label={t('nav.label')} class="flex flex-wrap gap-2">
+  {items.map(({ path, label }) => {
+    const href = localizePath(path, locale);
+    return (
+      <Button
+        href={href}
+        variant="secondary"
+        size="sm"
+        data-nav-link
+        aria-current={Astro.url.pathname === href ? 'page' : undefined}
+        class="aria-[current]:bg-ink aria-[current]:text-canvas"
+      >
+        {t(label)}
+        <Icon name="arrow-up-right" class="size-5" />
+      </Button>
+    );
+  })}
+</nav>
+
+<script>
+  import { onPageLoad } from '@/lib/page-init';
+
+  onPageLoad(() => {
+    document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]').forEach((link) => {
+      if (link.pathname === location.pathname) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+  });
+</script>

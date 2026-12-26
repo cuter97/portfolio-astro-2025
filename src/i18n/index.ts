@@ -9,6 +9,8 @@ export const defaultLocale: Locale = 'en';
 
 export const languageTags: Record<Locale, string> = { en: 'en-US', es: 'es-ES' };
 
+export const languageNames: Record<Locale, string> = { en: 'English', es: 'Español' };
+
 const labels: Record<Locale, Record<TranslationKey, string>> = { en, es };
 
 export function useTranslations(locale: Locale) {
