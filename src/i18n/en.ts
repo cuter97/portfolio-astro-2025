@@ -40,6 +40,7 @@ export const en = {
   'about.areas.optimization.title': 'Integration and Optimization',
   'about.areas.optimization.description':
     "I'm interested in connecting systems, improving performance, and finding practical solutions to real problems. I like when things work well, not just when they look good.",
+  'theme.toggle': 'Switch between light and dark',
   'footer.tagline': 'Building software with ♥ from Bariloche to the world.',
   '404.title': 'Page Not Found',
   '404.description': "Oops! The page you're looking for seems to have wandered off into the digital void.",

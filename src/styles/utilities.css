@@ -1,0 +1,19 @@
+@utility type-title {
+  @apply font-display text-title uppercase;
+}
+
+@utility type-headline {
+  @apply font-display text-headline uppercase;
+}
+
+@utility type-item {
+  @apply font-display text-item uppercase;
+}
+
+@utility type-label {
+  @apply font-display text-label uppercase;
+}
+
+@utility type-body {
+  @apply font-body text-body;
+}

@@ -39,7 +39,7 @@ raw = raw.replace(/<svg([^>]*)>/, (_match, attrs: string) => {
   const box = viewBox(attrs);
   const kept = attrs.replace(/\s(width|height|class|style|viewBox)="[^"]*"/g, '').trim();
   const needsFill = !preserveColors && !/(^|\s)fill=/.test(kept);
-  return `<svg ${kept} ${box} ${emSize(box)}${needsFill ? ' fill="currentColor"' : ''}${id ? ` id="${id}"` : ''}${className ? ` class="${className}"` : ''}>`;
+  return `<svg aria-hidden="true" ${kept} ${box} ${emSize(box)}${needsFill ? ' fill="currentColor"' : ''}${id ? ` id="${id}"` : ''}${className ? ` class="${className}"` : ''}>`;
 });
 
 if (!preserveColors) {

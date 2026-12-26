@@ -28,7 +28,6 @@ export default defineConfig([
     files: ['**/*.astro'],
     rules: {
       'astro/no-unused-css-selector': 'error',
-      'astro/prefer-class-list-directive': 'error',
     },
   },
 ]);

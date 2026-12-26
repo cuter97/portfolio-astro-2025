@@ -10,10 +10,10 @@ const t = useTranslations(locale);
 
 <Layout title={t('about.title')}>
   <a href={localizePath('/', locale)}>{t('nav.projects')}</a>
-  <h1>{t('about.title')}</h1>
+  <h1 class="type-title">{t('about.title')}</h1>
   <p>{t('about.intro')}</p>
-  <h2>{t('about.life.title')}</h2>
+  <h2 class="type-headline">{t('about.life.title')}</h2>
   <p>{t('about.life.text')}</p>
-  <h2>{t('about.philosophy.title')}</h2>
+  <h2 class="type-headline">{t('about.philosophy.title')}</h2>
   <p>{t('about.philosophy.text')}</p>
 </Layout>

@@ -1,4 +1,5 @@
 ---
+import { Font } from 'astro:assets';
 import { ClientRouter } from 'astro:transitions';
 import { defaultLocale, languageTags, locales, localizePath, useTranslations } from '@/i18n';
 import { name } from '@/lib/const';
@@ -19,6 +20,9 @@ const urlFor = (target: typeof locale) => new URL(localizePath(Astro.url.pathnam
 
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
+<Font cssVariable="--font-display" preload />
+<Font cssVariable="--font-body" preload />
+
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="sitemap" href="/sitemap-index.xml" />
 

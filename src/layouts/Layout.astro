@@ -1,4 +1,6 @@
 ---
+import ThemeScript from '@/components/common/ThemeScript.astro';
+import ThemeToggle from '@/components/ui/ThemeToggle.astro';
 import BaseHead from '@/components/common/BaseHead.astro';
 import '@/styles/global.css';
 
@@ -14,10 +16,12 @@ const { title, description, noindex } = Astro.props;
 <!doctype html>
 <html lang={Astro.locals.locale}>
   <head>
+    <ThemeScript />
     <BaseHead title={title} description={description} noindex={noindex} />
   </head>
   <body>
     <main class="mx-auto max-w-3xl space-y-6 p-6">
+      <ThemeToggle />
       <slot />
     </main>
   </body>

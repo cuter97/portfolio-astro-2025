@@ -1,0 +1,39 @@
+---
+import Icon from '@/components/common/Icon.astro';
+import { useTranslations } from '@/i18n';
+import { cn } from '@/lib/utils';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+const t = useTranslations(Astro.locals.locale);
+---
+
+<button
+  type="button"
+  data-theme-toggle
+  aria-label={t('theme.toggle')}
+  title={t('theme.toggle')}
+  class={cn('bg-control hover:bg-ink hover:text-canvas grid size-9 place-items-center transition-colors', className)}
+>
+  <Icon name="moon" class="size-5 dark:hidden" />
+  <Icon name="sun" class="hidden size-5 dark:block" />
+</button>
+
+<script>
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element) || !event.target.closest('[data-theme-toggle]')) return;
+
+    const { dataset } = document.documentElement;
+    const next = dataset.theme === 'dark' ? 'light' : 'dark';
+    dataset.theme = next;
+
+    try {
+      localStorage.setItem('theme', next);
+    } catch {
+      return;
+    }
+  });
+</script>

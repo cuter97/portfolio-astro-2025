@@ -12,13 +12,13 @@ const projects = await getProjects(locale);
 ---
 
 <Layout>
-  <h1>{name}</h1>
-  <p>{t('profile.role')}</p>
+  <h1 class="type-title">{name}</h1>
+  <p class="type-headline">{t('profile.role')}</p>
   <a href={localizePath('/about', locale)}>{t('nav.about')}</a>
-  <h2>{t('nav.projects')}</h2>
+  <h2 class="type-label text-muted">{t('nav.projects')}</h2>
   <ul>
     {projects.map(({ id, data }) => (
-      <li>
+      <li class="type-item">
         <a href={localizePath(`/projects/${contentSlug(id)}`, locale)}>{data.title}</a>
       </li>
     ))}

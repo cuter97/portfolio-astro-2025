@@ -42,6 +42,7 @@ export const es: Record<TranslationKey, string> = {
   'about.areas.optimization.title': 'Integración y optimización',
   'about.areas.optimization.description':
     'Me interesa conectar sistemas, mejorar rendimiento y encontrar soluciones prácticas a problemas reales. Me gusta que las cosas funcionen bien, más allá de que se vean bien.',
+  'theme.toggle': 'Cambiar entre claro y oscuro',
   'footer.tagline': 'Construyendo software con ♥ desde Bariloche para el mundo.',
   '404.title': 'Página no encontrada',
   '404.description': '¡Ups! La página que buscas parece haberse perdido en el vacío digital.',
