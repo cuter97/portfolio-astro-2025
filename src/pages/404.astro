@@ -7,7 +7,9 @@ const t = useTranslations(locale);
 ---
 
 <Layout title={t('404.title')} noindex>
-  <h1 class="type-title">{t('404.title')}</h1>
-  <p>{t('404.description')}</p>
-  <a href={localizePath('/', locale)}>{t('404.back')}</a>
+  <div class="mx-auto max-w-3xl space-y-6 py-6">
+    <h1 class="type-title">{t('404.title')}</h1>
+    <p>{t('404.description')}</p>
+    <a href={localizePath('/', locale)}>{t('404.back')}</a>
+  </div>
 </Layout>

@@ -1,4 +1,6 @@
 export const en = {
+  'nav.label': 'Main',
+  'nav.skip': 'Skip to content',
   'nav.projects': 'Projects',
   'nav.about': 'About',
   'profile.role': 'Full Stack Developer',

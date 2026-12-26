@@ -5,7 +5,7 @@ const typeScale = ['title', 'headline', 'item', 'label', 'body'];
 
 const twMerge = extendTailwindMerge<'type'>({
   extend: {
-    theme: { text: typeScale },
+    theme: { text: typeScale, spacing: ['frame', 'gutter', 'sidebar'] },
     classGroups: { type: [{ type: typeScale }] },
   },
 });

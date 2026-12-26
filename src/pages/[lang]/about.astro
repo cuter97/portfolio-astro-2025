@@ -1,5 +1,5 @@
 ---
-import { localeStaticPaths, localizePath, useTranslations } from '@/i18n';
+import { localeStaticPaths, useTranslations } from '@/i18n';
 import Layout from '@/layouts/Layout.astro';
 
 export const getStaticPaths = localeStaticPaths;
@@ -9,11 +9,12 @@ const t = useTranslations(locale);
 ---
 
 <Layout title={t('about.title')}>
-  <a href={localizePath('/', locale)}>{t('nav.projects')}</a>
-  <h1 class="type-title">{t('about.title')}</h1>
-  <p>{t('about.intro')}</p>
-  <h2 class="type-headline">{t('about.life.title')}</h2>
-  <p>{t('about.life.text')}</p>
-  <h2 class="type-headline">{t('about.philosophy.title')}</h2>
-  <p>{t('about.philosophy.text')}</p>
+  <div class="mx-auto max-w-3xl space-y-6 py-6">
+    <h1 class="type-title">{t('about.title')}</h1>
+    <p>{t('about.intro')}</p>
+    <h2 class="type-headline">{t('about.life.title')}</h2>
+    <p>{t('about.life.text')}</p>
+    <h2 class="type-headline">{t('about.philosophy.title')}</h2>
+    <p>{t('about.philosophy.text')}</p>
+  </div>
 </Layout>

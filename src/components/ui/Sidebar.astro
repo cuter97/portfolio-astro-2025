@@ -1,0 +1,29 @@
+---
+import OptimizedImage from '@/components/common/OptimizedImage.astro';
+import ThemeToggle from '@/components/ui/ThemeToggle.astro';
+import portrait from '@/assets/portfolio_img.webp';
+import { localizePath, useTranslations } from '@/i18n';
+import { name } from '@/lib/const';
+
+const { locale } = Astro.locals;
+const t = useTranslations(locale);
+---
+
+<aside class="bg-canvas border-line px-gutter flex flex-col gap-8 border-b py-5 lg:sticky lg:top-(--spacing-frame) lg:h-[calc(100dvh-2*var(--spacing-frame))] lg:overflow-y-auto lg:border-r lg:border-b-0">
+  <header class="border-line border-b pb-5">
+    <a href={localizePath('/', locale)} class="type-item inline-flex items-center gap-3">
+      <OptimizedImage src={portrait} alt="" width={40} height={40} class="size-10 rounded-full object-cover" />
+      {name}
+    </a>
+  </header>
+
+  <p class="type-headline">{t('profile.role')}</p>
+
+  <footer class="mt-auto flex items-center justify-between">
+    <nav aria-label={t('nav.label')} class="type-label flex gap-4">
+      <a href={localizePath('/', locale)}>{t('nav.projects')}</a>
+      <a href={localizePath('/about', locale)}>{t('nav.about')}</a>
+    </nav>
+    <ThemeToggle />
+  </footer>
+</aside>

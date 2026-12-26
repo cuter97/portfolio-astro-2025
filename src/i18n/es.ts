@@ -1,6 +1,8 @@
 import type { TranslationKey } from './index';
 
 export const es: Record<TranslationKey, string> = {
+  'nav.label': 'Principal',
+  'nav.skip': 'Saltar al contenido',
   'nav.projects': 'Proyectos',
   'nav.about': 'Sobre mí',
   'profile.role': 'Desarrollador Full Stack',

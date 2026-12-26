@@ -17,3 +17,8 @@
 @utility type-body {
   @apply font-body text-body;
 }
+
+@utility page-frame {
+  @apply pointer-events-none fixed inset-frame z-40 hidden rounded-2xl lg:block;
+  box-shadow: 0 0 0 2rem var(--color-frame);
+}

@@ -1,7 +1,8 @@
 ---
-import ThemeScript from '@/components/common/ThemeScript.astro';
-import ThemeToggle from '@/components/ui/ThemeToggle.astro';
 import BaseHead from '@/components/common/BaseHead.astro';
+import ThemeScript from '@/components/common/ThemeScript.astro';
+import Sidebar from '@/components/ui/Sidebar.astro';
+import { useTranslations } from '@/i18n';
 import '@/styles/global.css';
 
 interface Props {
@@ -11,18 +12,29 @@ interface Props {
 }
 
 const { title, description, noindex } = Astro.props;
+const { locale } = Astro.locals;
+const t = useTranslations(locale);
 ---
 
 <!doctype html>
-<html lang={Astro.locals.locale}>
+<html lang={locale}>
   <head>
     <ThemeScript />
     <BaseHead title={title} description={description} noindex={noindex} />
   </head>
   <body>
-    <main class="mx-auto max-w-3xl space-y-6 p-6">
-      <ThemeToggle />
-      <slot />
-    </main>
+    <a
+      href="#content"
+      class="type-label bg-ink text-canvas sr-only z-50 px-4 py-2 focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
+    >
+      {t('nav.skip')}
+    </a>
+    <div class="lg:p-frame min-h-dvh lg:grid lg:grid-cols-[var(--spacing-sidebar)_minmax(0,1fr)]">
+      <Sidebar />
+      <main id="content" tabindex="-1" class="bg-surface p-gutter outline-none">
+        <slot />
+      </main>
+    </div>
+    <div aria-hidden="true" class="page-frame"></div>
   </body>
 </html>

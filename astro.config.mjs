@@ -17,6 +17,7 @@ export default defineConfig({
     '/en/projects': '/en',
     '/es/projects': '/es',
   },
+  image: { layout: 'constrained', responsiveStyles: true },
   fonts: [
     {
       provider: fontProviders.fontsource(),

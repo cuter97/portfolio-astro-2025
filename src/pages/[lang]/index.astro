@@ -1,7 +1,6 @@
 ---
 import { localeStaticPaths, localizePath, useTranslations } from '@/i18n';
 import Layout from '@/layouts/Layout.astro';
-import { name } from '@/lib/const';
 import { contentSlug, getProjects } from '@/lib/content';
 
 export const getStaticPaths = localeStaticPaths;
@@ -12,14 +11,16 @@ const projects = await getProjects(locale);
 ---
 
 <Layout>
-  <h1 class="type-title">{name}</h1>
-  <p class="type-headline">{t('profile.role')}</p>
-  <a href={localizePath('/about', locale)}>{t('nav.about')}</a>
-  <h2 class="type-label text-muted">{t('nav.projects')}</h2>
-  <ul>
+  <h1 class="type-label text-muted">{t('nav.projects')}</h1>
+  <ul class="mt-4 grid gap-2 md:grid-cols-2">
     {projects.map(({ id, data }) => (
-      <li class="type-item">
-        <a href={localizePath(`/projects/${contentSlug(id)}`, locale)}>{data.title}</a>
+      <li>
+        <a
+          href={localizePath(`/projects/${contentSlug(id)}`, locale)}
+          class="type-item border-line bg-canvas grid aspect-4/3 place-items-center rounded-xl border p-4"
+        >
+          {data.title}
+        </a>
       </li>
     ))}
   </ul>

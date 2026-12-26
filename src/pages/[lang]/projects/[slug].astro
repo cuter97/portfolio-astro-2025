@@ -2,7 +2,7 @@
 import type { GetStaticPaths } from 'astro';
 import { render } from 'astro:content';
 import TechBadge from '@/components/ui/TechBadge.astro';
-import { locales, localizePath, useTranslations } from '@/i18n';
+import { locales, useTranslations } from '@/i18n';
 import Layout from '@/layouts/Layout.astro';
 import { contentSlug, getProjects, getProjectSkills } from '@/lib/content';
 
@@ -23,15 +23,16 @@ const { Content } = await render(project);
 ---
 
 <Layout title={title} description={description}>
-  <a href={localizePath('/', locale)}>{t('nav.projects')}</a>
-  {demoLink && <a href={demoLink}>{t('project.website')}</a>}
-  {githubLink && <a href={githubLink}>{t('project.code')}</a>}
-  <ul class="flex flex-wrap gap-2">
-    {skills.map(({ data }) => (
-      <li>
-        <TechBadge icon={data.icon} label={data.skill} />
-      </li>
-    ))}
-  </ul>
-  <Content />
+  <div class="mx-auto max-w-3xl space-y-6 py-6">
+    {demoLink && <a href={demoLink}>{t('project.website')}</a>}
+    {githubLink && <a href={githubLink}>{t('project.code')}</a>}
+    <ul class="flex flex-wrap gap-2">
+      {skills.map(({ data }) => (
+        <li>
+          <TechBadge icon={data.icon} label={data.skill} />
+        </li>
+      ))}
+    </ul>
+    <Content />
+  </div>
 </Layout>
