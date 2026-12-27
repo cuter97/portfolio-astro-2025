@@ -22,7 +22,7 @@ const t = useTranslations(locale);
 
 <aside
   transition:persist={`sidebar-${locale}`}
-  class="bg-canvas px-gutter rounded-2xl flex flex-col gap-5 [scrollbar-width:thin] overflow-x-clip py-4 lg:sticky lg:top-(--spacing-frame) lg:h-[calc(100dvh-2*var(--spacing-frame))] lg:overflow-y-auto"
+  class="bg-canvas border-line px-gutter flex flex-col gap-5 rounded-md border [scrollbar-width:thin] overflow-x-clip py-4 lg:sticky lg:top-(--spacing-frame) lg:h-[calc(100dvh-2*var(--spacing-frame))] lg:overflow-y-auto"
 >
   <header class="border-line flex items-center justify-between border-b pb-4">
     <a href={localizePath('/', locale)} class="type-item inline-flex items-center gap-3">

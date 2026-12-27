@@ -14,7 +14,7 @@ const t = useTranslations(locale);
     {locale}
     <Icon name="chevron-up" class="size-4 transition-transform group-open:rotate-180" />
   </summary>
-  <ul class="bg-canvas border-line absolute right-0 bottom-full z-10 mb-1 min-w-28 space-y-1 rounded-lg border p-1 shadow-lg">
+  <ul class="bg-canvas border-line absolute right-0 bottom-full z-10 mb-1 min-w-28 space-y-1 rounded-md border p-1 shadow-lg">
     {locales.map((target) => (
       <li>
         <a
@@ -23,7 +23,7 @@ const t = useTranslations(locale);
           lang={target}
           data-locale-link
           aria-current={target === locale ? 'true' : undefined}
-          class="hover:bg-control aria-[current]:bg-control block rounded-md px-3 py-2 transition-colors"
+          class="hover:bg-control aria-[current]:bg-control block rounded-sm px-3 py-2 transition-colors"
         >
           {languageNames[target]}
         </a>

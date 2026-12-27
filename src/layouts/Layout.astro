@@ -1,6 +1,7 @@
 ---
 import BaseHead from '@/components/common/BaseHead.astro';
 import PreferencesScript from '@/components/common/PreferencesScript.astro';
+import Footer from '@/components/ui/Footer.astro';
 import SkillCard from '@/components/ui/SkillCard.astro';
 import Sidebar from '@/components/ui/sidebar/Sidebar.astro';
 import { useTranslations } from '@/i18n';
@@ -35,6 +36,7 @@ const t = useTranslations(locale);
       <main id="content" tabindex="-1" class="px-2 py-6 outline-none md:px-10 md:py-10">
         <div class="mx-auto max-w-6xl">
           <slot />
+          <Footer />
         </div>
       </main>
     </div>
