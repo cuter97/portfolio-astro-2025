@@ -65,7 +65,7 @@ export const en = {
   'projects.eyebrow': 'Portfolio',
   'projects.description': 'Client work, my own templates and apps. Filter by type to find what you are looking for.',
   'about.eyebrow': 'Bio',
-  'project.explore': 'View project',
+  'project.explore': 'More info',
   'project.back': 'All projects',
   'project.year': 'Year',
   'project.type': 'Type',

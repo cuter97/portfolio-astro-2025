@@ -29,7 +29,7 @@ const skills = await getProjectSkills(project);
     <dd class="mt-4">
       <ul class="flex flex-wrap gap-x-6 gap-y-4 xl:flex-col">
         {skills.map(({ data }) => (
-          <li class="type-label flex items-center gap-2">
+          <li class="type-label cap-center flex items-center gap-2">
             <Badge icon={`skills/${data.icon}`} size="sm" />
             {data.skill}
           </li>

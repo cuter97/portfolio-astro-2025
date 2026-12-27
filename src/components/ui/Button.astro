@@ -3,7 +3,7 @@ import type { HTMLAttributes } from 'astro/types';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
-const button = cva('type-label inline-flex items-center justify-center gap-2 rounded-sm transition-colors', {
+const button = cva('type-label cap-center inline-flex items-center justify-center gap-2 rounded-sm transition-colors', {
   variants: {
     variant: {
       primary: 'bg-ink text-canvas hover:bg-control hover:text-ink',

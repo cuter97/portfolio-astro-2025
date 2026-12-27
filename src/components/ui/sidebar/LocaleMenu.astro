@@ -9,7 +9,7 @@ const t = useTranslations(locale);
 <details data-locale-menu class="group type-label relative">
   <summary
     aria-label={`${t('locale.label')}: ${languageNames[locale]}`}
-    class="hover:text-muted flex h-9 cursor-pointer list-none items-center gap-1.5 px-2 transition-colors [&::-webkit-details-marker]:hidden"
+    class="cap-center hover:text-muted flex h-9 cursor-pointer list-none items-center gap-1.5 px-2 transition-colors [&::-webkit-details-marker]:hidden"
   >
     {locale}
     <Icon name="chevron-up" class="size-4 transition-transform group-open:rotate-180" />
@@ -23,7 +23,7 @@ const t = useTranslations(locale);
           lang={target}
           data-locale-link
           aria-current={target === locale ? 'true' : undefined}
-          class="hover:bg-control aria-[current]:bg-control block rounded-sm px-3 py-2 transition-colors"
+          class="hover:bg-control aria-[current]:bg-control block rounded-sm px-3 pt-2.5 pb-1.5 transition-colors"
         >
           {languageNames[target]}
         </a>

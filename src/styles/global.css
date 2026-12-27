@@ -25,23 +25,23 @@
   --spacing-gutter: 1rem;
   --spacing-sidebar: 21.5rem;
 
-  --text-title: 2rem;
-  --text-title--line-height: 2.25rem;
-  --text-title--font-weight: 400;
+  --text-title: 2.25rem;
+  --text-title--line-height: 2.5rem;
+  --text-title--font-weight: 500;
 
-  --text-headline: 1.625rem;
+  --text-headline: 1.75rem;
   --text-headline--line-height: 2rem;
-  --text-headline--font-weight: 400;
+  --text-headline--font-weight: 500;
 
-  --text-item: 1rem;
+  --text-item: 1.125rem;
   --text-item--line-height: 1.25rem;
   --text-item--letter-spacing: 0.02em;
-  --text-item--font-weight: 400;
+  --text-item--font-weight: 500;
 
-  --text-label: 0.875rem;
+  --text-label: 1rem;
   --text-label--line-height: 1.125rem;
   --text-label--letter-spacing: 0.02em;
-  --text-label--font-weight: 400;
+  --text-label--font-weight: 500;
 
   --text-body: 1rem;
   --text-body--line-height: 1.625rem;

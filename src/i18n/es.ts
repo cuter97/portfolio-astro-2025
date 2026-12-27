@@ -68,7 +68,7 @@ export const es: Record<TranslationKey, string> = {
   'projects.description':
     'Trabajos para clientes, templates propios y apps. Filtrá por tipo para encontrar lo que buscás.',
   'about.eyebrow': 'Bio',
-  'project.explore': 'Ver proyecto',
+  'project.explore': 'Más info',
   'project.back': 'Todos los proyectos',
   'project.year': 'Año',
   'project.type': 'Tipo',

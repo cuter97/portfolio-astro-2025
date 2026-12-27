@@ -21,7 +21,7 @@ const groups = await Promise.all(
         <dd>
           <ul class="flex flex-wrap gap-x-6 gap-y-4">
             {skills.map(({ data }) => (
-              <li class="type-label flex items-center gap-2">
+              <li class="type-label cap-center flex items-center gap-2">
                 <Badge icon={`skills/${data.icon}`} size="sm" />
                 {data.skill}
               </li>

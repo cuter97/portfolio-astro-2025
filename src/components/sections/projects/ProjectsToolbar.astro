@@ -33,14 +33,14 @@ const views = [
         type="button"
         data-filter={filter}
         aria-pressed={filter === 'all' ? 'true' : 'false'}
-        class="type-label text-muted hover:text-ink aria-pressed:bg-canvas aria-pressed:text-ink h-8 shrink-0 rounded-sm px-3 transition-colors"
+        class="type-label cap-center text-muted hover:text-ink aria-pressed:bg-canvas aria-pressed:text-ink h-8 shrink-0 rounded-sm px-3 transition-colors"
       >
         {t(`projects.${filter}`)}
       </button>
     ))}
   </div>
   <div class="hidden shrink-0 items-center gap-3 md:flex">
-    <span id="projects-view" class="type-label text-muted">
+    <span id="projects-view" class="type-label cap-center text-muted">
       {t('projects.view')}
     </span>
     <div role="group" aria-labelledby="projects-view" class="bg-control flex gap-1 rounded-md p-1">

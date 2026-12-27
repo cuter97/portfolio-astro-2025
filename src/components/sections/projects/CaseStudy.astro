@@ -13,7 +13,7 @@ interface Props {
 }
 
 const { project, label, priority = false } = Astro.props;
-const { title, description, category, cover, date, lang } = project.data;
+const { title, description, cover, lang } = project.data;
 const t = useTranslations(lang);
 const skills = await getProjectSkills(project);
 ---
@@ -25,20 +25,17 @@ const skills = await getProjectSkills(project);
   >
     <div class="border-line bg-canvas flex flex-col justify-between gap-6 rounded-md border p-4">
       <div>
-        <p class="type-label text-muted flex justify-between gap-4">
-          <span>{label ?? t(`project.type.${category}`)}</span>
-          <span>{date.getUTCFullYear()}</span>
-        </p>
-        <h2 class="font-display text-title mt-3 text-balance uppercase">{title}</h2>
-      </div>
-      <div>
-        <p class="text-muted">{description}</p>
+        {label && <p class="type-label text-muted mb-3">{label}</p>}
+        <h2 class="font-display text-title uppercase">{title}</h2>
         <div class="mt-4 flex flex-wrap gap-2">
           {skills.map(({ data }) => (
             <Badge icon={`skills/${data.icon}`} label={data.skill} size="sm" class="bg-control text-ink" />
           ))}
         </div>
-        <span class="type-label bg-control group-hover:bg-ink group-hover:text-canvas mt-6 flex h-10 items-center justify-center gap-2 rounded-sm transition-colors">
+      </div>
+      <div>
+        <p class="text-muted">{description}</p>
+        <span class="type-label cap-center bg-control group-hover:bg-ink group-hover:text-canvas mt-6 flex h-10 items-center justify-center gap-2 rounded-sm transition-colors">
           {t('project.explore')}
           <Icon name="arrow-up-right" class="size-5" />
         </span>

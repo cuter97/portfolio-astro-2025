@@ -19,9 +19,9 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.fontsource(),
-      name: 'Oswald',
+      name: 'Sofia Sans Condensed',
       cssVariable: '--font-display',
-      weights: ['200 700'],
+      weights: ['1 1000'],
       styles: ['normal'],
       subsets: ['latin'],
       fallbacks: ['Arial Narrow', 'sans-serif'],
