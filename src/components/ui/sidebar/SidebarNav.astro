@@ -2,7 +2,14 @@
 import Icon from '@/components/common/Icon.astro';
 import Button from '@/components/ui/Button.astro';
 import { localizePath, useTranslations, type TranslationKey } from '@/i18n';
+import { cn } from '@/lib/utils';
 
+interface Props {
+  large?: boolean;
+  class?: string;
+}
+
+const { large = false, class: className } = Astro.props;
 const { locale } = Astro.locals;
 const t = useTranslations(locale);
 
@@ -13,7 +20,7 @@ const items: { path: string; label: TranslationKey }[] = [
 ];
 ---
 
-<nav aria-label={t('nav.label')} class="flex flex-wrap gap-2">
+<nav aria-label={t('nav.label')} class={cn('flex gap-2', large ? 'flex-col' : 'flex-wrap', className)}>
   {items.map(({ path, label }) => {
     const href = localizePath(path, locale);
     const current = Astro.url.pathname === href;
@@ -26,10 +33,13 @@ const items: { path: string; label: TranslationKey }[] = [
         data-nav-link
         data-exact={path === '/' ? '' : undefined}
         aria-current={current ? 'page' : parent ? 'true' : undefined}
-        class="gap-1 px-2.5 aria-[current]:bg-ink aria-[current]:text-canvas"
+        class={cn(
+          'aria-[current]:bg-ink aria-[current]:text-canvas',
+          large ? 'type-headline h-14 justify-between px-4' : 'gap-1 px-2.5',
+        )}
       >
         {t(label)}
-        <Icon name="arrow-up-right" class="size-5" />
+        <Icon name="arrow-up-right" class={large ? 'size-6' : 'size-5'} />
       </Button>
     );
   })}

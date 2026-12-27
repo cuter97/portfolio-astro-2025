@@ -3,18 +3,18 @@ import portrait from '@/assets/portfolio_img.webp';
 import Icon from '@/components/common/Icon.astro';
 import OptimizedImage from '@/components/common/OptimizedImage.astro';
 import Badge from '@/components/ui/Badge.astro';
-import Button from '@/components/ui/Button.astro';
 import ThemeToggle from '@/components/ui/ThemeToggle.astro';
 import Clock from '@/components/ui/sidebar/Clock.astro';
-import CopyEmail from '@/components/ui/sidebar/CopyEmail.astro';
 import LocaleMenu from '@/components/ui/sidebar/LocaleMenu.astro';
+import MenuToggle from '@/components/ui/sidebar/MenuToggle.astro';
+import ProfileIntro from '@/components/ui/sidebar/ProfileIntro.astro';
 import SidebarNav from '@/components/ui/sidebar/SidebarNav.astro';
 import SidebarSection from '@/components/ui/sidebar/SidebarSection.astro';
 import Toolkit from '@/components/ui/sidebar/Toolkit.astro';
 import { socials } from '@/config/socials.data';
 import { ventures } from '@/config/ventures.data';
 import { localizePath, useTranslations } from '@/i18n';
-import { email, name } from '@/lib/const';
+import { name } from '@/lib/const';
 
 const { locale } = Astro.locals;
 const t = useTranslations(locale);
@@ -22,9 +22,10 @@ const t = useTranslations(locale);
 
 <aside
   transition:persist={`sidebar-${locale}`}
-  class="bg-canvas border-line px-gutter flex flex-col gap-5 rounded-md border [scrollbar-width:thin] overflow-x-clip py-4 lg:sticky lg:top-(--spacing-frame) lg:h-[calc(100dvh-2*var(--spacing-frame))] lg:overflow-y-auto"
+  data-menu
+  class="group/menu bg-canvas border-line px-gutter sticky top-(--spacing-frame) z-30 flex flex-col gap-5 rounded-md border py-2 [scrollbar-width:thin] max-lg:shadow-[0_0_0_0.5rem_var(--color-surface)] lg:z-auto lg:overflow-x-clip lg:py-4 lg:h-[calc(100dvh-2*var(--spacing-frame))] lg:overflow-y-auto"
 >
-  <header class="border-line flex items-center justify-between border-b pb-4">
+  <header class="border-line flex items-center justify-between lg:border-b lg:pb-4">
     <a href={localizePath('/', locale)} class="type-item cap-center inline-flex items-center gap-3">
       <OptimizedImage
         src={portrait}
@@ -37,80 +38,75 @@ const t = useTranslations(locale);
       {name}
     </a>
     <Clock />
+    <MenuToggle />
   </header>
 
-  <div class="space-y-4">
-    <p class="type-headline text-balance">
-      {t('profile.headline.start')} <span class="text-accent">{t('profile.headline.middle')}</span>{' '}
-      {t('profile.headline.end')}
-    </p>
-    <div class="grid grid-cols-2 gap-2">
-      <Button href={`mailto:${email}`}>
-        <Icon name="mail" class="size-5" />
-        {t('contact.write')}
-      </Button>
-      <CopyEmail />
-    </div>
-  </div>
+  <div
+    id="menu-panel"
+    class="flex flex-col gap-5 max-lg:invisible max-lg:absolute max-lg:-inset-x-px max-lg:top-full max-lg:mt-2 max-lg:h-[calc(100dvh-5.125rem)] max-lg:-translate-y-2 max-lg:overflow-x-hidden max-lg:overflow-y-auto max-lg:overscroll-contain max-lg:rounded-md max-lg:border max-lg:border-line max-lg:bg-canvas max-lg:shadow-[0_0_0_0.5rem_var(--color-surface)] max-lg:p-4 max-lg:opacity-0 max-lg:transition-[opacity,translate,visibility] max-lg:duration-200 max-lg:group-data-open/menu:visible max-lg:group-data-open/menu:translate-y-0 max-lg:group-data-open/menu:opacity-100 motion-reduce:transition-none lg:flex-1"
+  >
+    <SidebarNav large class="lg:hidden" />
+    <ProfileIntro headlineClass="max-lg:hidden" />
 
-  <SidebarSection title={t('ventures.title')}>
-    <ul class="space-y-2">
-      {ventures.map((venture) => (
-        <li>
-          <a
-            href={venture.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-tooltip={t('tooltip.store')}
-            class="type-item cap-center group flex items-center gap-3"
-          >
-            <Badge icon={venture.icon} size="sm" />
-            <span class="underline-offset-4 group-hover:underline">{venture.name}</span>
-            <span class="type-label text-muted ml-auto">{t(venture.kind)}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
-  </SidebarSection>
-
-  <div class="space-y-4 lg:mt-auto">
-    <SidebarSection title={t('skills.title')}>
-      <Toolkit />
-    </SidebarSection>
-
-    <SidebarSection title={t('nav.menu')}>
-      <SidebarNav />
-    </SidebarSection>
-
-    <SidebarSection title={t('contact.connect')}>
-      <ul class="flex gap-2">
-        {socials.map((social) => (
+    <SidebarSection title={t('ventures.title')}>
+      <ul class="space-y-2">
+        {ventures.map((venture) => (
           <li>
             <a
-              href={social.href}
+              href={venture.href}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={social.name}
-              data-tooltip={social.name}
-              class="bg-control hover:bg-accent hover:text-on-accent grid size-10 place-items-center rounded-sm transition-colors"
+              data-tooltip={t('tooltip.store')}
+              class="type-item cap-center group flex items-center gap-3"
             >
-              <Icon name={social.icon} class="size-6" />
+              <Badge icon={venture.icon} size="sm" />
+              <span class="underline-offset-4 group-hover:underline">{venture.name}</span>
+              <span class="type-label text-muted ml-auto">{t(venture.kind)}</span>
             </a>
           </li>
         ))}
       </ul>
     </SidebarSection>
 
-    <footer class="flex items-center justify-between gap-2">
-      <p class="type-label cap-center text-muted flex items-center gap-2">
-        © {new Date().getFullYear()}
-        <span aria-hidden="true" class="-mt-0.5 size-1.5 shrink-0 bg-accent rounded-full" />
-        {t('footer.made')}
-      </p>
-      <div class="-mr-2 flex items-center">
-        <ThemeToggle />
-        <LocaleMenu />
-      </div>
-    </footer>
+    <div class="mt-auto space-y-4">
+      <SidebarSection title={t('skills.title')}>
+        <Toolkit />
+      </SidebarSection>
+
+      <SidebarSection title={t('nav.menu')} class="max-lg:hidden">
+        <SidebarNav />
+      </SidebarSection>
+
+      <SidebarSection title={t('contact.connect')}>
+        <ul class="flex gap-2">
+          {socials.map((social) => (
+            <li>
+              <a
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.name}
+                data-tooltip={social.name}
+                class="bg-control hover:bg-accent hover:text-on-accent grid size-10 place-items-center rounded-sm transition-colors"
+              >
+                <Icon name={social.icon} class="size-6" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </SidebarSection>
+
+      <footer class="flex items-center justify-between gap-2">
+        <p class="type-label cap-center text-muted flex items-center gap-2">
+          © {new Date().getFullYear()}
+          <span aria-hidden="true" class="-mt-0.5 size-1.5 shrink-0 bg-accent rounded-full" />
+          {t('footer.made')}
+        </p>
+        <div class="-mr-2 flex items-center">
+          <ThemeToggle />
+          <LocaleMenu />
+        </div>
+      </footer>
+    </div>
   </div>
 </aside>

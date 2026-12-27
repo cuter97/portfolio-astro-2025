@@ -57,10 +57,11 @@ const t = useTranslations(locale);
       'keydown',
       (event) => {
         if (event.key !== 'Escape' || !menu.open) return;
+        event.preventDefault();
         menu.open = false;
         menu.querySelector('summary')?.focus();
       },
-      { signal },
+      { signal, capture: true },
     );
   });
 </script>

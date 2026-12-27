@@ -55,6 +55,14 @@
   html {
     color-scheme: light dark;
     scrollbar-gutter: stable;
+
+    @variant max-lg {
+      scroll-padding-top: 5rem;
+
+      &:has([data-menu][data-open]) {
+        overflow: hidden;
+      }
+    }
   }
 
   html[data-theme='light'] {

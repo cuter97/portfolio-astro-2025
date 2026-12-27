@@ -5,7 +5,7 @@ const { locale } = Astro.locals;
 const t = useTranslations(locale);
 ---
 
-<p data-tooltip={t('tooltip.clock')} class="type-label text-right">
+<p data-tooltip={t('tooltip.clock')} class="type-label text-right max-lg:hidden">
   <time data-clock={languageTags[locale]} class="block min-h-[1lh] tabular-nums"></time>
   <span class="text-muted">UTC -3</span>
 </p>

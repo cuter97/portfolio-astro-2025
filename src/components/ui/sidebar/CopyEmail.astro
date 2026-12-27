@@ -7,7 +7,7 @@ import { email } from '@/lib/const';
 const t = useTranslations(Astro.locals.locale);
 ---
 
-<Button variant="secondary" data-copy={email} data-tooltip={email} class="group">
+<Button variant="secondary" data-copy={email} data-tooltip={email} class="group px-2">
   <Icon name="copy" class="size-5 group-data-copied:hidden" />
   <Icon name="check" class="hidden size-5 group-data-copied:block" />
   <span class="group-data-copied:hidden">{t('contact.copy')}</span>
@@ -30,7 +30,7 @@ const t = useTranslations(Astro.locals.locale);
       return;
     }
 
-    const status = document.querySelector<HTMLElement>('[data-copy-status]');
+    const status = button.parentElement?.querySelector<HTMLElement>('[data-copy-status]');
     button.dataset.copied = '';
     if (status) status.textContent = status.dataset.copyStatus ?? '';
 

@@ -1,0 +1,48 @@
+---
+import Icon from '@/components/common/Icon.astro';
+import { useTranslations } from '@/i18n';
+
+const t = useTranslations(Astro.locals.locale);
+---
+
+<button
+  type="button"
+  data-menu-toggle
+  aria-label={t('nav.menu')}
+  aria-expanded="false"
+  aria-controls="menu-panel"
+  class="bg-control hover:bg-accent hover:text-on-accent grid size-10 place-items-center rounded-sm transition-colors lg:hidden"
+>
+  <Icon name="menu" class="size-6 group-data-open/menu:hidden" />
+  <Icon name="close" class="hidden size-6 group-data-open/menu:block" />
+</button>
+
+<script>
+  const menuOf = () => document.querySelector<HTMLElement>('[data-menu]');
+
+  const setOpen = (open: boolean) => {
+    const menu = menuOf();
+    menu?.toggleAttribute('data-open', open);
+    menu?.querySelector('[data-menu-toggle]')?.setAttribute('aria-expanded', String(open));
+  };
+
+  const isOpen = () => menuOf()?.hasAttribute('data-open') ?? false;
+
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return;
+    if (event.target.closest('[data-menu-toggle]')) setOpen(!isOpen());
+    else if (event.target.closest('[data-menu] a')) setOpen(false);
+  });
+
+  document.addEventListener('focusin', (event) => {
+    if (isOpen() && event.target instanceof Node && !menuOf()?.contains(event.target)) setOpen(false);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || event.defaultPrevented || !isOpen()) return;
+    setOpen(false);
+    document.querySelector<HTMLElement>('[data-menu-toggle]')?.focus();
+  });
+
+  document.addEventListener('astro:after-swap', () => setOpen(false));
+</script>
