@@ -1,0 +1,25 @@
+---
+interface Props {
+  start: string;
+  end?: string;
+}
+
+const { start, end } = Astro.props;
+---
+
+<li class="grid gap-y-3 md:grid-cols-[6rem_minmax(0,1fr)] md:gap-x-12">
+  <p class="type-label relative flex items-center gap-2 md:block md:pt-2">
+    <span class="bg-accent size-2 shrink-0 rounded-full md:absolute md:top-3 md:-right-7" />
+    <span class="bg-line absolute top-8 -right-6 bottom-0 hidden w-0.5 translate-x-px md:block" />
+    <span class="md:block">{start}</span>
+    {end && (
+      <>
+        <span class="md:hidden">–</span>
+        <span class="md:block">{end}</span>
+      </>
+    )}
+  </p>
+  <div class="md:pb-10">
+    <slot />
+  </div>
+</li>

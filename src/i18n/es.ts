@@ -37,13 +37,36 @@ export const es: Record<TranslationKey, string> = {
   'projects.app': 'Apps',
   'about.lead':
     'Diseño y desarrollo sitios web de principio a fin: desde la primera idea en Figma hasta el sitio funcionando.',
-  'about.story.title': 'Mi recorrido',
-  'about.story.1':
-    'Soy Agustín y vivo en Bariloche, en la Patagonia argentina. Estudié Ingeniería Electrónica en la Universidad Nacional de Río Negro y en 2021 empecé a formarme en desarrollo web.',
-  'about.story.2':
-    'Mi primer trabajo fue en DevtionIT, con React y en equipo. Desde 2024 trabajo como freelance, y con el tiempo el diseño pasó a pesar tanto como el código: hoy me ocupo de las dos partes.',
-  'about.story.3':
-    'Hoy diseño y desarrollo sitios de hoteles con Altipla Consulting, y tengo Cuterdev, mi propia tienda de templates en Astro para estudios, agencias y negocios.',
+  'about.greeting': 'Hola, soy',
+  'about.name': 'Agustín',
+  'about.projects': 'Ver proyectos',
+  'about.intro':
+    'Vivo en Bariloche, en la Patagonia argentina. Me gusta aprender, experimentar y entender cómo funcionan las cosas, y disfruto tanto de pensar una interfaz como de construirla.',
+  'about.path.title': 'Mi recorrido',
+  'about.path.today': 'Hoy',
+  'about.path.store.title': 'Cuterdev',
+  'about.path.store.text': 'Mi propia tienda de templates en Astro para estudios, agencias y negocios.',
+  'about.path.freelance.title': 'Freelance',
+  'about.path.freelance.text':
+    'Trabajo por mi cuenta para distintos clientes, entre ellos hoteles. Con el tiempo el diseño pasó a pesar tanto como el código: hoy me ocupo de las dos partes.',
+  'about.path.job.title': 'Primer trabajo',
+  'about.path.job.text': 'Entré a DevtionIT como desarrollador full stack, con React y en equipo.',
+  'about.path.web.title': 'Desarrollo web',
+  'about.path.web.text':
+    'Empecé a formarme con cursos de desarrollo web y JavaScript, y no paré de estudiar desde entonces.',
+  'about.path.degree.title': 'Ingeniería Electrónica',
+  'about.path.degree.text': 'Estudié en la Universidad Nacional de Río Negro.',
+  'about.philosophy.title': 'Mi filosofía',
+  'about.philosophy.start': 'Veo el desarrollo como una forma de',
+  'about.philosophy.middle': 'materializar ideas',
+  'about.philosophy.end': 'y darles estructura, sin dejar de lado la parte humana y creativa del proceso.',
+  'about.hobbies.read': 'Leer',
+  'about.hobbies.refuge': 'Montaña',
+  'about.hobbies.mate': 'Mate',
+  'about.hobbies.games': 'Videojuegos',
+  'about.hobbies.gym': 'Gym',
+  'about.contact.title': '¿Tenés un proyecto en mente?',
+  'about.contact.text': 'Contame qué necesitás y lo vemos juntos.',
   'about.areas.title': 'Qué hago',
   'about.areas.design.title': 'Diseño UX/UI',
   'about.areas.design.description':
@@ -57,11 +80,6 @@ export const es: Record<TranslationKey, string> = {
   'about.areas.ai.title': 'Inteligencia artificial',
   'about.areas.ai.description':
     'Uso Claude todos los días, junto con Antigravity y Flow, para explorar ideas, generar imágenes y trabajar más rápido, siempre revisando el resultado.',
-  'about.tools.title': 'Herramientas',
-  'about.tools.design': 'Diseño y animación',
-  'about.tools.frontend': 'Frontend',
-  'about.tools.backend': 'Backend',
-  'about.tools.ai': 'IA',
   'about.life.title': 'Fuera del trabajo',
   'about.life.text':
     'Me gusta leer, sobre todo ficción, filosofía y psicología, y pasar tiempo en la naturaleza: tomar mates en el lago con amigos o subir a los refugios de montaña. También disfruto la carpintería, los videojuegos y el gym.',
@@ -71,7 +89,6 @@ export const es: Record<TranslationKey, string> = {
   'projects.eyebrow': 'Portfolio',
   'projects.description':
     'Trabajos para clientes, templates propios y apps. Filtrá por tipo para encontrar lo que buscás.',
-  'about.eyebrow': 'Bio',
   'project.explore': 'Más info',
   'project.back': 'Todos los proyectos',
   'project.year': 'Año',

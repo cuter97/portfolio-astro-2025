@@ -1,0 +1,42 @@
+---
+import portrait from '@/assets/portfolio_img.webp';
+import Icon from '@/components/common/Icon.astro';
+import OptimizedImage from '@/components/common/OptimizedImage.astro';
+import Button from '@/components/ui/Button.astro';
+import { localizePath, useTranslations } from '@/i18n';
+
+const { locale } = Astro.locals;
+const t = useTranslations(locale);
+---
+
+<header class="@container">
+  <div class="grid gap-2 @xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+    <div class="border-line bg-canvas flex flex-col justify-between gap-10 rounded-md border p-4 md:p-8">
+      <div>
+        <p class="type-label text-accent-ink">{t('about.title')}</p>
+        <h1 class="type-title mt-2">
+          {t('about.greeting')} <span class="text-accent">{t('about.name')}</span>
+        </h1>
+      </div>
+      <div>
+        <div class="text-muted space-y-4">
+          <p>{t('about.lead')}</p>
+          <p>{t('about.intro')}</p>
+        </div>
+        <Button href={localizePath('/projects', locale)} class="mt-6">
+          {t('about.projects')}
+          <Icon name="arrow-up-right" class="size-5" />
+        </Button>
+      </div>
+    </div>
+    <div class="border-line relative aspect-square overflow-hidden rounded-md border @xl:aspect-auto @xl:min-h-96">
+      <OptimizedImage
+        src={portrait}
+        alt=""
+        sizes="(min-width: 1280px) 26rem, 100vw"
+        priority
+        class="absolute inset-0 size-full object-cover"
+      />
+    </div>
+  </div>
+</header>

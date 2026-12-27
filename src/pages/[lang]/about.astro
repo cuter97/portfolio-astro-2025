@@ -1,10 +1,10 @@
 ---
 import Areas from '@/components/sections/about/Areas.astro';
-import Tools from '@/components/sections/about/Tools.astro';
-import PageHeader from '@/components/ui/PageHeader.astro';
-import Panel from '@/components/ui/Panel.astro';
-import Section from '@/components/ui/Section.astro';
-import { aboutStory } from '@/config/about.data';
+import ContactBanner from '@/components/sections/about/ContactBanner.astro';
+import Hobbies from '@/components/sections/about/Hobbies.astro';
+import Intro from '@/components/sections/about/Intro.astro';
+import Path from '@/components/sections/about/Path.astro';
+import Philosophy from '@/components/sections/about/Philosophy.astro';
 import { localeStaticPaths, useTranslations } from '@/i18n';
 import Layout from '@/layouts/Layout.astro';
 
@@ -14,21 +14,10 @@ const t = useTranslations(Astro.locals.locale);
 ---
 
 <Layout title={t('about.title')} description={t('about.lead')}>
-  <PageHeader eyebrow={t('about.eyebrow')} title={t('about.title')} description={t('about.lead')} />
-  <Section title={t('about.story.title')}>
-    <Panel>
-      <div class="max-w-2xl space-y-4">
-        {aboutStory.map((key) => (
-          <p>{t(key)}</p>
-        ))}
-      </div>
-    </Panel>
-  </Section>
+  <Intro />
   <Areas />
-  <Tools />
-  <Section title={t('about.life.title')}>
-    <Panel>
-      <p class="max-w-2xl">{t('about.life.text')}</p>
-    </Panel>
-  </Section>
+  <Path />
+  <Philosophy />
+  <Hobbies />
+  <ContactBanner />
 </Layout>

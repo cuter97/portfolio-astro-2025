@@ -35,13 +35,36 @@ export const en = {
   'projects.app': 'Apps',
   'about.lead':
     'I design and build websites from start to finish: from the first idea in Figma to the site up and running.',
-  'about.story.title': 'My path',
-  'about.story.1':
-    'I am Agustin, I live in Bariloche, in Argentine Patagonia. I studied Electronic Engineering at the National University of Río Negro, and in 2021 I started training in web development.',
-  'about.story.2':
-    'My first job was at DevtionIT, working with React as part of a team. Since 2024 I have worked freelance, and over time design became as important to me as code: today I take care of both.',
-  'about.story.3':
-    'These days I design and build hotel websites with Altipla Consulting, and I run Cuterdev, my own store of Astro templates for studios, agencies and small businesses.',
+  'about.greeting': "Hi, I'm",
+  'about.name': 'Agustin',
+  'about.projects': 'View projects',
+  'about.intro':
+    'I live in Bariloche, in Argentine Patagonia. I like learning, experimenting and understanding how things work, and I enjoy thinking through an interface as much as building it.',
+  'about.path.title': 'My path',
+  'about.path.today': 'Today',
+  'about.path.store.title': 'Cuterdev',
+  'about.path.store.text': 'My own store of Astro templates for studios, agencies and small businesses.',
+  'about.path.freelance.title': 'Freelance',
+  'about.path.freelance.text':
+    'I work independently for different clients, hotels among them. Over time design became as important to me as code: today I take care of both.',
+  'about.path.job.title': 'First job',
+  'about.path.job.text': 'I joined DevtionIT as a full stack developer, working with React as part of a team.',
+  'about.path.web.title': 'Web development',
+  'about.path.web.text':
+    'I started training with web development and JavaScript courses, and I have kept studying ever since.',
+  'about.path.degree.title': 'Electronic Engineering',
+  'about.path.degree.text': 'I studied at the National University of Río Negro.',
+  'about.philosophy.title': 'My philosophy',
+  'about.philosophy.start': 'I see development as a way to',
+  'about.philosophy.middle': 'bring ideas to life',
+  'about.philosophy.end': 'and give them structure, without losing the human and creative side of the process.',
+  'about.hobbies.read': 'Reading',
+  'about.hobbies.refuge': 'Mountains',
+  'about.hobbies.mate': 'Mate',
+  'about.hobbies.games': 'Video games',
+  'about.hobbies.gym': 'Gym',
+  'about.contact.title': 'Have a project in mind?',
+  'about.contact.text': 'Tell me what you need and we will work it out together.',
   'about.areas.title': 'What I do',
   'about.areas.design.title': 'UX/UI design',
   'about.areas.design.description':
@@ -55,11 +78,6 @@ export const en = {
   'about.areas.ai.title': 'Artificial intelligence',
   'about.areas.ai.description':
     'I use Claude every day, along with Antigravity and Flow, to explore ideas, generate images and work faster, always reviewing the result.',
-  'about.tools.title': 'Tools',
-  'about.tools.design': 'Design and motion',
-  'about.tools.frontend': 'Frontend',
-  'about.tools.backend': 'Backend',
-  'about.tools.ai': 'AI',
   'about.life.title': 'Outside work',
   'about.life.text':
     'I like reading, especially fiction, philosophy and psychology, and spending time in nature: drinking mate by the lake with friends or hiking to the mountain huts. I also enjoy woodworking, video games and the gym.',
@@ -68,7 +86,6 @@ export const en = {
     'Websites for hotels, stores and studios that I designed and built, from the first idea to launch day.',
   'projects.eyebrow': 'Portfolio',
   'projects.description': 'Client work, my own templates and apps. Filter by type to find what you are looking for.',
-  'about.eyebrow': 'Bio',
   'project.explore': 'More info',
   'project.back': 'All projects',
   'project.year': 'Year',

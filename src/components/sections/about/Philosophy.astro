@@ -1,0 +1,13 @@
+---
+import Section from '@/components/ui/Section.astro';
+import { useTranslations } from '@/i18n';
+
+const t = useTranslations(Astro.locals.locale);
+---
+
+<Section title={t('about.philosophy.title')}>
+  <p class="type-title max-w-4xl text-balance">
+    {t('about.philosophy.start')} <span class="text-accent">{t('about.philosophy.middle')}</span>{' '}
+    {t('about.philosophy.end')}
+  </p>
+</Section>

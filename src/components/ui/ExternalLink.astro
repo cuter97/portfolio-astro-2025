@@ -4,17 +4,18 @@ import { useTranslations } from '@/i18n';
 
 interface Props {
   href: string;
+  tooltip?: string;
 }
 
-const { href } = Astro.props;
 const t = useTranslations(Astro.locals.locale);
+const { href, tooltip = t('tooltip.company') } = Astro.props;
 ---
 
 <a
   href={href}
   target="_blank"
   rel="noopener"
-  data-tooltip={t('tooltip.company')}
+  data-tooltip={tooltip}
   class="type-item cap-center text-accent-ink inline-flex items-center gap-1 underline-offset-4 hover:underline"
 >
   <slot />
