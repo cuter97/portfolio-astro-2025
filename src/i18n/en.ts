@@ -62,10 +62,10 @@ export const en = {
   'home.eyebrow': 'Selected work',
   'home.description':
     'Websites for hotels, stores and studios that I designed and built, from the first idea to launch day.',
-  'project.explore': 'View project',
   'projects.eyebrow': 'Portfolio',
   'projects.description': 'Client work, my own templates and apps. Filter by type to find what you are looking for.',
   'about.eyebrow': 'Bio',
+  'project.explore': 'View project',
   'project.back': 'All projects',
   'project.year': 'Year',
   'project.type': 'Type',

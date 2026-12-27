@@ -33,7 +33,7 @@ const { Content } = await render(project);
 <Layout title={title} description={description}>
   <a
     href={localizePath('/projects', locale)}
-    class="type-label text-muted hover:text-ink mb-8 inline-flex h-8 items-center gap-2 transition-colors"
+    class="type-label text-muted hover:text-ink mb-4 inline-flex md:mb-8 h-8 items-center gap-2 transition-colors"
   >
     <Icon name="arrow-left" class="size-5" />
     {t('project.back')}
@@ -58,9 +58,9 @@ const { Content } = await render(project);
     <ProjectCover
       src={cover.src}
       alt={cover.alt}
-      sizes="(min-width: 1024px) min(calc(84vw - 24rem), 62rem), 84vw"
+      sizes="(min-width: 1024px) min(calc(92vw - 26rem), 68rem), 92vw"
       priority
-      class="border-line mt-10 rounded-xl border"
+      class="border-line mt-6 md:mt-10 rounded-md border"
     />
   )}
   <div class="mt-4 grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_16rem]">
@@ -73,7 +73,7 @@ const { Content } = await render(project);
       </article>
     </Panel>
   </div>
-  <ul class="mt-20">
+  <ul class="mt-14 md:mt-20">
     <CaseStudy project={next} label={t('project.next')} />
   </ul>
 </Layout>

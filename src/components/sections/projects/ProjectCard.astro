@@ -18,12 +18,12 @@ const { title, cover, category, lang } = project.data;
   <a
     href={localizePath(`/projects/${contentSlug(project.id)}`, lang)}
     aria-label={title}
-    class="group border-line bg-canvas relative block aspect-video overflow-hidden rounded-xl border"
+    class="group border-line bg-canvas relative block aspect-video overflow-hidden rounded-md border"
   >
     {cover && (
       <ProjectCover
         src={cover.src}
-        sizes="(min-width: 1024px) min(calc(42vw - 12rem), 30rem), (min-width: 768px) 42vw, 84vw"
+        sizes="(min-width: 1024px) min(calc(46vw - 13rem), 34rem), (min-width: 768px) 46vw, 92vw"
         priority={priority}
       />
     )}

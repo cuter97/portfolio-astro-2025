@@ -26,7 +26,7 @@ const backdrop = await getImage({ src, width: 96, height: 54, layout: 'none' });
     decoding="async"
     class="absolute inset-0 size-full scale-125 object-cover blur-xl brightness-90"
   />
-  <div class="relative aspect-video w-[84%] overflow-hidden rounded-lg shadow-2xl transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none">
+  <div class="relative aspect-video w-[92%] overflow-hidden rounded-sm shadow-2xl transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none">
     <OptimizedImage src={src} alt={alt} sizes={sizes} priority={priority} class="size-full object-cover" />
   </div>
 </div>

@@ -15,7 +15,6 @@ const projects = featuredProjects.map((slug) => {
   if (!project) throw new Error(`Unknown featured project "${slug}"`);
   return project;
 });
-const pad = (value: number) => String(value).padStart(2, '0');
 ---
 
 <PageHeader eyebrow={t('home.eyebrow')} title={t('home.featured')} description={t('home.description')}>
@@ -24,8 +23,8 @@ const pad = (value: number) => String(value).padStart(2, '0');
     <Icon name="arrow-up-right" class="size-5" />
   </Button>
 </PageHeader>
-<ul class="mt-10 space-y-4">
+<ul class="mt-6 md:mt-10 space-y-4">
   {projects.map((project, index) => (
-    <CaseStudy project={project} label={`${pad(index + 1)} / ${pad(projects.length)}`} priority={index === 0} />
+    <CaseStudy project={project} priority={index === 0} />
   ))}
 </ul>

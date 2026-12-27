@@ -64,11 +64,11 @@ export const es: Record<TranslationKey, string> = {
   'home.eyebrow': 'Trabajo seleccionado',
   'home.description':
     'Sitios de hoteles, tiendas y estudios que diseñé y desarrollé, desde la primera idea hasta la publicación.',
-  'project.explore': 'Ver proyecto',
   'projects.eyebrow': 'Portfolio',
   'projects.description':
     'Trabajos para clientes, templates propios y apps. Filtrá por tipo para encontrar lo que buscás.',
   'about.eyebrow': 'Bio',
+  'project.explore': 'Ver proyecto',
   'project.back': 'Todos los proyectos',
   'project.year': 'Año',
   'project.type': 'Tipo',
