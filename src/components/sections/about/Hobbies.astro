@@ -16,7 +16,7 @@ const t = useTranslations(Astro.locals.locale);
           src={image}
           alt=""
           sizes="(min-width: 768px) 8rem, 6rem"
-          class="h-20 w-full object-contain transition-transform duration-500 group-hover:-rotate-3 motion-reduce:transition-none md:h-28"
+          class="h-auto w-full transition-transform duration-500 group-hover:-rotate-3 motion-reduce:transition-none"
         />
         <p class="type-label mt-3 text-center">{t(`about.hobbies.${id}`)}</p>
       </li>

@@ -40,6 +40,10 @@ export const en = {
   'about.projects': 'View projects',
   'about.intro':
     'I live in Bariloche, in Argentine Patagonia. I like learning, experimenting and understanding how things work, and I enjoy thinking through an interface as much as building it.',
+  'about.card.base': 'Based in',
+  'about.card.base.value': 'Bariloche, Argentina',
+  'about.card.since': 'Since',
+  'about.card.since.value': '2021',
   'about.path.title': 'My path',
   'about.path.today': 'Today',
   'about.path.store.title': 'Cuterdev',
@@ -61,6 +65,7 @@ export const en = {
   'about.hobbies.read': 'Reading',
   'about.hobbies.refuge': 'Mountains',
   'about.hobbies.mate': 'Mate',
+  'about.hobbies.carpentry': 'Woodworking',
   'about.hobbies.games': 'Video games',
   'about.hobbies.gym': 'Gym',
   'about.contact.title': 'Have a project in mind?',

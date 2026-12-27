@@ -109,3 +109,8 @@
     overflow-wrap: anywhere;
   }
 }
+
+@utility sticker-outline {
+  filter: drop-shadow(2px 0 0 var(--color-ink)) drop-shadow(-2px 0 0 var(--color-ink))
+    drop-shadow(0 2px 0 var(--color-ink)) drop-shadow(0 -2px 0 var(--color-ink));
+}

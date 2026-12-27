@@ -42,6 +42,10 @@ export const es: Record<TranslationKey, string> = {
   'about.projects': 'Ver proyectos',
   'about.intro':
     'Vivo en Bariloche, en la Patagonia argentina. Me gusta aprender, experimentar y entender cómo funcionan las cosas, y disfruto tanto de pensar una interfaz como de construirla.',
+  'about.card.base': 'Base',
+  'about.card.base.value': 'Bariloche, Argentina',
+  'about.card.since': 'Desde',
+  'about.card.since.value': '2021',
   'about.path.title': 'Mi recorrido',
   'about.path.today': 'Hoy',
   'about.path.store.title': 'Cuterdev',
@@ -63,6 +67,7 @@ export const es: Record<TranslationKey, string> = {
   'about.hobbies.read': 'Leer',
   'about.hobbies.refuge': 'Montaña',
   'about.hobbies.mate': 'Mate',
+  'about.hobbies.carpentry': 'Carpintería',
   'about.hobbies.games': 'Videojuegos',
   'about.hobbies.gym': 'Gym',
   'about.contact.title': '¿Tenés un proyecto en mente?',

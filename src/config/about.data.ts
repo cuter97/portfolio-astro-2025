@@ -1,3 +1,4 @@
+import carpentry from '@/assets/carpentry.webp';
 import games from '@/assets/games.webp';
 import gym from '@/assets/gym.webp';
 import mate from '@/assets/mate.webp';
@@ -34,6 +35,7 @@ export const hobbies = [
   { id: 'read', image: read },
   { id: 'refuge', image: refuge },
   { id: 'mate', image: mate },
+  { id: 'carpentry', image: carpentry },
   { id: 'games', image: games },
   { id: 'gym', image: gym },
 ] as const;
