@@ -1,5 +1,5 @@
 {
-  "order": 2,
+  "order": 1,
   "dates": {
     "start": "Feb 2024",
     "end": "Present"
@@ -18,6 +18,5 @@
     "Implement clean and maintainable architectures to ensure the longevity and ease of future project expansions.",
     "Ensure the security and reliability of applications, protecting user data and transactions."
   ],
-  "company": null,
   "lang": "en"
 }

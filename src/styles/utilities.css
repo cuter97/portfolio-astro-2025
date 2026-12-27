@@ -89,7 +89,7 @@
   }
 
   ul {
-    @apply list-disc space-y-2 pl-4;
+    @apply list-disc space-y-2 pl-4 marker:text-accent;
   }
 
   ol {
@@ -101,7 +101,7 @@
   }
 
   a {
-    @apply text-ink underline underline-offset-4;
+    @apply text-accent-ink underline underline-offset-4;
   }
 
   code {

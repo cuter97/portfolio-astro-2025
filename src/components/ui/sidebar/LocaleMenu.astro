@@ -8,6 +8,7 @@ const t = useTranslations(locale);
 
 <details data-locale-menu class="group type-label relative">
   <summary
+    data-tooltip={t('tooltip.locale')}
     aria-label={`${t('locale.label')}: ${languageNames[locale]}`}
     class="cap-center hover:text-muted flex h-9 cursor-pointer list-none items-center gap-1.5 px-2 transition-colors [&::-webkit-details-marker]:hidden"
   >

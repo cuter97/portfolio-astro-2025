@@ -3,6 +3,7 @@ import BaseHead from '@/components/common/BaseHead.astro';
 import PreferencesScript from '@/components/common/PreferencesScript.astro';
 import Footer from '@/components/ui/Footer.astro';
 import SkillCard from '@/components/ui/SkillCard.astro';
+import Tooltip from '@/components/ui/Tooltip.astro';
 import Sidebar from '@/components/ui/sidebar/Sidebar.astro';
 import { useTranslations } from '@/i18n';
 import '@/styles/global.css';
@@ -41,5 +42,6 @@ const t = useTranslations(locale);
       </main>
     </div>
     <SkillCard />
+    <Tooltip />
   </body>
 </html>

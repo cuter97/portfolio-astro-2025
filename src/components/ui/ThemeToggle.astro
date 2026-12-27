@@ -15,7 +15,7 @@ const t = useTranslations(Astro.locals.locale);
   type="button"
   data-theme-toggle
   aria-label={t('theme.toggle')}
-  title={t('theme.toggle')}
+  data-tooltip={t('theme.toggle')}
   class={cn('hover:text-muted grid size-9 place-items-center transition-colors', className)}
 >
   <Icon name="theme" class="size-6" />

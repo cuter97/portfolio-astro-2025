@@ -20,6 +20,9 @@
   --color-line: light-dark(#e4e4e4, #2c2c2c);
   --color-muted: light-dark(#666666, #9c9c9c);
   --color-ink: light-dark(#0a0a0a, #f2f2f2);
+  --color-accent: #f54900;
+  --color-accent-ink: light-dark(#c83c00, #f54900);
+  --color-on-accent: #0a0a0a;
 
   --spacing-frame: 0.5rem;
   --spacing-gutter: 1rem;
@@ -71,11 +74,11 @@
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-ink;
+    @apply outline-2 outline-offset-2 outline-accent;
   }
 
   ::selection {
-    @apply bg-ink text-canvas;
+    @apply bg-accent text-on-accent;
   }
 }
 

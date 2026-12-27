@@ -7,7 +7,7 @@ import { email } from '@/lib/const';
 const t = useTranslations(Astro.locals.locale);
 ---
 
-<Button variant="secondary" data-copy={email} class="group">
+<Button variant="secondary" data-copy={email} data-tooltip={email} class="group">
   <Icon name="copy" class="size-5 group-data-copied:hidden" />
   <Icon name="check" class="hidden size-5 group-data-copied:block" />
   <span class="group-data-copied:hidden">{t('contact.copy')}</span>

@@ -49,7 +49,7 @@ const views = [
           type="button"
           data-columns-option={columns}
           aria-label={t(label)}
-          title={t(label)}
+          data-tooltip={t(label)}
           aria-pressed={columns === '2' ? 'true' : 'false'}
           class={cn('text-muted hover:text-ink grid h-8 w-10 place-items-center rounded-sm transition-colors', active)}
         >

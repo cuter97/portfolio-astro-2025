@@ -41,7 +41,7 @@ const t = useTranslations(locale);
 
   <div class="space-y-4">
     <p class="type-headline text-balance">
-      {t('profile.headline.start')} <span class="text-muted">{t('profile.headline.middle')}</span>{' '}
+      {t('profile.headline.start')} <span class="text-accent">{t('profile.headline.middle')}</span>{' '}
       {t('profile.headline.end')}
     </p>
     <div class="grid grid-cols-2 gap-2">
@@ -61,6 +61,7 @@ const t = useTranslations(locale);
             href={venture.href}
             target="_blank"
             rel="noopener noreferrer"
+            data-tooltip={t('tooltip.store')}
             class="type-item cap-center group flex items-center gap-3"
           >
             <Badge icon={venture.icon} size="sm" />
@@ -90,8 +91,8 @@ const t = useTranslations(locale);
               target="_blank"
               rel="noopener noreferrer"
               aria-label={social.name}
-              title={social.name}
-              class="bg-control hover:bg-ink hover:text-canvas grid size-10 place-items-center rounded-sm transition-colors"
+              data-tooltip={social.name}
+              class="bg-control hover:bg-accent hover:text-on-accent grid size-10 place-items-center rounded-sm transition-colors"
             >
               <Icon name={social.icon} class="size-6" />
             </a>
@@ -103,7 +104,7 @@ const t = useTranslations(locale);
     <footer class="flex items-center justify-between gap-2">
       <p class="type-label cap-center text-muted flex items-center gap-2">
         © {new Date().getFullYear()}
-        <span aria-hidden="true" class="-mt-0.5 size-1.5 shrink-0 rounded-full bg-current" />
+        <span aria-hidden="true" class="-mt-0.5 size-1.5 shrink-0 bg-accent rounded-full" />
         {t('footer.made')}
       </p>
       <div class="-mr-2 flex items-center">

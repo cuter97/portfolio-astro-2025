@@ -1,10 +1,11 @@
 ---
-import { languageTags } from '@/i18n';
+import { languageTags, useTranslations } from '@/i18n';
 
 const { locale } = Astro.locals;
+const t = useTranslations(locale);
 ---
 
-<p class="type-label text-right">
+<p data-tooltip={t('tooltip.clock')} class="type-label text-right">
   <time data-clock={languageTags[locale]} class="block min-h-[1lh] tabular-nums"></time>
   <span class="text-muted">UTC -3</span>
 </p>

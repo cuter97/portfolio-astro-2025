@@ -1,0 +1,71 @@
+<div
+  id="tooltip"
+  popover="manual"
+  aria-hidden="true"
+  class="type-label bg-ink text-canvas normal-case pointer-events-none fixed inset-auto m-0 w-max max-w-[calc(100vw-1rem)] rounded-sm px-2 pt-1.5 pb-1 opacity-0 transition-opacity duration-200 open:opacity-100 motion-reduce:transition-none starting:open:opacity-0"
+></div>
+
+<script>
+  import { onPageLoad } from '@/lib/page-init';
+
+  const GAP = 8;
+  const SHOW_DELAY = 150;
+
+  onPageLoad((signal) => {
+    const tooltip = document.querySelector<HTMLElement>('#tooltip');
+    if (!tooltip) return;
+
+    let active: HTMLElement | null = null;
+    let showTimer: ReturnType<typeof setTimeout> | undefined;
+
+    const hide = () => {
+      clearTimeout(showTimer);
+      if (tooltip.matches(':popover-open')) tooltip.hidePopover();
+    };
+
+    const show = (trigger: HTMLElement) => {
+      if (!trigger.isConnected) return;
+      tooltip.textContent = trigger.dataset.tooltip ?? '';
+      tooltip.showPopover();
+
+      const anchor = trigger.getBoundingClientRect();
+      const { offsetWidth: width, offsetHeight: height } = tooltip;
+      const left = anchor.left + anchor.width / 2 - width / 2;
+      const top = anchor.top - height - GAP;
+      const limit = document.documentElement.clientWidth - width - GAP;
+      tooltip.style.left = `${Math.round(Math.max(GAP, Math.min(left, limit)))}px`;
+      tooltip.style.top = `${Math.round(top < GAP ? anchor.bottom + GAP : top)}px`;
+    };
+
+    const activate = (trigger: HTMLElement | null, delay: number) => {
+      if (trigger === active) return;
+      hide();
+      active = trigger;
+      if (trigger) showTimer = setTimeout(() => show(trigger), delay);
+    };
+
+    const triggerOf = ({ target }: Event) =>
+      target instanceof Element ? target.closest<HTMLElement>('[data-tooltip]') : null;
+
+    document.addEventListener(
+      'pointerover',
+      (event) => {
+        if (event.pointerType === 'mouse') activate(triggerOf(event), SHOW_DELAY);
+      },
+      { signal },
+    );
+    document.addEventListener(
+      'focusin',
+      (event) => {
+        if (event.target instanceof Element && event.target.matches(':focus-visible')) activate(triggerOf(event), 0);
+      },
+      { signal },
+    );
+    document.addEventListener('focusout', () => activate(null, 0), { signal });
+    document.documentElement.addEventListener('pointerleave', () => activate(null, 0), { signal });
+    document.addEventListener('pointerdown', hide, { signal });
+    document.addEventListener('keydown', (event) => event.key === 'Escape' && hide(), { signal });
+    window.addEventListener('scroll', hide, { signal, passive: true });
+    signal.addEventListener('abort', hide);
+  });
+</script>

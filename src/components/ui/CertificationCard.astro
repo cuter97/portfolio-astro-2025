@@ -1,0 +1,30 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { useTranslations } from '@/i18n';
+
+type Props = Pick<CollectionEntry<'certification'>['data'], 'date' | 'certificationName' | 'institute' | 'link'>;
+
+const { date, certificationName, institute, link } = Astro.props;
+const t = useTranslations(Astro.locals.locale);
+---
+
+<li>
+  <a
+    href={link}
+    target="_blank"
+    rel="noopener"
+    class="group border-line bg-canvas hover:border-accent flex h-full flex-col rounded-md border px-8 py-6 transition-colors"
+  >
+    <span class="type-label text-accent-ink">{date}</span>
+    <span
+      data-tooltip={t('tooltip.course')}
+      class="type-item my-4 text-center text-balance underline-offset-4 group-hover:underline"
+    >
+      {certificationName}
+    </span>
+    <span class="type-label cap-center text-muted mt-auto flex items-center gap-3">
+      <span class="bg-accent -mt-0.5 size-1.5 shrink-0 rounded-full" />
+      {institute}
+    </span>
+  </a>
+</li>

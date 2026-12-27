@@ -11,7 +11,7 @@ const t = useTranslations(Astro.locals.locale);
   <ul class="grid gap-4 md:grid-cols-2">
     {aboutAreas.map((area, index) => (
       <Panel as="li">
-        <p class="type-label text-muted">{String(index + 1).padStart(2, '0')}</p>
+        <p class="type-label text-accent-ink">{String(index + 1).padStart(2, '0')}</p>
         <h3 class="type-headline mt-8">{t(`about.areas.${area}.title`)}</h3>
         <p class="text-muted mt-2">{t(`about.areas.${area}.description`)}</p>
       </Panel>

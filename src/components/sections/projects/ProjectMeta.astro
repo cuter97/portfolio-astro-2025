@@ -1,7 +1,9 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import Badge from '@/components/ui/Badge.astro';
+import ExternalLink from '@/components/ui/ExternalLink.astro';
 import Panel from '@/components/ui/Panel.astro';
+import { partners } from '@/config/partners.data';
 import { useTranslations } from '@/i18n';
 import { getProjectSkills } from '@/lib/content';
 
@@ -10,7 +12,7 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { date, category, lang } = project.data;
+const { date, category, partner, lang } = project.data;
 const t = useTranslations(lang);
 const skills = await getProjectSkills(project);
 ---
@@ -24,6 +26,14 @@ const skills = await getProjectSkills(project);
     <dt class="type-label text-muted">{t('project.type')}</dt>
     <dd class="type-item mt-1">{t(`project.type.${category}`)}</dd>
   </div>
+  {partner && (
+    <div class="col-span-2">
+      <dt class="type-label text-muted">{t('project.partner')}</dt>
+      <dd class="mt-1">
+        <ExternalLink href={partners[partner].url}>{partners[partner].name}</ExternalLink>
+      </dd>
+    </div>
+  )}
   <div class="border-line col-span-2 border-t pt-6">
     <dt class="type-label text-muted">{t('project.technologies')}</dt>
     <dd class="mt-4">

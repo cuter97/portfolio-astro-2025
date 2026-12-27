@@ -1,6 +1,7 @@
 import { glob } from 'astro/loaders';
 import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
+import { partnerIds } from './config/partners.data';
 import { projectCategories } from './config/projects.data';
 import { locales } from './i18n';
 
@@ -22,6 +23,7 @@ const project = defineCollection({
       date: z.date(),
       feed: z.boolean().default(false),
       category: z.enum(projectCategories),
+      partner: z.enum(partnerIds).optional(),
       cover: z.object({ src: image(), alt: z.string() }).optional(),
     }),
 });
@@ -48,7 +50,7 @@ const experience = defineCollection({
     summary: z.string(),
     responsibilities: z.array(z.string()),
     achievements: z.array(z.string()),
-    company: z.object({ name: z.string(), url: z.url() }).nullish(),
+    company: z.object({ name: z.string(), url: z.url() }).optional(),
     lang,
   }),
 });

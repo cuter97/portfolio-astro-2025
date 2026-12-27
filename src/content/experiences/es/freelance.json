@@ -1,5 +1,5 @@
 {
-  "order": 2,
+  "order": 1,
   "dates": {
     "start": "Feb 2024",
     "end": "Actualidad"
@@ -18,6 +18,5 @@
     "Implementar arquitecturas limpias y mantenibles que aseguren la longevidad y la facilidad de futuras expansiones de los proyectos.",
     "Garantizar la seguridad y la fiabilidad de las aplicaciones, protegiendo los datos de los usuarios y las transacciones."
   ],
-  "company": null,
   "lang": "es"
 }
