@@ -16,7 +16,7 @@ export const getStaticPaths = (async () => {
   const groups = await Promise.all(locales.map(getProjects));
   return groups.flatMap((projects) => {
     const listed = projects.filter(({ data }) => data.cover);
-    return projects.map((project) => ({
+    return listed.map((project) => ({
       params: { lang: project.data.lang, slug: contentSlug(project.id) },
       props: { project, next: listed[(listed.indexOf(project) + 1) % listed.length] },
     }));
