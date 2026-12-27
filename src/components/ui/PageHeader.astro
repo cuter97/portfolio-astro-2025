@@ -3,15 +3,16 @@ interface Props {
   eyebrow: string;
   title: string;
   description: string;
+  as?: 'h1' | 'h2';
 }
 
-const { eyebrow, title, description } = Astro.props;
+const { eyebrow, title, description, as: Heading = 'h1' } = Astro.props;
 ---
 
 <header class="flex flex-wrap items-end justify-between gap-4 md:gap-6">
   <div>
     <p class="type-label text-accent-ink">{eyebrow}</p>
-    <h1 class="type-title mt-2">{title}</h1>
+    <Heading class="type-title mt-2">{title}</Heading>
     <p class="text-muted mt-3 max-w-lg md:mt-4">{description}</p>
   </div>
   <slot />

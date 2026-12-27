@@ -17,7 +17,7 @@ const projects = featuredProjects.map((slug) => {
 });
 ---
 
-<PageHeader eyebrow={t('home.eyebrow')} title={t('home.featured')} description={t('home.description')}>
+<PageHeader as="h2" eyebrow={t('home.eyebrow')} title={t('home.featured')} description={t('home.description')}>
   <Button href={localizePath('/projects', locale)} variant="secondary">
     {t('home.all')}
     <Icon name="arrow-up-right" class="size-5" />

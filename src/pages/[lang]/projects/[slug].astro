@@ -10,6 +10,7 @@ import ProjectCover from '@/components/ui/ProjectCover.astro';
 import { locales, localizePath, useTranslations } from '@/i18n';
 import Layout from '@/layouts/Layout.astro';
 import { contentSlug, getProjects } from '@/lib/content';
+import { breadcrumbSchema, personSchema, projectSchema } from '@/lib/schema';
 
 export const getStaticPaths = (async () => {
   const groups = await Promise.all(locales.map(getProjects));
@@ -29,7 +30,12 @@ const { title, description, category, cover, demoLink, githubLink } = project.da
 const { Content } = await render(project);
 ---
 
-<Layout title={title} description={description}>
+<Layout
+  title={title}
+  description={description}
+  image={cover}
+  schema={[projectSchema(project), breadcrumbSchema(project), personSchema(locale)]}
+>
   <a
     href={localizePath('/projects', locale)}
     class="type-label cap-center text-muted hover:text-ink mb-4 inline-flex md:mb-8 h-8 items-center gap-2 transition-colors"

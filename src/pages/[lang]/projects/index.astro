@@ -12,7 +12,7 @@ const t = useTranslations(locale);
 const projects = (await getProjects(locale)).filter(({ data }) => data.cover);
 ---
 
-<Layout title={t('nav.projects')}>
+<Layout title={t('nav.projects')} description={t('projects.description')}>
   <PageHeader eyebrow={t('projects.eyebrow')} title={t('nav.projects')} description={t('projects.description')} />
   <div class="mt-6">
     <ProjectsGrid projects={projects} />

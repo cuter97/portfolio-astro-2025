@@ -5,12 +5,20 @@ import FeaturedProjects from '@/components/sections/home/FeaturedProjects.astro'
 import ProfileIntro from '@/components/ui/sidebar/ProfileIntro.astro';
 import { localeStaticPaths } from '@/i18n';
 import Layout from '@/layouts/Layout.astro';
+import { personSchema, websiteSchema } from '@/lib/schema';
 
 export const getStaticPaths = localeStaticPaths;
+
+const { locale } = Astro.locals;
 ---
 
-<Layout>
-  <ProfileIntro class="mb-14 space-y-6 lg:hidden" headlineClass="text-[2.5rem] leading-[2.75rem]" />
+<Layout schema={[websiteSchema(locale), personSchema(locale)]}>
+  <ProfileIntro
+    as="h1"
+    class="mb-14 space-y-6 lg:mb-0"
+    headlineClass="text-[2.5rem] leading-[2.75rem] lg:sr-only"
+    actionsClass="lg:hidden"
+  />
   <FeaturedProjects />
   <Experience />
   <Education />

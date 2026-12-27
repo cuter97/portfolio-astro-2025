@@ -7,13 +7,15 @@ import Path from '@/components/sections/about/Path.astro';
 import Philosophy from '@/components/sections/about/Philosophy.astro';
 import { localeStaticPaths, useTranslations } from '@/i18n';
 import Layout from '@/layouts/Layout.astro';
+import { personSchema, profileSchema } from '@/lib/schema';
 
 export const getStaticPaths = localeStaticPaths;
 
-const t = useTranslations(Astro.locals.locale);
+const { locale } = Astro.locals;
+const t = useTranslations(locale);
 ---
 
-<Layout title={t('about.title')} description={t('about.lead')}>
+<Layout title={t('about.title')} description={t('about.lead')} schema={[profileSchema(locale), personSchema(locale)]}>
   <Intro />
   <Areas />
   <Path />

@@ -9,18 +9,20 @@ import { cn } from '@/lib/utils';
 interface Props {
   class?: string;
   headlineClass?: string;
+  actionsClass?: string;
+  as?: 'h1' | 'p';
 }
 
-const { class: className, headlineClass } = Astro.props;
+const { class: className, headlineClass, actionsClass, as: Headline = 'p' } = Astro.props;
 const t = useTranslations(Astro.locals.locale);
 ---
 
 <div class={cn('space-y-4', className)}>
-  <p class={cn('type-headline text-balance', headlineClass)}>
-    {t('profile.headline.start')} <span class="text-accent">{t('profile.headline.middle')}</span>{' '}
-    {t('profile.headline.end')}
-  </p>
-  <div class="grid grid-cols-2 gap-2 whitespace-nowrap">
+  <Headline class={cn('type-headline text-balance', headlineClass)}>
+    {`${t('profile.headline.start')} `}
+    <span class="text-accent">{t('profile.headline.middle')}</span> {t('profile.headline.end')}
+  </Headline>
+  <div class={cn('grid grid-cols-2 gap-2 whitespace-nowrap', actionsClass)}>
     <Button href={`mailto:${email}`} class="px-2">
       <Icon name="mail" class="size-5" />
       {t('contact.write')}
