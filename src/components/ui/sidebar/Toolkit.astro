@@ -1,0 +1,18 @@
+---
+import SkillBadge from '@/components/ui/SkillBadge.astro';
+import { getToolkit } from '@/lib/content';
+
+const skills = await getToolkit(Astro.locals.locale);
+---
+
+<div class="marquee -mx-gutter">
+  {[false, true].map((duplicate) => (
+    <ul class="marquee-track" aria-hidden={duplicate ? 'true' : undefined}>
+      {skills.map(({ data }) => (
+        <li>
+          <SkillBadge skill={data} duplicate={duplicate} />
+        </li>
+      ))}
+    </ul>
+  ))}
+</div>

@@ -1,0 +1,51 @@
+---
+import Icon from '@/components/common/Icon.astro';
+import Button from '@/components/ui/Button.astro';
+import { useTranslations } from '@/i18n';
+import { email } from '@/lib/const';
+
+const t = useTranslations(Astro.locals.locale);
+const details = [
+  { label: t('profile.availability'), value: email, href: `mailto:${email}` },
+  { label: t('footer.location'), value: t('profile.location') },
+  { label: t('footer.built'), value: 'Astro + Tailwind' },
+];
+---
+
+<footer class="border-line mt-14 flex flex-col items-start justify-between gap-6 border-t pt-6 md:mt-20 md:flex-row md:flex-wrap md:items-end">
+  <dl class="flex flex-col gap-x-10 gap-y-4 md:flex-row md:flex-wrap">
+    {details.map(({ label, value, href }) => (
+      <div>
+        <dt class="type-label text-muted">{label}</dt>
+        <dd class="mt-1">
+          {href ? (
+            <a href={href} class="underline-offset-4 hover:underline">
+              {value}
+            </a>
+          ) : (
+            value
+          )}
+        </dd>
+      </div>
+    ))}
+  </dl>
+  <Button data-scroll-top variant="secondary">
+    {t('footer.top')}
+    <Icon name="arrow-up" class="size-5" />
+  </Button>
+</footer>
+
+<script>
+  import { onPageLoad } from '@/lib/page-init';
+
+  onPageLoad((signal) => {
+    document.querySelector('[data-scroll-top]')?.addEventListener(
+      'click',
+      () => {
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reduced ? 'instant' : 'smooth' });
+      },
+      { signal },
+    );
+  });
+</script>

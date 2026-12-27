@@ -1,0 +1,56 @@
+---
+title: Catbrew
+description: Headless Shopify storefront for a coffee roaster, with a filterable shop, a cart drawer and a journal.
+tags:
+  - astro
+  - shopify
+pageTags:
+  - astro
+  - shopify
+  - tailwind
+  - typescript
+  - gsap
+descriptionTags:
+  - Products, stock, orders and payments managed from Shopify.
+  - Cart drawer with live prices and native Shopify checkout.
+lang: en
+demoLink: https://catbrew.netlify.app/
+date: 2026-11-29
+feed: true
+category: business
+cover:
+  src: ../../../assets/projects/catbrew.webp
+  alt: Screenshot of Catbrew website
+---
+
+Catbrew is an online store template for coffee roasters. Astro handles the design and the site, while products, prices, stock, orders and payments are managed in Shopify. The brand gets a design of its own without giving up the tools of a professional store.
+
+## The design
+
+I wanted to get away from the typical generic store. Catbrew has a character, a video on the first screen, bold typography and a warm palette that suits the product. The tone is part of the design too: "specialty coffee for curious cats".
+
+## How people buy
+
+### A shop that filters itself
+
+Products can be filtered by category, process, brewing method, tasting note, stock and sale. A filter only appears when it separates something, and the selection stays in the address so it can be shared.
+
+### Product pages made for coffee
+
+Each product shows tasting notes, region, process, altitude and cup profile. If a detail does not exist, its place disappears: a mug shows only what it has.
+
+### Cart and payment
+
+The cart opens on the side, with live prices, automatic discounts and a bar showing how much is left for free shipping. A product can also be bought directly, without losing what was already saved. Payment happens in Shopify's own checkout.
+
+## Everything from the Shopify admin
+
+- **Products and prices:** a change reaches the site in about a minute, without publishing it again.
+- **Promotions:** announced in the top bar, in the menu and on the matching products.
+- **Journal:** posts are written in Shopify and shown with the design of the site.
+
+## Technical challenges
+
+- **A secure cart:** its identifier is stored in a cookie that browser code cannot read.
+- **Fast purchases without errors:** cart requests are processed one at a time, so two quick clicks never create two carts.
+- **Speed with fresh data:** pages are served from a content delivery network and renewed every 60 seconds.

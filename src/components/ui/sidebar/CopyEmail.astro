@@ -1,0 +1,43 @@
+---
+import Icon from '@/components/common/Icon.astro';
+import Button from '@/components/ui/Button.astro';
+import { useTranslations } from '@/i18n';
+import { email } from '@/lib/const';
+
+const t = useTranslations(Astro.locals.locale);
+---
+
+<Button variant="secondary" data-copy={email} data-tooltip={email} class="group px-2">
+  <Icon name="copy" class="size-5 group-data-copied:hidden" />
+  <Icon name="check" class="hidden size-5 group-data-copied:block" />
+  <span class="group-data-copied:hidden">{t('contact.copy')}</span>
+  <span class="hidden group-data-copied:inline">{t('contact.copied')}</span>
+</Button>
+<span data-copy-status={t('contact.copied')} role="status" class="sr-only"></span>
+
+<script>
+  let reset: ReturnType<typeof setTimeout> | undefined;
+
+  document.addEventListener('click', async (event) => {
+    if (!(event.target instanceof Element)) return;
+    const button = event.target.closest<HTMLElement>('[data-copy]');
+    if (!button?.dataset.copy) return;
+
+    try {
+      await navigator.clipboard.writeText(button.dataset.copy);
+    } catch {
+      location.href = `mailto:${button.dataset.copy}`;
+      return;
+    }
+
+    const status = button.parentElement?.querySelector<HTMLElement>('[data-copy-status]');
+    button.dataset.copied = '';
+    if (status) status.textContent = status.dataset.copyStatus ?? '';
+
+    clearTimeout(reset);
+    reset = setTimeout(() => {
+      delete button.dataset.copied;
+      if (status) status.textContent = '';
+    }, 2000);
+  });
+</script>

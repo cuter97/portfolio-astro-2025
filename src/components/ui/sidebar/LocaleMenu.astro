@@ -1,0 +1,67 @@
+---
+import Icon from '@/components/common/Icon.astro';
+import { languageNames, locales, localizePath, useTranslations } from '@/i18n';
+
+const { locale } = Astro.locals;
+const t = useTranslations(locale);
+---
+
+<details data-locale-menu class="group type-label relative">
+  <summary
+    data-tooltip={t('tooltip.locale')}
+    aria-label={`${t('locale.label')}: ${languageNames[locale]}`}
+    class="cap-center hover:text-muted flex h-9 cursor-pointer list-none items-center gap-1.5 px-2 transition-colors [&::-webkit-details-marker]:hidden"
+  >
+    {locale}
+    <Icon name="chevron-up" class="size-4 transition-transform group-open:rotate-180" />
+  </summary>
+  <ul class="bg-canvas border-line absolute right-0 bottom-full z-10 mb-1 min-w-28 space-y-1 rounded-md border p-1 shadow-lg">
+    {locales.map((target) => (
+      <li>
+        <a
+          href={localizePath(Astro.url.pathname, target)}
+          hreflang={target}
+          lang={target}
+          data-locale-link
+          aria-current={target === locale ? 'true' : undefined}
+          class="hover:bg-control aria-[current]:bg-control block rounded-sm px-3 pt-2.5 pb-1.5 transition-colors"
+        >
+          {languageNames[target]}
+        </a>
+      </li>
+    ))}
+  </ul>
+</details>
+
+<script>
+  import { onPageLoad } from '@/lib/page-init';
+
+  onPageLoad((signal) => {
+    const menu = document.querySelector<HTMLDetailsElement>('[data-locale-menu]');
+    if (!menu) return;
+
+    menu.open = false;
+    menu.querySelectorAll<HTMLAnchorElement>('[data-locale-link]').forEach((link) => {
+      const alternate = document.querySelector<HTMLLinkElement>(`link[rel='alternate'][hreflang='${link.hreflang}']`);
+      link.pathname = alternate ? new URL(alternate.href).pathname : `/${link.hreflang}`;
+    });
+
+    document.addEventListener(
+      'click',
+      (event) => {
+        if (event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
+      },
+      { signal },
+    );
+    document.addEventListener(
+      'keydown',
+      (event) => {
+        if (event.key !== 'Escape' || !menu.open) return;
+        event.preventDefault();
+        menu.open = false;
+        menu.querySelector('summary')?.focus();
+      },
+      { signal, capture: true },
+    );
+  });
+</script>

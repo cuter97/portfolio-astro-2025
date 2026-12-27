@@ -1,0 +1,28 @@
+---
+import ExternalLink from '@/components/ui/ExternalLink.astro';
+import Section from '@/components/ui/Section.astro';
+import TimelineItem from '@/components/ui/TimelineItem.astro';
+import { aboutPath } from '@/config/about.data';
+import { useTranslations } from '@/i18n';
+
+const t = useTranslations(Astro.locals.locale);
+const label = (value: (typeof aboutPath)[number]['start']) => (typeof value === 'string' ? value : t(value.key));
+---
+
+<Section title={t('about.path.title')}>
+  <ol class="space-y-10 md:space-y-2">
+    {aboutPath.map(({ id, start, end, href }) => (
+      <TimelineItem start={label(start)} end={end && label(end)}>
+        <h3 class="type-headline">{t(`about.path.${id}.title`)}</h3>
+        <p class="text-muted mt-1 max-w-2xl">{t(`about.path.${id}.text`)}</p>
+        {href && (
+          <p class="mt-2">
+            <ExternalLink href={href} tooltip={t('tooltip.store')}>
+              {new URL(href).host}
+            </ExternalLink>
+          </p>
+        )}
+      </TimelineItem>
+    ))}
+  </ol>
+</Section>

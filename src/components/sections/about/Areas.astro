@@ -1,0 +1,33 @@
+---
+import Badge from '@/components/ui/Badge.astro';
+import Section from '@/components/ui/Section.astro';
+import { aboutAreas } from '@/config/about.data';
+import { useTranslations } from '@/i18n';
+import { getSkills } from '@/lib/content';
+
+const { locale } = Astro.locals;
+const t = useTranslations(locale);
+const areas = await Promise.all(
+  aboutAreas.map(async ({ id, skills }) => ({ id, skills: await getSkills(locale, skills) })),
+);
+---
+
+<Section title={t('about.areas.title')}>
+  <ol class="grid gap-x-10 gap-y-12 md:grid-cols-2">
+    {areas.map(({ id, skills }, index) => (
+      <li>
+        <p class="type-label text-accent-ink">{String(index + 1).padStart(2, '0')}</p>
+        <h3 class="type-headline mt-2">{t(`about.areas.${id}.title`)}</h3>
+        <p class="text-muted mt-2">{t(`about.areas.${id}.description`)}</p>
+        <ul class="mt-4 flex flex-wrap gap-x-4 gap-y-3">
+          {skills.map(({ data }) => (
+            <li class="type-label cap-center flex items-center gap-2">
+              <Badge icon={`skills/${data.icon}`} size="sm" />
+              {data.skill}
+            </li>
+          ))}
+        </ul>
+      </li>
+    ))}
+  </ol>
+</Section>

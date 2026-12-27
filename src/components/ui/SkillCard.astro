@@ -1,0 +1,128 @@
+---
+import Icon from '@/components/common/Icon.astro';
+---
+
+<div
+  id="skill-card"
+  popover="manual"
+  role="tooltip"
+  class="bg-canvas text-ink border-line fixed inset-auto m-0 w-80 max-w-[calc(100vw-1rem)] space-y-2 rounded-md border p-4 shadow-lg"
+>
+  <p data-skill-name class="type-item"></p>
+  <p data-skill-text class="text-muted text-sm leading-5.5"></p>
+  <p class="type-label cap-center flex items-center gap-2">
+    <Icon name="calendar" class="size-4" />
+    <span data-skill-date></span>
+  </p>
+</div>
+
+<script>
+  import { onPageLoad } from '@/lib/page-init';
+
+  const GAP = 8;
+  const HIDE_DELAY = 120;
+
+  onPageLoad((signal) => {
+    const card = document.querySelector<HTMLElement>('#skill-card');
+    if (!card) return;
+
+    let active: HTMLElement | null = null;
+    let hideTimer: ReturnType<typeof setTimeout> | undefined;
+    let pointer = 'mouse';
+
+    const fill = (selector: string, text = '') => {
+      const node = card.querySelector(selector);
+      if (node) node.textContent = text;
+    };
+
+    const hide = () => {
+      clearTimeout(hideTimer);
+      active?.closest('.marquee')?.removeAttribute('data-paused');
+      active = null;
+      if (card.matches(':popover-open')) card.hidePopover();
+    };
+
+    const show = (trigger: HTMLElement) => {
+      clearTimeout(hideTimer);
+      if (active === trigger) return;
+      hide();
+      active = trigger;
+      trigger.closest('.marquee')?.setAttribute('data-paused', '');
+      fill('[data-skill-name]', trigger.dataset.skill);
+      fill('[data-skill-text]', trigger.dataset.skillDescription);
+      fill('[data-skill-date]', trigger.dataset.skillRelease);
+      card.showPopover();
+
+      const anchor = trigger.getBoundingClientRect();
+      const { width, height } = card.getBoundingClientRect();
+      const left = anchor.left + anchor.width / 2 - width / 2;
+      const top = anchor.top - height - GAP;
+      card.style.left = `${Math.max(GAP, Math.min(left, document.documentElement.clientWidth - width - GAP))}px`;
+      card.style.top = `${top < GAP ? anchor.bottom + GAP : top}px`;
+    };
+
+    const hideSoon = () => {
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(hide, HIDE_DELAY);
+    };
+
+    const triggerOf = (event: Event) =>
+      event.target instanceof Element ? event.target.closest<HTMLElement>('[data-skill]') : null;
+
+    document.addEventListener(
+      'pointerover',
+      (event) => {
+        if (event.pointerType !== 'mouse') return;
+        const trigger = triggerOf(event);
+        if (trigger) show(trigger);
+        else if (event.target instanceof Node && card.contains(event.target)) clearTimeout(hideTimer);
+        else if (active) hideSoon();
+      },
+      { signal },
+    );
+
+    document.addEventListener(
+      'pointerdown',
+      (event) => {
+        pointer = event.pointerType;
+      },
+      { signal, capture: true },
+    );
+
+    document.addEventListener(
+      'click',
+      (event) => {
+        if (pointer === 'mouse') return;
+        const trigger = triggerOf(event);
+        if (trigger && trigger !== active) show(trigger);
+        else if (!(event.target instanceof Node && card.contains(event.target))) hide();
+      },
+      { signal },
+    );
+
+    document.addEventListener(
+      'focusin',
+      (event) => {
+        const trigger = triggerOf(event);
+        if (trigger?.matches(':focus-visible')) show(trigger);
+      },
+      { signal },
+    );
+
+    document.addEventListener(
+      'focusout',
+      (event) => {
+        const trigger = triggerOf(event);
+        if (!trigger) return;
+        hideSoon();
+        trigger.closest('.marquee')?.scrollTo({ left: 0 });
+      },
+      { signal },
+    );
+
+    document.addEventListener('keydown', (event) => event.key === 'Escape' && hide(), { signal });
+    window.addEventListener('scroll', hide, { signal, passive: true });
+    window.addEventListener('resize', hide, { signal });
+    signal.addEventListener('abort', hide);
+  });
+</script>

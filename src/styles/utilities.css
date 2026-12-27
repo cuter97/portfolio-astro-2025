@@ -1,0 +1,146 @@
+@utility type-title {
+  @apply font-display text-title uppercase lg:text-[3.375rem] lg:leading-[3.5rem];
+}
+
+@utility type-headline {
+  @apply font-display text-headline uppercase;
+}
+
+@utility type-item {
+  @apply font-display text-item uppercase;
+}
+
+@utility type-label {
+  @apply font-display text-label uppercase;
+}
+
+@utility cap-center {
+  padding-top: 0.125rem;
+
+  & > :where(svg, img, [data-size]) {
+    flex-shrink: 0;
+    margin-top: -0.125rem;
+  }
+}
+
+@utility type-body {
+  @apply font-body text-body;
+}
+
+@utility marquee {
+  @apply flex overflow-hidden;
+  mask-image: linear-gradient(to right, transparent, black 1.5rem, black calc(100% - 1.5rem), transparent);
+
+  &:hover > *,
+  &:focus-within > *,
+  &[data-paused] > * {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    @apply overflow-x-auto;
+  }
+}
+
+@utility marquee-track {
+  @apply flex shrink-0 gap-2 pr-2;
+  animation: marquee 40s linear infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+
+    &[aria-hidden] {
+      display: none;
+    }
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@utility article {
+  @apply text-muted;
+
+  > * + * {
+    @apply mt-4;
+  }
+
+  > hr {
+    @apply hidden;
+  }
+
+  h2 {
+    @apply type-headline text-ink;
+  }
+
+  h3 {
+    @apply type-item text-ink;
+  }
+
+  > * + h2 {
+    @apply mt-12;
+  }
+
+  > * + h3 {
+    @apply mt-8;
+  }
+
+  ul {
+    @apply list-disc space-y-2 pl-4 marker:text-accent;
+  }
+
+  ol {
+    @apply list-decimal space-y-2 pl-6;
+  }
+
+  strong {
+    @apply font-medium text-ink;
+  }
+
+  a {
+    @apply text-accent-ink underline underline-offset-4;
+  }
+
+  code {
+    @apply rounded-sm bg-control px-1 text-label text-ink;
+    overflow-wrap: anywhere;
+  }
+}
+
+@utility sticker-outline {
+  filter: drop-shadow(2px 0 0 var(--color-ink)) drop-shadow(-2px 0 0 var(--color-ink))
+    drop-shadow(0 2px 0 var(--color-ink)) drop-shadow(0 -2px 0 var(--color-ink));
+}
+
+@utility skeleton {
+  @media (scripting: enabled) {
+    &:has(img[data-fade]:not([data-loaded])) {
+      background-color: var(--color-control);
+      background-image: linear-gradient(
+        100deg,
+        transparent 30%,
+        color-mix(in srgb, var(--color-muted) 20%, transparent) 50%,
+        transparent 70%
+      );
+      background-size: 200% 100%;
+      animation: skeleton 1600ms linear infinite;
+
+      @media (prefers-reduced-motion: reduce) {
+        background-image: none;
+        animation: none;
+      }
+    }
+  }
+}
+
+@keyframes skeleton {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}

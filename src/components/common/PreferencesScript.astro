@@ -1,0 +1,54 @@
+<script is:inline>
+  (() => {
+    const system = matchMedia('(prefers-color-scheme: dark)');
+
+    const stored = (key) => {
+      try {
+        return localStorage.getItem(key);
+      } catch {
+        return null;
+      }
+    };
+
+    const theme = () => {
+      const value = stored('theme');
+      if (value === 'light' || value === 'dark') return value;
+      return system.matches ? 'dark' : 'light';
+    };
+
+    const apply = (target) => {
+      target.documentElement.dataset.theme = theme();
+      target.documentElement.dataset.columns = stored('columns') === '1' ? '1' : '2';
+    };
+
+    const intro = () => {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      try {
+        if (sessionStorage.getItem('intro')) return;
+        sessionStorage.setItem('intro', '1');
+        document.documentElement.dataset.intro = '';
+      } catch {
+        return;
+      }
+    };
+
+    const reveal = ({ target }) => {
+      if (target instanceof HTMLImageElement && 'fade' in target.dataset) target.dataset.loaded = '';
+    };
+
+    const revealCached = () => {
+      document.querySelectorAll('img[data-fade]').forEach((image) => {
+        if (image.complete && image.naturalWidth) image.dataset.loaded = '';
+      });
+    };
+
+    apply(document);
+    intro();
+    document.addEventListener('load', reveal, true);
+    document.addEventListener('error', reveal, true);
+    document.addEventListener('DOMContentLoaded', revealCached);
+    document.addEventListener('astro:after-swap', revealCached);
+    document.addEventListener('astro:before-swap', (event) => apply(event.newDocument));
+    system.addEventListener('change', () => apply(document));
+  })();
+</script>

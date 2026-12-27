@@ -1,0 +1,22 @@
+---
+import cat from '@/assets/gato.webp';
+import Icon from '@/components/common/Icon.astro';
+import OptimizedImage from '@/components/common/OptimizedImage.astro';
+import Button from '@/components/ui/Button.astro';
+import { useTranslations } from '@/i18n';
+import { email } from '@/lib/const';
+
+const t = useTranslations(Astro.locals.locale);
+---
+
+<section class="border-line bg-canvas mt-14 grid items-center gap-8 rounded-md border p-6 md:mt-20 md:grid-cols-[minmax(0,1fr)_18rem] md:p-8">
+  <div>
+    <h2 class="type-title text-balance">{t('about.contact.title')}</h2>
+    <p class="mt-3">{t('about.contact.text')}</p>
+    <Button href={`mailto:${email}`} class="mt-6">
+      <Icon name="mail" class="size-5" />
+      {t('contact.write')}
+    </Button>
+  </div>
+  <OptimizedImage src={cat} alt="" sizes="18rem" class="sticker-outline mx-auto h-auto w-full max-w-72" />
+</section>

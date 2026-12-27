@@ -1,0 +1,33 @@
+---
+import { languageTags, useTranslations } from '@/i18n';
+
+const { locale } = Astro.locals;
+const t = useTranslations(locale);
+---
+
+<p data-tooltip={t('tooltip.clock')} class="type-label text-right max-lg:hidden">
+  <time data-clock={languageTags[locale]} class="block min-h-[1lh] tabular-nums"></time>
+  <span class="text-muted">UTC -3</span>
+</p>
+
+<script>
+  import { onPageLoad } from '@/lib/page-init';
+
+  onPageLoad((signal) => {
+    const clock = document.querySelector<HTMLElement>('[data-clock]');
+    if (!clock) return;
+
+    const format = new Intl.DateTimeFormat(clock.dataset.clock, {
+      hour: '2-digit',
+      minute: '2-digit',
+      timeZone: 'America/Argentina/Buenos_Aires',
+    });
+    const tick = () => {
+      clock.textContent = format.format(new Date());
+    };
+
+    tick();
+    const interval = setInterval(tick, 1000);
+    signal.addEventListener('abort', () => clearInterval(interval));
+  });
+</script>

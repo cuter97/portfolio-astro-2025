@@ -1,0 +1,83 @@
+---
+import { useTranslations } from '@/i18n';
+
+const t = useTranslations(Astro.locals.locale);
+---
+
+<div
+  data-loader
+  aria-hidden="true"
+  class="loader bg-surface border-line fixed inset-0 z-50 hidden place-items-center border-b"
+>
+  <div class="loader-content font-display text-title flex w-64 items-baseline justify-between uppercase">
+    <span class="relative">
+      <span class="text-line">{t('loader.text')}</span>
+      <span class="loader-fill text-ink absolute inset-0">{t('loader.text')}</span>
+    </span>
+    <span class="loader-count text-accent tabular-nums"></span>
+  </div>
+</div>
+
+<script>
+  document.querySelector('[data-loader]')?.addEventListener('animationend', (event) => {
+    if (event.target === event.currentTarget) delete document.documentElement.dataset.intro;
+  });
+</script>
+
+<style>
+  @property --loader-progress {
+    syntax: '<integer>';
+    inherits: false;
+    initial-value: 100;
+  }
+
+  :global(html[data-intro]) .loader {
+    display: grid;
+    animation: loader-exit 600ms cubic-bezier(0.76, 0, 0.24, 1) 1100ms both;
+  }
+
+  .loader-content {
+    animation: loader-enter 200ms ease-out both;
+  }
+
+  .loader-fill {
+    animation: loader-fill 800ms cubic-bezier(0.65, 0, 0.35, 1) 200ms both;
+  }
+
+  .loader-count {
+    animation: loader-count 800ms cubic-bezier(0.65, 0, 0.35, 1) 200ms both;
+    counter-reset: progress var(--loader-progress);
+  }
+
+  .loader-count::after {
+    content: counter(progress) '%';
+  }
+
+  @keyframes loader-count {
+    from {
+      --loader-progress: 0;
+    }
+  }
+
+  @keyframes loader-enter {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes loader-fill {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  @keyframes loader-exit {
+    to {
+      transform: translateY(-100%);
+      visibility: hidden;
+    }
+  }
+</style>

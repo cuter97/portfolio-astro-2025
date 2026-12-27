@@ -1,0 +1,51 @@
+---
+import portrait from '@/assets/portfolio_img.webp';
+import OptimizedImage from '@/components/common/OptimizedImage.astro';
+import { useTranslations } from '@/i18n';
+import { name } from '@/lib/const';
+
+const t = useTranslations(Astro.locals.locale);
+const fields = ['base', 'since'] as const;
+---
+
+<div class="border-line bg-canvas w-full max-w-80 rotate-3 overflow-hidden rounded-md border shadow-xl transition-transform duration-500 hover:rotate-0 motion-reduce:transition-none">
+  <div class="bg-ink flex justify-center py-4">
+    <span class="bg-surface h-2 w-14 rounded-full" aria-hidden="true"></span>
+  </div>
+  <div class="p-6">
+    <div class="relative">
+      <div class="skeleton overflow-hidden rounded-sm">
+        <OptimizedImage src={portrait} alt="" sizes="17rem" priority class="aspect-square w-full object-cover" />
+      </div>
+      <svg viewBox="0 0 112 112" class="absolute -right-4 -bottom-10 size-28 -rotate-12" aria-hidden="true">
+        <circle cx="56" cy="56" r="56" class="fill-accent"></circle>
+        <circle
+          cx="56"
+          cy="56"
+          r="52"
+          fill="none"
+          stroke-width="2"
+          stroke-dasharray="4 4"
+          class="stroke-on-accent"
+        ></circle>
+        <path id="seal-text" d="M56 18a38 38 0 1 1 0 76a38 38 0 1 1 0-76" fill="none"></path>
+        <text class="font-display fill-on-accent text-[14px] font-medium uppercase">
+          <textPath href="#seal-text" textLength="232">
+            Bariloche • Patagonia •
+          </textPath>
+        </text>
+        <path d="M30 70 48 44l8 12 6-8 20 22z" class="fill-on-accent"></path>
+      </svg>
+    </div>
+    <p class="type-headline mt-6 pr-24">{name}</p>
+    <p class="text-muted mt-2">{t('profile.role')}</p>
+    <dl class="border-line mt-6 grid grid-cols-[1fr_auto] gap-4 border-t border-dashed pt-4">
+      {fields.map((field) => (
+        <div>
+          <dt class="type-label text-muted">{t(`about.card.${field}`)}</dt>
+          <dd class="type-label mt-2">{t(`about.card.${field}.value`)}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</div>

@@ -1,0 +1,74 @@
+---
+import Icon from '@/components/common/Icon.astro';
+import Button from '@/components/ui/Button.astro';
+import { useTranslations } from '@/i18n';
+import { cn } from '@/lib/utils';
+
+interface Props {
+  id: string;
+  class?: string;
+}
+
+const { id, class: className } = Astro.props;
+const t = useTranslations(Astro.locals.locale);
+---
+
+<div data-expandable class="group/expandable">
+  <div
+    id={id}
+    data-expandable-panel
+    class={cn('relative h-24 overflow-hidden group-data-expanded/expandable:h-auto', className)}
+  >
+    <slot />
+    <div class="from-surface pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-linear-to-t to-transparent transition-opacity duration-500 group-data-expanded/expandable:opacity-0" />
+  </div>
+  <div class="mt-4 flex flex-wrap gap-2">
+    <Button data-expandable-toggle variant="secondary" size="sm" aria-expanded="false" aria-controls={id}>
+      <Icon
+        name="chevron-up"
+        class="size-4 rotate-180 transition-transform duration-500 group-data-expanded/expandable:rotate-0 motion-reduce:transition-none"
+      />
+      <span class="group-data-expanded/expandable:hidden">{t('expandable.more')}</span>
+      <span class="hidden group-data-expanded/expandable:inline">{t('expandable.less')}</span>
+    </Button>
+    <slot name="actions" />
+  </div>
+</div>
+
+<script>
+  import { onPageLoad } from '@/lib/page-init';
+
+  onPageLoad((signal) => {
+    document.querySelectorAll<HTMLElement>('[data-expandable]').forEach((expandable) => {
+      const panel = expandable.querySelector<HTMLElement>('[data-expandable-panel]');
+      const button = expandable.querySelector<HTMLElement>('[data-expandable-toggle]');
+      if (!panel || !button) return;
+
+      let animation: Animation | undefined;
+
+      const toggle = () => {
+        const from = panel.offsetHeight;
+        animation?.cancel();
+        const expanded = expandable.toggleAttribute('data-expanded');
+        button.setAttribute('aria-expanded', String(expanded));
+        panel.scrollTop = 0;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        animation = panel.animate(
+          { height: [`${from}px`, `${panel.offsetHeight}px`] },
+          { duration: 500, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+        );
+      };
+
+      button.addEventListener('click', toggle, { signal });
+      panel.addEventListener(
+        'focusin',
+        ({ target }) => {
+          if ('expanded' in expandable.dataset || !(target instanceof Element)) return;
+          if (target.matches(':focus-visible')) toggle();
+        },
+        { signal },
+      );
+    });
+  });
+</script>

@@ -1,0 +1,31 @@
+---
+import Icon from '@/components/common/Icon.astro';
+import ExplorerCard from '@/components/sections/about/ExplorerCard.astro';
+import Button from '@/components/ui/Button.astro';
+import { localizePath, useTranslations } from '@/i18n';
+
+const { locale } = Astro.locals;
+const t = useTranslations(locale);
+---
+
+<header class="@container pt-6 md:pt-10">
+  <div class="grid items-center gap-14 @3xl:grid-cols-[minmax(0,1fr)_20rem] @3xl:pr-6">
+    <div>
+      <p class="type-label text-accent-ink">{t('about.title')}</p>
+      <h1 class="type-title mt-4 text-[4rem] leading-[3.75rem] @3xl:text-[7rem] @3xl:leading-[6.25rem]">
+        {t('about.greeting')} <span class="text-accent block">{t('about.name')}</span>
+      </h1>
+      <div class="text-muted mt-8 max-w-xl space-y-4">
+        <p>{t('about.lead')}</p>
+        <p>{t('about.intro')}</p>
+      </div>
+      <Button href={localizePath('/projects', locale)} class="mt-8">
+        {t('about.projects')}
+        <Icon name="arrow-up-right" class="size-5" />
+      </Button>
+    </div>
+    <div class="flex justify-center">
+      <ExplorerCard />
+    </div>
+  </div>
+</header>

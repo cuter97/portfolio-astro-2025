@@ -1,0 +1,56 @@
+---
+title: Kiri Studio
+description: Template de portfolio creativo con modo claro y oscuro, casos de estudio, blog y menú animado a pantalla completa.
+tags:
+  - astro
+  - gsap
+pageTags:
+  - astro
+  - tailwind
+  - typescript
+  - gsap
+descriptionTags:
+  - Modo claro y oscuro sin parpadeo al cargar.
+  - Menú animado a pantalla completa y cursor personalizado.
+lang: es
+demoLink: https://kiristudio.vercel.app/
+date: 2026-06-17
+feed: true
+category: studio
+cover:
+  src: ../../../assets/projects/kiri-studio.webp
+  alt: Captura de pantalla del sitio web Kiri Studio
+---
+
+Kiri Studio es un template de portfolio para equipos creativos con dos modos visuales completos, claro y oscuro. Suma un menú animado y un cursor propio, sin perder el acceso por teclado ni el soporte para quienes prefieren menos movimiento.
+
+## El diseño
+
+Partí de una tipografía con mucha presencia y un color de acento sobre fondos casi planos. El modo claro y el oscuro no son una inversión automática: cada uno tiene su propia paleta, pensada para que el sitio conserve su carácter en los dos.
+
+## Qué incluye
+
+### Trabajos
+
+Casos de estudio con portada, etiquetas, cliente y fecha, más imágenes opcionales para la grilla y para cuando se pasa el mouse. Los destacados aparecen en la portada.
+
+### Blog
+
+Artículos por tema, con tiempo de lectura, paginación y RSS propio.
+
+### Contacto
+
+Un formulario en pasos, para que pedir un presupuesto se sienta como una conversación y no como un trámite.
+
+## Los detalles
+
+- **Tema sin parpadeo:** se resuelve antes de dibujar la página. Sigue al sistema hasta que la persona elige, y después recuerda su elección.
+- **Menú a pantalla completa:** las secciones se recorren con un efecto de desenfoque. Se cierra con Escape y devuelve el foco a donde estaba.
+- **Cursor propio:** cambia sobre los elementos interactivos y se mantiene preciso mientras la página se mueve.
+
+## Desafíos técnicos
+
+- **Scroll y animaciones sincronizados:** el scroll suave de Lenis y las animaciones de GSAP comparten el mismo ritmo, así las secciones nunca se desfasan.
+- **Animaciones declarativas:** se agregan con atributos en el HTML y las maneja una sola librería.
+- **Textos controlados:** todos salen de un único archivo, y si falta uno, el error aparece antes de publicar.
+- **Formulario flexible:** el servicio que envía los mails se puede cambiar editando un solo archivo.

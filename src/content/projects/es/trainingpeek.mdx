@@ -1,6 +1,6 @@
 ---
 title: TrainingPeek
-description: Plataforma de entrenamiento en línea que ofrece diversas actividades de entrenamiento.
+description: Plataforma de entrenamiento online con planes personalizados, suscripciones y panel de administración.
 tags:
   - next
   - node
@@ -8,6 +8,8 @@ pageTags:
   - next
   - tailwind
   - node
+  - express
+  - mongodb
   - typescript
   - mercadopago
   - nextui
@@ -18,24 +20,42 @@ lang: es
 demoLink: https://trainingpeek2-0.vercel.app/
 date: 2024-02-01
 feed: false
+category: app
+cover:
+  src: ../../../assets/projects/trainingpeek.webp
+  alt: Screenshot de TrainingPeek website
 ---
 
-# TrainingPeek
+TrainingPeek es una plataforma de entrenamiento online. Ofrece planes personalizados de ejercicio y alimentación, con seguimiento de un entrenador. Desarrollé la aplicación completa, desde la interfaz hasta el servidor y los pagos, y más adelante rediseñé su sitio público, que es la versión que hoy está online.
 
-TrainingPeek es una plataforma de entrenamiento en línea desarrollada para ofrecer una experiencia de usuario intuitiva y accesible. Incluye funciones de registro de usuarios y administradores, permitiendo una gestión eficiente de cuentas y contenido de la plataforma.
-![Screenshot de TrainingPeek website](/img/img-1.webp)
+## Cómo funciona
 
-## Desafíos y Soluciones  
+1. La persona entra con su cuenta de Google.
+2. Completa un formulario con su salud, su condición física y sus objetivos.
+3. Se suscribe con un pago mensual a través de Mercado Pago.
+4. El entrenador recibe sus datos y prepara el plan.
 
-- Optimización de rendimiento: Implementé técnicas de optimización como carga diferida de imágenes y generación estática de sitios (SSG) para mejorar la velocidad de carga.
-- Diseño responsivo: Adapté el diseño para que se vea y funcione correctamente en dispositivos móviles y de escritorio utilizando CSS Grid y Flexbox.
-- Integración de pasarela de pago: Incorporé la pasarela de pago de Mercado Pago para facilitar las transacciones de los usuarios.
+## La plataforma
 
+### Para quienes entrenan
 
-## Características
+Un perfil desde el que se ve el estado de la suscripción, se editan los datos del formulario y se puede cancelar el plan.
 
-- Registro de usuarios y administradores
-- Integración con Mercado Pago para pagos
-- Plataforma de entrenamiento accesible y fácil de usar
-- Diseño responsivo para dispositivos móviles y de escritorio.
-- Componentes de interfaz desarrollados con NextUI.
+### Para el entrenador
+
+Un panel de administración que separa a los nuevos suscriptores, los activos y los inactivos, para saber a quién hay que atender primero.
+
+### Contenido abierto
+
+Artículos sobre entrenamiento, hábitos y nutrición, preguntas frecuentes e información del equipo, disponibles sin crear una cuenta.
+
+## Desafíos y soluciones
+
+- **Suscripciones sincronizadas:** Mercado Pago avisa al servidor cada vez que cambia un pago. Cada aviso se valida antes de actualizar la cuenta.
+- **Acceso protegido:** el ingreso con Google se combina con sesiones firmadas, y las rutas privadas verifican quién hace cada pedido.
+- **Un servidor ordenado:** la API, hecha con Express y TypeScript, separa las reglas del negocio, los datos y las rutas, lo que facilita mantenerla.
+- **Avisos automáticos:** envío de mails y notificaciones de errores a Discord para detectar problemas rápido.
+
+## El rediseño
+
+La segunda versión renueva el sitio público con Next.js 15 y React 19: páginas más claras, animaciones al bajar y una explicación paso a paso del plan. En esta versión online, el ingreso de usuarios está deshabilitado.

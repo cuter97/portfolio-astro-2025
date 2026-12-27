@@ -1,0 +1,61 @@
+---
+import Icon from '@/components/common/Icon.astro';
+import { projectCategories, type ProjectCategory } from '@/config/projects.data';
+import { useTranslations } from '@/i18n';
+import { cn } from '@/lib/utils';
+
+interface Props {
+  categories: ProjectCategory[];
+}
+
+const { categories } = Astro.props;
+const t = useTranslations(Astro.locals.locale);
+const filters = ['all', ...projectCategories.filter((category) => categories.includes(category))] as const;
+const views = [
+  {
+    columns: '2',
+    icon: 'grid-two',
+    label: 'projects.view.two',
+    active: 'not-single:bg-canvas not-single:text-ink',
+  },
+  { columns: '1', icon: 'grid-one', label: 'projects.view.one', active: 'single:bg-canvas single:text-ink' },
+] as const;
+---
+
+<div data-projects-toolbar class="flex items-center justify-between gap-4 py-4">
+  <div
+    role="group"
+    aria-label={t('projects.filter')}
+    class="bg-control flex gap-1 overflow-x-auto rounded-md p-1 [scrollbar-width:none]"
+  >
+    {filters.map((filter) => (
+      <button
+        type="button"
+        data-filter={filter}
+        aria-pressed={filter === 'all' ? 'true' : 'false'}
+        class="type-label cap-center text-muted hover:text-ink aria-pressed:bg-canvas aria-pressed:text-ink h-8 shrink-0 rounded-sm px-3 transition-colors"
+      >
+        {t(`projects.${filter}`)}
+      </button>
+    ))}
+  </div>
+  <div class="hidden shrink-0 items-center gap-3 md:flex">
+    <span id="projects-view" class="type-label cap-center text-muted">
+      {t('projects.view')}
+    </span>
+    <div role="group" aria-labelledby="projects-view" class="bg-control flex gap-1 rounded-md p-1">
+      {views.map(({ columns, icon, label, active }) => (
+        <button
+          type="button"
+          data-columns-option={columns}
+          aria-label={t(label)}
+          data-tooltip={t(label)}
+          aria-pressed={columns === '2' ? 'true' : 'false'}
+          class={cn('text-muted hover:text-ink grid h-8 w-10 place-items-center rounded-sm transition-colors', active)}
+        >
+          <Icon name={icon} class="size-5" />
+        </button>
+      ))}
+    </div>
+  </div>
+</div>

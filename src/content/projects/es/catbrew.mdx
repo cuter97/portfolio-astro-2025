@@ -1,0 +1,56 @@
+---
+title: Catbrew
+description: Tienda headless con Shopify para un tostador de café, con catálogo filtrable, carrito lateral y blog.
+tags:
+  - astro
+  - shopify
+pageTags:
+  - astro
+  - shopify
+  - tailwind
+  - typescript
+  - gsap
+descriptionTags:
+  - Productos, stock, pedidos y pagos manejados desde Shopify.
+  - Carrito lateral con precios en vivo y checkout nativo de Shopify.
+lang: es
+demoLink: https://catbrew.netlify.app/
+date: 2026-11-29
+feed: true
+category: business
+cover:
+  src: ../../../assets/projects/catbrew.webp
+  alt: Captura de pantalla del sitio web Catbrew
+---
+
+Catbrew es un template de tienda online para tostadores de café. Astro se ocupa del diseño y del sitio, mientras que los productos, precios, stock, pedidos y pagos se manejan desde Shopify. Así, la marca tiene un diseño propio sin perder las herramientas de una tienda profesional.
+
+## El diseño
+
+Quise alejarme de la típica tienda genérica. Catbrew tiene un personaje, una portada en video, tipografía con mucho cuerpo y una paleta cálida que acompaña al producto. El tono también es parte del diseño: "café de especialidad para gatos curiosos".
+
+## Cómo se compra
+
+### Un catálogo que se filtra solo
+
+Se puede filtrar por categoría, proceso, método de preparación, nota de cata, stock y ofertas. Un filtro solo aparece cuando sirve para separar productos, y la selección queda en la dirección para poder compartirla.
+
+### Fichas pensadas para café
+
+Cada producto muestra notas de cata, región, proceso, altitud y perfil en taza. Si un dato no existe, su lugar desaparece: una taza muestra solo lo que tiene.
+
+### Carrito y pago
+
+El carrito se abre al costado, con precios en vivo, descuentos automáticos y una barra que indica cuánto falta para el envío gratis. También se puede comprar un producto directamente, sin perder lo que ya estaba guardado. El pago se hace en el checkout de Shopify.
+
+## Todo desde el panel de Shopify
+
+- **Productos y precios:** un cambio aparece en el sitio en cerca de un minuto, sin volver a publicarlo.
+- **Promociones:** se anuncian en la barra superior, en el menú y en los productos que correspondan.
+- **Blog:** los artículos se escriben en Shopify y se muestran con el diseño del sitio.
+
+## Desafíos técnicos
+
+- **Un carrito seguro:** su identificador se guarda en una cookie que el código del navegador no puede leer.
+- **Compras rápidas sin errores:** los pedidos al carrito se procesan de a uno, así dos clics seguidos nunca crean dos carritos.
+- **Velocidad y datos al día:** las páginas se sirven desde una red de distribución y se renuevan cada 60 segundos.

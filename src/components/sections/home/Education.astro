@@ -1,0 +1,57 @@
+---
+import Icon from '@/components/common/Icon.astro';
+import Button from '@/components/ui/Button.astro';
+import CertificationCard from '@/components/ui/CertificationCard.astro';
+import Expandable from '@/components/ui/Expandable.astro';
+import Section from '@/components/ui/Section.astro';
+import { useTranslations } from '@/i18n';
+import { drive } from '@/lib/const';
+import { getCertifications, getEducation } from '@/lib/content';
+
+const { locale } = Astro.locals;
+const t = useTranslations(locale);
+const [education, certifications] = await Promise.all([getEducation(locale), getCertifications(locale)]);
+---
+
+<Section title={t('education.title')}>
+  <ul class="space-y-6">
+    {education.map(({ data }) => (
+      <li class="grid grid-cols-[1.75rem_minmax(0,1fr)] items-center gap-x-3 gap-y-1 md:grid-cols-[1.75rem_minmax(0,1fr)_auto]">
+        <Icon name="graduation" class="text-accent size-7" />
+        <h3 class="type-headline">
+          <a
+            href={data.link}
+            target="_blank"
+            rel="noopener"
+            data-tooltip={t('tooltip.degree')}
+            class="underline-offset-4 hover:underline"
+          >
+            {data.title}
+          </a>
+        </h3>
+        <p class="type-label text-muted col-start-2">{data.universityName}</p>
+        <p class="type-label text-muted col-start-2 md:col-start-3 md:row-span-2 md:row-start-1">
+          {data.dates.start} – {data.dates.end}
+        </p>
+      </li>
+    ))}
+  </ul>
+</Section>
+<Section title={t('certifications.title')}>
+  <Expandable id="certifications" class="h-96">
+    <ul class="grid gap-3 md:grid-cols-[repeat(2,minmax(0,28rem))] md:justify-center">
+      {certifications.map(({ data }) => (
+        <CertificationCard
+          date={data.date}
+          certificationName={data.certificationName}
+          institute={data.institute}
+          link={data.link}
+        />
+      ))}
+    </ul>
+    <Button slot="actions" href={drive} target="_blank" rel="noopener" size="sm" data-tooltip="Google Drive">
+      {t('certifications.view')}
+      <Icon name="arrow-up-right" class="size-5" />
+    </Button>
+  </Expandable>
+</Section>

@@ -1,9 +1,10 @@
 {
+  "order": 1,
   "dates": {
     "start": "Feb 2024",
     "end": "Present"
   },
-  "title": "Full Stack Developer Freelance",
+  "title": "Freelance designer and full stack developer",
   "location": "Rio Negro, Argentina - Remote",
   "summary": "Experienced Full Stack Developer working freelance, creating personalized web solutions for various clients. I specialize in the complete development cycle, from UI/UX design to backend implementation and third-party service integration.",
   "achievements": [
@@ -17,6 +18,5 @@
     "Implement clean and maintainable architectures to ensure the longevity and ease of future project expansions.",
     "Ensure the security and reliability of applications, protecting user data and transactions."
   ],
-  "company": null,
   "lang": "en"
 }

@@ -1,335 +1,157 @@
-# 🌐 Portfolio Astro
+# Portfolio
 
-A **modern, multilingual, and SEO-optimized personal portfolio**, built with **Astro**, **React**, **Tailwind CSS**, and **Shadcn/ui**.  
-Includes RSS, `robots.txt`, a custom 404 page, and a commercial license that allows resale.
+Personal portfolio of Agustin Castets, designer and full stack developer. A static, bilingual site built with Astro and Tailwind CSS.
 
----
-
-## 🚀 Features
-
-- ✅ **Multilingual** – Support for Spanish and English
-- ✅ **Dark/Light mode** – Customizable theme with persistence
-- ✅ **Responsive** – Adaptable design for all devices
-- ✅ **SEO optimized** – Metadata, optimized structure, `robots.txt`, and `sitemap.xml`
-- ✅ **Content collections** – Management of projects, experiences, skills, and more
-- ✅ **Page transitions** – Smooth animations between pages
-- ✅ **Integrated blog** – Support for articles in MDX format
-- ✅ **RSS Feed (`rss.xml.ts`)** – Automatic RSS feed generation for the blog
-- ✅ **Custom 404 page** – Design consistent with the rest of the site
-- ✅ **Commercial license** – Code and design can be sold under specific terms
-
----
-
-## 🛠️ Technologies
-
-- [Astro](https://astro.build/) – Web framework for static sites
-- [React](https://react.dev/) – Library for user interfaces
-- [TypeScript](https://www.typescriptlang.org/) – JavaScript with static typing
-- [Shadcn/ui](https://ui.shadcn.com/) – User interface components
-- [Tailwind CSS](https://tailwindcss.com/) – Utility-first CSS framework
-- [GSAP](https://greensock.com/gsap/) – Advanced animations
-- [Sonner](https://sonner.emilkowal.ski/) – Toast notification system
-- [MDX](https://mdxjs.com/) – Markdown with JSX for enriched content
-
----
-
-## 📦 Project structure
-```
-/
-├── public/                 # Static files
-│   ├── fonts/              # Custom fonts
-│   └── pdf/                # PDF files (resume)
-├── src/
-│   ├── assets/             # Images and resources
-│   ├── components/         # Reusable components
-│   │   ├── common/         # Common components
-│   │   ├── sections/       # Page sections
-│   │   └── ui/             # Interface components
-│   ├── content/            # Structured content
-│   │   ├── blog/           # Blog articles (MDX files)
-│   │   ├── certifications/ # Certifications (JSON files)
-│   │   ├── experiences/    # Work experience (JSON files)
-│   │   ├── projects/       # Projects (MDX files)
-│   │   ├── skills/         # Skills (JSON files)
-│   │   └── university/     # Education (JSON files)
-│   ├── i18n/               # Translations
-│   ├── icons/              # SVG icons
-│   │   └── skills/         # Icons for skills
-│   ├── layouts/            # Page templates
-│   ├── lib/                # Utilities and constants
-│   │   ├── const.ts        # Links and constant data
-│   │   └── utils.ts        # Utility functions
-│   ├── pages/              # Site pages
-│   ├── scripts/            # Client scripts
-│   └── styles/             # CSS styles
-│   └── content.config.ts   # Content configuration
-└── package.json            # Dependencies and scripts
-```
----
-
-## 🧩 Content management
-
-The project uses Astro content collections to manage information. Each type of content is defined in `src/content.config.ts` and stored in the `src/content/` folder.
-
-### 📄 Content file types
-
-- **JSON**: Used for simple structured data (skills, experiences, certifications, university)
-- **MDX**: Used for enriched content with formatting and components (blog, projects)
-
-### ⚙️ Global links and constants
-
-The `src/lib/const.ts` file contains the main constants used throughout the project:
-```typescript
-export const linkedin = "";
-export const github = "";
-export const email = "";
-export const drive = "";
-export const name = "";
-```
-
-These constants are used to keep centralized important links and data used in multiple places throughout the project.
-
-### ⚠️ Important: Icon name correspondence
-
-For icons to display correctly, **there must be an exact match** between:
-
-1. The SVG file name in the `src/icons/skills/` folder
-2. The value of the `icon` field in the skills files (`src/content/skills/`)
-3. The values in the `tags` array of projects (`src/content/projects/`)
-
-For example, if you have a `react.svg` icon in the icons folder:
-
-- In a skill file, you must use `"icon": "react"`
-- In a project's tags, you must include `"tags": ["react", ...]`
-
-If the names don't match exactly, the icons won't display correctly.
-
-### ⚙️ Content structure
-
-#### Projects (`projects` - MDX files)
-```typescript
----
-title: "Project name"
-description: "Project description"
-descriptionTags: ["Built with React, Astro and Tailwind."]
-tags: ["react", "typescript", "tailwindcss"]1
-pageTags: ["react", "typescript", "tailwindcss"]
-githubLink: "https://github.com/"
-demoLink: "https://agustincastets.vercel.app/"
-lang: "en"
----
-
-# Project details
-
-Here you can write a detailed description of the project using Markdown with JSX component support.
+**Live site:** [agustincastets.vercel.app](https://agustincastets.vercel.app)
 
 ## Features
 
-- Feature 1
-- Feature 2
+- English and Spanish, with one URL per language (`/en`, `/es`)
+- Light and dark theme that follows the system and remembers the visitor's choice
+- Persistent sidebar on desktop and a menu bar with a full-screen panel on small screens
+- Project pages written in MDX, with category filters and one or two column views
+- Page transitions, an intro loader on the first visit of each tab, and image skeletons with fade in
+- SEO: canonical and `hreflang` links, sitemap, `robots.txt`, share images and structured data
+- Support for reduced motion and keyboard navigation
 
-<MyComponent prop="value" />
+## Tech stack
+
+- [Astro](https://astro.build/) with [MDX](https://mdxjs.com/) and content collections
+- [TypeScript](https://www.typescriptlang.org/)
+- [Tailwind CSS](https://tailwindcss.com/)
+- [Vercel](https://vercel.com/) adapter
+
+There is no UI framework or component library: every component is an `.astro` file with small client scripts.
+
+## Getting started
+
+Requires Node.js 24.12 or higher and [pnpm](https://pnpm.io/).
+
+```bash
+pnpm install
+pnpm dev
 ```
 
-#### Blog (`blog` - MDX files)
-```typescript
----
-title: "Article title"
-description: "Brief description of the article"
-publishDate: "2023-06-15" // detects DD/MM/YYYY or DD-MM-YYYY format
-image: "/path/to/image.webp"
-tags: ["development", "web", "react"]
-lang: "en"
----
+The site runs at `http://localhost:4321`.
 
-# Article content
+| Command             | Action                                     |
+| ------------------- | ------------------------------------------ |
+| `pnpm dev`          | Start the development server               |
+| `pnpm build`        | Build the site for production              |
+| `pnpm typecheck`    | Check types in `.astro` and `.ts` files    |
+| `pnpm lint`         | Run ESLint (`pnpm lint:fix` to fix)        |
+| `pnpm format`       | Format every file with Prettier            |
+| `pnpm format:check` | Check the formatting without writing files |
 
-Here you can write the complete content of the article using Markdown with JSX component support.
+## Project structure
 
-## Section 1
-
-Section text...
-
-<MyComponent prop="value" />
+```
+├── public/                 Favicon and touch icon
+├── src/
+│   ├── assets/             Images, project covers and share images
+│   ├── components/
+│   │   ├── common/         Head, icons, images and preferences script
+│   │   ├── sections/       Sections of the home, about and projects pages
+│   │   └── ui/             Reusable interface components and sidebar
+│   ├── config/             Featured projects, categories, partners, socials, about data
+│   ├── content/            Projects, skills, experiences, education, certifications
+│   ├── i18n/               Translations and locale helpers
+│   ├── icons/              SVG icons
+│   ├── layouts/            Base layout
+│   ├── lib/                Constants, content queries, structured data, utilities
+│   ├── pages/              Routes
+│   ├── styles/             Theme, base styles and custom utilities
+│   ├── content.config.ts   Content schemas
+│   └── middleware.ts       Sets the locale from the URL
+└── astro.config.mjs        Site URL, fonts, integrations and adapter
 ```
 
-#### Experiences (`experiences` - JSON files)
+## Content
+
+Content lives in `src/content/<collection>/<locale>/` and is validated by `src/content.config.ts`. Every entry needs a version in each language, **with the same file name** in `en` and `es`.
+
+### Projects
+
+One MDX file per project. The file name is the URL slug.
+
+```mdx
+---
+title: Catbrew
+description: Short summary used on the cards and as the page description.
+tags:
+  - astro
+pageTags:
+  - astro
+  - tailwind
+descriptionTags:
+  - One line highlight.
+lang: en
+date: 2026-11-29
+category: business
+demoLink: https://example.com
+githubLink: https://github.com/user/repo
+partner: altipla
+cover:
+  src: ../../../assets/projects/catbrew.webp
+  alt: Screenshot of the Catbrew website
+---
+
+Project write-up in Markdown.
+```
+
+- `pageTags` are the technologies shown on the site. Each one must match a file name in `src/content/skills/<locale>/`.
+- `category` is one of the values in `src/config/projects.data.ts`: `hotel`, `studio`, `business` or `app`.
+- `cover` is optional, but **projects without a cover are not listed** on the projects page. It is also used as the share image.
+- `demoLink`, `githubLink` and `partner` are optional. Partners are defined in `src/config/partners.data.ts`.
+- `tags` and `descriptionTags` are required by the schema but are not displayed.
+
+To change the projects on the home page, edit `featuredProjects` in `src/config/projects.data.ts`.
+
+### Skills
+
 ```json
 {
-  "title": "Position",
-  "company": "Company name",
-  "location": "Location",
-  "dates": {
-    "start": "Jul 2022",
-    "end": "Present"
-  },
-  "summary": "Position summary",
-  "responsibilities": ["Responsibility 1", "Responsibility 2"],
-  "achievements": ["Achievement 1", "Achievement 2"],
-  "lang": "en"
-}
-```
-
-#### Skills (`skills` - JSON files)
-```json
-{
-  "skill": "Skill name",
-  "description": "Skill description",
-  "release": "Additional information",
-  "icon": "icon-name",
+  "skill": "Astro",
+  "description": "Text shown in the skill card.",
+  "release": "Released in August 2022",
+  "icon": "astro",
   "feed": true,
   "lang": "en"
 }
 ```
 
-_The `feed` field determines whether the skill will be displayed in the skills section. If `true`, it will be shown. If `false`, it won't be displayed._
+- `icon` must match an SVG in `src/icons/skills/`.
+- `feed` shows the skill in the sidebar.
 
-#### Certifications (`certifications` - JSON files)
-```json
-{
-  "title": "Certification name",
-  "issuer": "Issuing entity",
-  "date": "Jan 2023",
-  "url": "https://certificate.com",
-  "lang": "en"
-}
-```
+### Experiences, education and certifications
 
-#### Education (`university` - JSON files)
-```json
-{
-  "institution": "University name",
-  "degree": "Degree obtained",
-  "field": "Field of study",
-  "dates": {
-    "start": "Mar 2018",
-    "end": "Dec 2022"
-  },
-  "lang": "en"
-}
-```
+These are JSON files in `experiences`, `university` and `certifications`. See the existing entries and `src/content.config.ts` for their fields.
 
---- 
+## Customization
 
-## 🌐 Internationalization
+| What                              | Where                                 |
+| --------------------------------- | ------------------------------------- |
+| Name, email and links             | `src/lib/const.ts`                    |
+| Interface texts                   | `src/i18n/en.ts` and `src/i18n/es.ts` |
+| Colors, type scale and spacing    | `src/styles/global.css`               |
+| Custom utilities                  | `src/styles/utilities.css`            |
+| Fonts and site URL                | `astro.config.mjs`                    |
+| Timeline, skill areas and hobbies | `src/config/about.data.ts`            |
+| Intro loader                      | `src/components/ui/Loader.astro`      |
 
-The project supports two languages: Spanish and English. Translations are managed in `src/i18n/ui.ts`.
+Translation keys are typed: a key added to `en.ts` must also exist in `es.ts`.
 
----
+## SEO
 
-## 🚀 Installation and usage
+- `src/components/common/BaseHead.astro` builds the title, description, canonical, language alternates and share tags of every page.
+- `src/lib/schema.ts` builds the structured data for the person, the site and each project.
+- Pages without a cover use `src/assets/share-en.png` or `src/assets/share-es.png` as the share image (1200 × 630).
+- The sitemap, `robots.txt` and canonical links use the `site` value in `astro.config.mjs`. Update it if the domain changes.
 
-### Prerequisites
+## Deployment
 
-- Node.js (version 18 or higher)
-- npm or yarn
+The site is configured for Vercel. To host it elsewhere, replace the adapter in `astro.config.mjs` with the [one for your platform](https://docs.astro.build/en/guides/on-demand-rendering/).
 
-### Installation
-```bash
-# Clone the repository or download zip
-cd portfolio-astro
+## License
 
-# Install dependencies
-npm install
-
-# Start development server
-npm run dev
-
-# Build for production
-npm run build
-```
-
----
-
-## ☁️ Hosting
-
-This project is configured with the Vercel adapter, ideal for deploying directly to [Vercel](https://vercel.com/)
-
-If you want to host it on another service (Netlify, Cloudflare, etc.):
-
-1. Uninstall the current adapter:
-```bash
-npm uninstall @astrojs/vercel
-```
-
-2. Install the desired adapter (for example, Netlify):
-```bash
-npm install @astrojs/netlify
-```
-
-3. Modify the astro.config.mjs replacing the adapter:
-```typescript
-import { defineConfig } from "astro/config";
-import netlify from "@astrojs/netlify";
-
-export default defineConfig({
-  adapter: netlify(),
-});
-```
-
----
-
-## ✅ Customization checklist
-
-Before deploying, make sure to:
-
-- [ ] Update `src/lib/const.ts` with your data
-- [ ] Modify translations in `src/i18n/ui.ts`
-- [ ] Add your profile picture in `src/assets/`
-- [ ] Add your resume in `public/pdf/` with the name `cv-en.pdf` and `cv-es.pdf`
-- [ ] Customize colors in `src/styles/global.css`
-- [ ] Add your projects in `src/content/projects/`
-- [ ] Add your experience in `src/content/experiences/`
-- [ ] Configure analytics (optional)
-- [ ] Test in different browsers
-- [ ] Verify SEO with Lighthouse
-
----
-
-## 🎨 Customization
-
-### Theme and styles
-
-- Theme colors and variables are defined in `src/styles/global.css` along with global styles.
-- Project page information styles are defined in `src/styles/project-page.css`
-- Blog page information styles are defined in `src/styles/blog-page.css`
-- The dark/light theme toggle is implemented in `src/scripts/theme.ts`
-
-### Content
-
-To update your personal information:
-
-1. Modify JSON and MDX files in folders within `src/content/`
-2. Update translations in `src/i18n/ui.ts`
-3. Update constants in `src/lib/const.ts` with your own links
-4. Replace images in `src/assets/` and `public/`
-
----
-
-## ⚙️ SEO
-
-- Index page SEO information is modified according to language in `src/i18n/ui.ts` in:
-```typescript
-  meta: {
-    index: {
-      title: "Your Name",
-      description: "Your Name, Full Stack Developer with experience in creating efficient and scalable web applications. Specialized in modern technologies in both the frontend and backend.",
-      keys: "Full Stack Developer, UX/UI Design, Learning, Optimization, React, Next.js, Node.js, Express, MongoDB, MySQL, PostgreSQL, Docker, Git, GitHub, npm, yarn, Vercel, Netlify, AWS, Azure, Google Cloud, Firebase, RESTful APIs, GraphQL, TypeScript, JavaScript, HTML, CSS, Sass, Tailwind CSS, Bootstrap, Material UI, Reactstrap, React Hooks, React Context API, React Router, Redux, State Management, Form Handling, Validation, Responsive Design, Performance Optimization, Accessibility, SEO, Cross-Browser Compatibility, Unit Testing, Integration Testing, End-to-End Testing, Continuous Integration, Continuous Deployment, Agile Methodology, Scrum, Kanban, Project Management, Team Collaboration, Communication, Problem Solving, Attention to Detail, Adaptability, Flexibility, Creativity, Innovation, Passion for Technology, Continuous Learning"
-    }
-  }
-```
-- Automatic generation of `sitemap.xml`, `robots.txt`, and `rss.xml`
-- Optimization for search engines and accessibility
-
----
-
-## 📜 License and commercial use
-
-This project includes a **commercial license** that allows:
-- ✅ Personal and commercial use
-- ✅ Code modification
-- ✅ Creating projects for clients
-- ❌ Reselling the source code as a template
-- ❌ Claiming authorship of the original design
-
-For more details, see the `LICENSE.md` file
+[MIT](LICENSE)

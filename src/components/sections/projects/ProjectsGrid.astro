@@ -1,0 +1,131 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ProjectCard from '@/components/sections/projects/ProjectCard.astro';
+import ProjectsToolbar from '@/components/sections/projects/ProjectsToolbar.astro';
+
+interface Props {
+  projects: CollectionEntry<'project'>[];
+}
+
+const { projects } = Astro.props;
+const categories = projects.map(({ data }) => data.category);
+---
+
+<section data-projects>
+  <ProjectsToolbar categories={categories} />
+  <ul class="single:md:grid-cols-1 grid gap-2 md:grid-cols-2">
+    {projects.map((project, index) => (
+      <ProjectCard project={project} priority={index < 2} />
+    ))}
+  </ul>
+</section>
+
+<script>
+  import { onPageLoad } from '@/lib/page-init';
+
+  const PARAM = 'type';
+  const SINGLE_SIZES = '(min-width: 1024px) min(calc(84vw - 24rem), 62rem), 84vw';
+
+  onPageLoad((signal) => {
+    const root = document.querySelector<HTMLElement>('[data-projects]');
+    const toolbar = root?.querySelector<HTMLElement>('[data-projects-toolbar]');
+    if (!root || !toolbar) return;
+
+    let latest: ViewTransition | undefined;
+
+    const html = document.documentElement;
+    const filters = [...root.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+    const options = [...root.querySelectorAll<HTMLButtonElement>('[data-columns-option]')];
+    const cards = [...root.querySelectorAll<HTMLElement>('[data-project]')];
+    const images = [...root.querySelectorAll<HTMLImageElement>('[data-project] img[sizes]')];
+    const gridSizes = images.map((image) => image.sizes);
+
+    const applyFilter = (value: string | null) => {
+      const active = filters.some(({ dataset }) => dataset.filter === value) ? value : 'all';
+      filters.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.filter === active)));
+      cards.forEach((card) => {
+        card.hidden = active !== 'all' && card.dataset.project !== active;
+      });
+    };
+
+    const applyColumns = () => {
+      options.forEach((button) =>
+        button.setAttribute('aria-pressed', String(button.dataset.columnsOption === html.dataset.columns)),
+      );
+      images.forEach((image, index) => {
+        image.sizes = html.dataset.columns === '1' ? SINGLE_SIZES : gridSizes[index];
+      });
+    };
+
+    const visibleCards = () =>
+      cards.filter((card) => {
+        const { top, bottom, height } = card.getBoundingClientRect();
+        return height > 0 && bottom > 0 && top < innerHeight;
+      });
+
+    const nameCards = () =>
+      visibleCards().forEach((card) => {
+        card.style.viewTransitionName = `project-${cards.indexOf(card)}`;
+      });
+
+    const updateInPlace = (update: () => void) => {
+      const offset = toolbar.getBoundingClientRect().bottom;
+      const anchor = visibleCards().find((card) => card.getBoundingClientRect().bottom > offset);
+      const top = anchor?.getBoundingClientRect().top ?? 0;
+      update();
+      if (anchor) scrollBy({ top: anchor.getBoundingClientRect().top - top, behavior: 'instant' });
+    };
+
+    const animateLayout = async (update: () => void) => {
+      if (!('startViewTransition' in document) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        updateInPlace(update);
+        return;
+      }
+      html.dataset.layoutChange = '';
+      nameCards();
+      const transition = document.startViewTransition(() => {
+        updateInPlace(update);
+        nameCards();
+      });
+      latest = transition;
+      await transition.finished;
+      if (latest !== transition) return;
+      delete html.dataset.layoutChange;
+      cards.forEach((card) => card.style.removeProperty('view-transition-name'));
+    };
+
+    root.addEventListener(
+      'click',
+      (event) => {
+        if (!(event.target instanceof Element)) return;
+
+        const value = event.target.closest<HTMLElement>('[data-filter]')?.dataset.filter;
+        if (value) {
+          const url = new URL(location.href);
+          if (value === 'all') url.searchParams.delete(PARAM);
+          else url.searchParams.set(PARAM, value);
+          history.replaceState(history.state, '', url);
+          applyFilter(value);
+          return;
+        }
+
+        const columns = event.target.closest<HTMLElement>('[data-columns-option]')?.dataset.columnsOption;
+        if (!columns) return;
+        if (columns === html.dataset.columns) return;
+        void animateLayout(() => {
+          html.dataset.columns = columns;
+          applyColumns();
+        });
+        try {
+          localStorage.setItem('columns', columns);
+        } catch {
+          return;
+        }
+      },
+      { signal },
+    );
+
+    applyFilter(new URLSearchParams(location.search).get(PARAM));
+    applyColumns();
+  });
+</script>

@@ -1,0 +1,8 @@
+{
+  "skill": "Shopify",
+  "description": "E-commerce platform for managing products, orders and payments, with APIs for building custom storefronts.",
+  "release": "Released in 2006",
+  "icon": "shopify",
+  "feed": false,
+  "lang": "en"
+}

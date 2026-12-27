@@ -1,0 +1,22 @@
+---
+import OptimizedImage from '@/components/common/OptimizedImage.astro';
+import Section from '@/components/ui/Section.astro';
+import { hobbies } from '@/config/about.data';
+import { useTranslations } from '@/i18n';
+
+const t = useTranslations(Astro.locals.locale);
+---
+
+<Section title={t('about.life.title')}>
+  <p class="text-muted max-w-2xl">{t('about.life.text')}</p>
+  <ul class="mt-8 flex flex-wrap gap-x-4 gap-y-6 md:gap-x-8">
+    {hobbies.map(({ id, image }) => (
+      <li class="group w-24 md:w-32">
+        <div class="skeleton rounded-full transition-transform duration-500 group-hover:-rotate-3 motion-reduce:transition-none">
+          <OptimizedImage src={image} alt="" sizes="(min-width: 768px) 8rem, 6rem" class="h-auto w-full" />
+        </div>
+        <p class="type-label mt-3 text-center">{t(`about.hobbies.${id}`)}</p>
+      </li>
+    ))}
+  </ul>
+</Section>

@@ -1,108 +1,45 @@
 ---
-import { ClientRouter } from "astro:transitions";
-import Navbar from "@/components/common/Navbar.astro";
-import Footer from "@/components/common/Footer.astro";
-import { Toaster } from "@/components/ui/sonner";
-import BaseHead from "@/components/BaseHead.astro";
+import type { ComponentProps } from 'astro/types';
+import BaseHead from '@/components/common/BaseHead.astro';
+import PreferencesScript from '@/components/common/PreferencesScript.astro';
+import Footer from '@/components/ui/Footer.astro';
+import Loader from '@/components/ui/Loader.astro';
+import SkillCard from '@/components/ui/SkillCard.astro';
+import Tooltip from '@/components/ui/Tooltip.astro';
+import Sidebar from '@/components/ui/sidebar/Sidebar.astro';
+import { useTranslations } from '@/i18n';
+import '@/styles/global.css';
 
-import "../styles/global.css";
-import "sonner/dist/styles.css";
+type Props = ComponentProps<typeof BaseHead>;
 
-const currentLang = Astro.currentLocale || "en";
-const { description, image, keys, title } = Astro.props;
+const { locale } = Astro.locals;
+const t = useTranslations(locale);
 ---
 
 <!doctype html>
-<html lang={currentLang}>
+<html lang={locale}>
   <head>
-    <BaseHead
-      title={title}
-      description={description}
-      image={image}
-      keywords={keys}
-    />
-    <ClientRouter />
-    <script is:inline>
-      // Script that runs immediately to prevent flickering
-      (function () {
-        function applyTheme() {
-          try {
-            var stored = localStorage.getItem("theme");
-            var isDark = false;
-
-            if (stored === "dark") {
-              isDark = true;
-            } else if (stored === "theme-light") {
-              isDark = false;
-            } else {
-              // No stored preference -> follow system
-              isDark =
-                window.matchMedia &&
-                window.matchMedia("(prefers-color-scheme: dark)").matches;
-            }
-
-            if (isDark) {
-              document.documentElement.classList.add("dark");
-            } else {
-              document.documentElement.classList.remove("dark");
-            }
-          } catch (e) {
-            // localStorage inaccessible -> use system
-            if (
-              window.matchMedia &&
-              window.matchMedia("(prefers-color-scheme: dark)").matches
-            ) {
-              document.documentElement.classList.add("dark");
-            }
-          }
-        }
-
-        applyTheme();
-      })();
-    </script>
+    <PreferencesScript />
+    <BaseHead {...Astro.props} />
   </head>
-  <body class="bg-background font-roboto-mono">
-    <Navbar />
-    <slot />
-    <Footer />
-    <Toaster client:only="react" position="top-center" richColors />
+  <body>
+    <Loader />
+    <a
+      href="#content"
+      class="type-label bg-ink text-canvas sr-only z-50 px-4 py-2 focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
+    >
+      {t('nav.skip')}
+    </a>
+    <div class="p-frame min-h-dvh lg:grid lg:grid-cols-[var(--spacing-sidebar)_minmax(0,1fr)]">
+      <Sidebar />
+      <main id="content" tabindex="-1" class="px-2 py-6 outline-none md:px-10 md:py-10">
+        <div class="mx-auto max-w-6xl">
+          <slot />
+          <Footer />
+        </div>
+      </main>
+    </div>
+    <SkillCard />
+    <Tooltip />
   </body>
 </html>
-
-<script>
-  // This script runs after each page transition
-  function applyTheme() {
-    try {
-      const stored = localStorage.getItem("theme");
-      let isDark = false;
-
-      if (stored === "dark") {
-        isDark = true;
-      } else if (stored === "theme-light") {
-        isDark = false;
-      } else {
-        // No stored preference -> follow system
-        isDark =
-          window.matchMedia &&
-          window.matchMedia("(prefers-color-scheme: dark)").matches;
-      }
-
-      if (isDark) {
-        document.documentElement.classList.add("dark");
-      } else {
-        document.documentElement.classList.remove("dark");
-      }
-    } catch (e) {
-      // localStorage inaccesible -> use system
-      if (
-        window.matchMedia &&
-        window.matchMedia("(prefers-color-scheme: dark)").matches
-      ) {
-        document.documentElement.classList.add("dark");
-      }
-    }
-  }
-
-  applyTheme();
-  document.addEventListener("astro:page-load", applyTheme);
-</script>

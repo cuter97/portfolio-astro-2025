@@ -1,0 +1,56 @@
+---
+title: Kiri Studio
+description: Creative portfolio template with light and dark themes, case studies, a blog and an animated fullscreen menu.
+tags:
+  - astro
+  - gsap
+pageTags:
+  - astro
+  - tailwind
+  - typescript
+  - gsap
+descriptionTags:
+  - Light and dark themes with no flash on load.
+  - Animated fullscreen menu and custom cursor.
+lang: en
+demoLink: https://kiristudio.vercel.app/
+date: 2026-06-17
+feed: true
+category: studio
+cover:
+  src: ../../../assets/projects/kiri-studio.webp
+  alt: Screenshot of Kiri Studio website
+---
+
+Kiri Studio is a portfolio template for creative teams with two complete visual modes, light and dark. It adds an animated menu and a custom cursor while keeping keyboard access and support for people who prefer less motion.
+
+## The design
+
+I started from typography with a strong presence and an accent colour over almost flat backgrounds. Light and dark are not an automatic inversion: each has its own palette, chosen so the site keeps its character in both.
+
+## What it includes
+
+### Work
+
+Case studies with a cover, tags, client and date, plus optional images for the grid and for hover. Featured ones appear on the home page.
+
+### Blog
+
+Posts by topic, with reading time, pagination and their own RSS feed.
+
+### Contact
+
+A form in steps, so asking for a quote feels like a conversation rather than paperwork.
+
+## The details
+
+- **Theme without flashes:** it is resolved before the page is drawn. It follows the system until the visitor chooses, and then remembers the choice.
+- **Fullscreen menu:** sections are browsed with a blur effect. It closes with Escape and returns the focus to where it was.
+- **Custom cursor:** it changes over interactive elements and stays accurate while the page moves.
+
+## Technical challenges
+
+- **Scroll and animations in sync:** Lenis smooth scrolling and GSAP animations share the same rhythm, so sections never drift apart.
+- **Declarative animations:** they are added with attributes in the HTML and handled by a single library.
+- **Controlled copy:** all of it comes from one file, and if something is missing the error shows up before publishing.
+- **Flexible form:** the service that sends the emails can be changed by editing a single file.

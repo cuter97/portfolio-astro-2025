@@ -1,0 +1,59 @@
+---
+import Icon from '@/components/common/Icon.astro';
+import Button from '@/components/ui/Button.astro';
+import { localizePath, useTranslations, type TranslationKey } from '@/i18n';
+import { cn } from '@/lib/utils';
+
+interface Props {
+  large?: boolean;
+  class?: string;
+}
+
+const { large = false, class: className } = Astro.props;
+const { locale } = Astro.locals;
+const t = useTranslations(locale);
+
+const items: { path: string; label: TranslationKey }[] = [
+  { path: '/', label: 'nav.home' },
+  { path: '/projects', label: 'nav.projects' },
+  { path: '/about', label: 'nav.about' },
+];
+---
+
+<nav aria-label={t('nav.label')} class={cn('flex gap-2', large ? 'flex-col' : 'flex-wrap', className)}>
+  {items.map(({ path, label }) => {
+    const href = localizePath(path, locale);
+    const current = Astro.url.pathname === href;
+    const parent = path !== '/' && Astro.url.pathname.startsWith(`${href}/`);
+    return (
+      <Button
+        href={href}
+        variant="secondary"
+        size="sm"
+        data-nav-link
+        data-exact={path === '/' ? '' : undefined}
+        aria-current={current ? 'page' : parent ? 'true' : undefined}
+        class={cn(
+          'aria-[current]:bg-ink aria-[current]:text-canvas',
+          large ? 'type-headline h-14 justify-between px-4' : 'gap-1 px-2.5',
+        )}
+      >
+        {t(label)}
+        <Icon name="arrow-up-right" class={large ? 'size-6' : 'size-5'} />
+      </Button>
+    );
+  })}
+</nav>
+
+<script>
+  import { onPageLoad } from '@/lib/page-init';
+
+  onPageLoad(() => {
+    document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]').forEach((link) => {
+      const current = link.pathname === location.pathname;
+      const parent = !('exact' in link.dataset) && location.pathname.startsWith(`${link.pathname}/`);
+      if (current || parent) link.setAttribute('aria-current', current ? 'page' : 'true');
+      else link.removeAttribute('aria-current');
+    });
+  });
+</script>

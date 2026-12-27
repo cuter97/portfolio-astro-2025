@@ -1,0 +1,8 @@
+{
+  "skill": "Shopify",
+  "description": "Plataforma de comercio electrónico para manejar productos, pedidos y pagos, con APIs para crear tiendas a medida.",
+  "release": "Lanzado en 2006",
+  "icon": "shopify",
+  "feed": false,
+  "lang": "es"
+}
