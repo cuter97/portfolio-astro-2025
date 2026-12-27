@@ -14,7 +14,7 @@ const { locale } = Astro.locals;
 const t = useTranslations(locale);
 const { title, description = t('meta.description'), noindex = false } = Astro.props;
 
-const documentTitle = `${title ?? t('profile.role')} | ${name}`;
+const documentTitle = `${title ?? 'Portfolio'} - ${name}`;
 const urlFor = (target: typeof locale) => new URL(localizePath(Astro.url.pathname, target), Astro.site);
 ---
 
