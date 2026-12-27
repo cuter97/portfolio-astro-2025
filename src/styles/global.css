@@ -85,6 +85,22 @@
     @apply outline-2 outline-offset-2 outline-accent;
   }
 
+  @media (scripting: enabled) {
+    img[data-fade] {
+      transition: opacity 400ms ease-out;
+    }
+
+    img[data-fade]:not([data-loaded]) {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    img[data-fade] {
+      transition: none;
+    }
+  }
+
   ::selection {
     @apply bg-accent text-on-accent;
   }

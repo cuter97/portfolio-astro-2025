@@ -14,13 +14,9 @@ const fields = ['base', 'since'] as const;
   </div>
   <div class="p-6">
     <div class="relative">
-      <OptimizedImage
-        src={portrait}
-        alt=""
-        sizes="17rem"
-        priority
-        class="aspect-square w-full rounded-sm object-cover"
-      />
+      <div class="skeleton overflow-hidden rounded-sm">
+        <OptimizedImage src={portrait} alt="" sizes="17rem" priority class="aspect-square w-full object-cover" />
+      </div>
       <svg viewBox="0 0 112 112" class="absolute -right-4 -bottom-10 size-28 -rotate-12" aria-hidden="true">
         <circle cx="56" cy="56" r="56" class="fill-accent"></circle>
         <circle

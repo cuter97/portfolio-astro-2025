@@ -1,4 +1,5 @@
 export const en = {
+  'loader.text': 'Loading',
   'nav.label': 'Main',
   'nav.skip': 'Skip to content',
   'nav.projects': 'Projects',

@@ -3,6 +3,7 @@ import type { ComponentProps } from 'astro/types';
 import BaseHead from '@/components/common/BaseHead.astro';
 import PreferencesScript from '@/components/common/PreferencesScript.astro';
 import Footer from '@/components/ui/Footer.astro';
+import Loader from '@/components/ui/Loader.astro';
 import SkillCard from '@/components/ui/SkillCard.astro';
 import Tooltip from '@/components/ui/Tooltip.astro';
 import Sidebar from '@/components/ui/sidebar/Sidebar.astro';
@@ -22,6 +23,7 @@ const t = useTranslations(locale);
     <BaseHead {...Astro.props} />
   </head>
   <body>
+    <Loader />
     <a
       href="#content"
       class="type-label bg-ink text-canvas sr-only z-50 px-4 py-2 focus:not-sr-only focus:fixed focus:top-4 focus:left-4"

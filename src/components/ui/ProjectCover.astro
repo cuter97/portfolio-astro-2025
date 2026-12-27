@@ -16,8 +16,9 @@ const { src, alt = '', sizes, priority = false, class: className } = Astro.props
 const backdrop = await getImage({ src, width: 96, height: 54, layout: 'none' });
 ---
 
-<div class={cn('relative grid aspect-video w-full place-items-center overflow-hidden', className)}>
+<div class={cn('bg-control relative grid aspect-video w-full place-items-center overflow-hidden', className)}>
   <img
+    data-fade
     src={backdrop.src}
     alt=""
     width="96"
@@ -26,7 +27,7 @@ const backdrop = await getImage({ src, width: 96, height: 54, layout: 'none' });
     decoding="async"
     class="absolute inset-0 size-full scale-125 object-cover blur-xl brightness-90"
   />
-  <div class="relative aspect-video w-[92%] overflow-hidden rounded-sm shadow-2xl transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none">
+  <div class="skeleton relative aspect-video w-[92%] overflow-hidden rounded-sm shadow-2xl transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none">
     <OptimizedImage src={src} alt={alt} sizes={sizes} priority={priority} class="size-full object-cover" />
   </div>
 </div>
