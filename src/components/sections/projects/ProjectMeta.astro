@@ -2,7 +2,6 @@
 import type { CollectionEntry } from 'astro:content';
 import Badge from '@/components/ui/Badge.astro';
 import ExternalLink from '@/components/ui/ExternalLink.astro';
-import Panel from '@/components/ui/Panel.astro';
 import { partners } from '@/config/partners.data';
 import { useTranslations } from '@/i18n';
 import { getProjectSkills } from '@/lib/content';
@@ -17,29 +16,34 @@ const t = useTranslations(lang);
 const skills = await getProjectSkills(project);
 ---
 
-<Panel as="dl" class="grid grid-cols-2 gap-6 md:p-6 xl:sticky xl:top-4">
-  <div>
+<dl class="border-line border-t xl:sticky xl:top-10">
+  <div class="border-line flex items-center justify-between gap-4 border-b py-4">
     <dt class="type-label text-muted">{t('project.year')}</dt>
-    <dd class="type-item mt-1">{date.getUTCFullYear()}</dd>
+    <dd class="type-item">{date.getUTCFullYear()}</dd>
   </div>
-  <div>
+  <div class="border-line flex items-center justify-between gap-4 border-b py-4">
     <dt class="type-label text-muted">{t('project.type')}</dt>
-    <dd class="type-item mt-1">{t(`project.type.${category}`)}</dd>
+    <dd class="type-item">{t(`project.type.${category}`)}</dd>
   </div>
   {partner && (
-    <div class="col-span-2">
+    <div class="border-line flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b py-4">
       <dt class="type-label text-muted">{t('project.partner')}</dt>
-      <dd class="mt-1">
+      <dd>
         <ExternalLink href={partners[partner].url}>{partners[partner].name}</ExternalLink>
       </dd>
     </div>
   )}
-  <div class="border-line col-span-2 border-t pt-6">
-    <dt class="type-label text-muted">{t('project.technologies')}</dt>
+  <div class="py-4">
+    <dt class="type-label text-muted flex justify-between">
+      {t('project.technologies')}
+      <span class="text-accent-ink" aria-hidden="true">
+        {String(skills.length).padStart(2, '0')}
+      </span>
+    </dt>
     <dd class="mt-4">
-      <ul class="flex flex-wrap gap-x-6 gap-y-4 xl:flex-col">
+      <ul class="flex flex-wrap gap-2">
         {skills.map(({ data }) => (
-          <li class="type-label cap-center flex items-center gap-2">
+          <li class="type-label bg-control cap-center flex h-9 items-center gap-2 rounded-full pr-3 pl-1">
             <Badge icon={`skills/${data.icon}`} size="sm" />
             {data.skill}
           </li>
@@ -47,4 +51,4 @@ const skills = await getProjectSkills(project);
       </ul>
     </dd>
   </div>
-</Panel>
+</dl>

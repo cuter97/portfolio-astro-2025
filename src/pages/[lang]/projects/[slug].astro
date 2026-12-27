@@ -6,7 +6,6 @@ import CaseStudy from '@/components/sections/projects/CaseStudy.astro';
 import ProjectMeta from '@/components/sections/projects/ProjectMeta.astro';
 import Button from '@/components/ui/Button.astro';
 import PageHeader from '@/components/ui/PageHeader.astro';
-import Panel from '@/components/ui/Panel.astro';
 import ProjectCover from '@/components/ui/ProjectCover.astro';
 import { locales, localizePath, useTranslations } from '@/i18n';
 import Layout from '@/layouts/Layout.astro';
@@ -63,15 +62,13 @@ const { Content } = await render(project);
       class="border-line mt-6 md:mt-10 rounded-md border"
     />
   )}
-  <div class="mt-4 grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_16rem]">
+  <div class="mt-6 grid items-start gap-8 md:mt-10 xl:gap-10 xl:grid-cols-[minmax(0,1fr)_15rem]">
     <div class="xl:order-last xl:h-full">
       <ProjectMeta project={project} />
     </div>
-    <Panel>
-      <article class="article max-w-2xl">
-        <Content />
-      </article>
-    </Panel>
+    <article class="article max-w-3xl">
+      <Content />
+    </article>
   </div>
   <ul class="mt-14 md:mt-20">
     <CaseStudy project={next} label={t('project.next')} />
