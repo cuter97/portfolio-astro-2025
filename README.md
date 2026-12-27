@@ -101,7 +101,7 @@ Project write-up in Markdown.
 
 - `pageTags` are the technologies shown on the site. Each one must match a file name in `src/content/skills/<locale>/`.
 - `category` is one of the values in `src/config/projects.data.ts`: `hotel`, `studio`, `business` or `app`.
-- `cover` is optional, but **projects without a cover are not listed** on the projects page. It is also used as the share image.
+- `cover` is optional, but **projects without a cover are not published**: they have no page and are not listed. It is also used as the share image.
 - `demoLink`, `githubLink` and `partner` are optional. Partners are defined in `src/config/partners.data.ts`.
 - `tags` and `descriptionTags` are required by the schema but are not displayed.
 
